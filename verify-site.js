@@ -207,7 +207,7 @@ async function main() {
     if (section(5, 'no outside requests')) {
       const ALLOW = ['apps.apple.com', 'play.google.com', 'www.anthropic.com', 'anthropic.com', 'privacy.anthropic.com', 'openai.com', 'platform.openai.com',
         'www.revenuecat.com', 'www.cloudflare.com', 'resend.com', 'www.apple.com', 'policies.google.com', 'developer.apple.com', 'reportaproblem.apple.com',
-        'support.google.com', 'bloomdays.family', 'privacy.claude.com', 'developers.openai.com', 'www.revenuecat.com', 'www.cloudflare.com', 'www.pdpc.gov.sg', 'commission.europa.eu', 'edpb.europa.eu', 'ico.org.uk', 'oag.ca.gov', 'www.atg.wa.gov', 'support.apple.com'];
+        'support.google.com', 'bloomdays.family', 'privacy.claude.com', 'developers.openai.com', 'www.recraft.ai', 'www.revenuecat.com', 'www.cloudflare.com', 'www.pdpc.gov.sg', 'commission.europa.eu', 'edpb.europa.eu', 'ico.org.uk', 'oag.ca.gov', 'www.atg.wa.gov', 'support.apple.com'];
       for (const f of ALL_PAGES) {
         const h = pageText(f);
         for (const m of h.matchAll(/<(\w+)\b[^>]*\s(href|src|srcset)="([^"]*)"/g)) {
@@ -496,7 +496,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 2.0 at the top', /Last updated: [A-Z][a-z]+ \d{1,2}, 2026 · Version 2\.0/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.0 at the top (b74.10, Apple 5.1.2(i))', /Last updated: December 10, 2026 · Version 3\.0/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -800,7 +800,7 @@ SECTIONS.push(async () => {
   const BAN = { all: ['android', 'evdiag', 's.r.o', 'bloom.app', 'coming to google play'],
     cs: ['maminka', 'maminko', 'brzy na google play'], ru: ['андроид', 'мамочк', 'мамуль', 'скоро в google play'], th: ['แอนดรอยด์'], zh: ['安卓', '宝妈', '麻麻'] };
   const SOON = { cs: 'brzy', ru: 'скоро', th: 'เร็วๆ นี้', zh: '即将' };
-  const RECIPIENTS = ['Anthropic', 'OpenAI', 'Cloudflare', 'RevenueCat', 'Apple', 'Google', 'Resend', 'Health Connect'];
+  const RECIPIENTS = ['Anthropic', 'OpenAI', 'Recraft', 'Cloudflare', 'RevenueCat', 'Apple', 'Google', 'Resend', 'Health Connect'];
   const plain = h => textOf(h).replace(/\s+/g, ' ');
   for (const l of XX) {
     check(`${l}: src/i18n/${l}.json exists`, B.hasLang(l));
@@ -858,7 +858,7 @@ SECTIONS.push(async () => {
       for (const r of RECIPIENTS) check(`${sum}: names ${r}`, t.includes(r));
       const box = between(h, /<div class="card sage applies"[\s\S]*?<\/div>/);
       check(`${sum}: the box links the English policy and the terms`, box.includes('href="/privacy.html"') && box.includes('href="/terms.html"'));
-      check(`${sum}: ten rows, as the English table + the support form`, (h.match(/<tr><td/g) || []).length === 10);
+      check(`${sum}: eleven rows, as the English table + the support form`, (h.match(/<tr><td/g) || []).length === 11);
       check(`${sum}: Roman Franta and Singapore`, t.includes('Roman Franta') && /Singap|Сингап|สิงคโปร์|新加坡/.test(t));
       for (const id of ['who', 'short', 'leaves', 'choices', 'health-data']) check(`${sum}: #${id}`, h.includes(`id="${id}"`));
     }
@@ -1129,7 +1129,8 @@ SECTIONS.push(async () => {
   const allowed = html => html.replace(/\n\s*<a class="howto" href="[^"]*">[^<]*<\/a>/g, '')
     .replace(/\n\s*<p class="get-new">[\s\S]*?<\/p>/g, '').replace(/\n\s*<p class="fine guide-line">[\s\S]*?<\/p>/g, '').replace(/ <a class="faq-guide" href="[^"]*">[^<]*<\/a>/g, '')
     .replace(/ · <a href="\/guide\.html">[^<]*<\/a>/g, '').replace(/<meta name="apple-itunes-app" content="[^"]*">\n/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/g, '');
-  for (const f of ['index.html', 'support.html', 'privacy.html', 'terms.html', '404.html']) {
+  // support.html and privacy.html changed again for Bloom's AI (b74.10, 2026-12-10): §9 and §19 check them now
+  for (const f of ['index.html', 'terms.html', '404.html']) {
     const old = spawnSync('git', ['show', `${process.env.SITE_BASE || '6fdd640'}:${f}`], { cwd: ROOT, encoding: 'utf8' });   // SITE_BASE: the same files under another commit id (a scratch copy)
     if (old.status !== 0) { console.log(`  SKIP ${f} against 6fdd640 (no git history here)`); continue; }
     const a = old.stdout, b = allowed(read(f));
@@ -1306,6 +1307,47 @@ SECTIONS.push(async () => {
   const AW = JSON.parse(read('src/app-words.json'));
   for (const l of Object.keys(W)) check(`${l}: the iPhone line is kept (where to type the code: ${['nav.us', 'menu.invite', 'invite.have'].map(k => AW[k][l]).join(' → ')})`,
     ['nav.us', 'menu.invite', 'invite.have'].every(k => W[l]['inv.steps'].includes(AW[k][l])), W[l]['inv.steps']);
+});
+
+// ── §19 Bloom's AI in the privacy policy, every language (b74.10, Bloom-app 3c50176; Apple 5.1.1(i) and 5.1.2(i), Roman 2026-12-10):
+//    who gets what, as the app's own rows say it; Bloom asks first; Recraft gets words, never the photo; each company's protection, cited
+SECTIONS.push(async () => {
+  if (!section(19, "Bloom's AI in the privacy policy")) return;
+  const B = require(path.join(ROOT, 'build.js')), AW = B.appWords();
+  const SRC = { anthropicTerms: 'https://www.anthropic.com/legal/commercial-terms', anthropicKeep: 'https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data',
+    openai: 'https://developers.openai.com/api/docs/guides/your-data', recraftTerms: 'https://www.recraft.ai/legal/developer-terms',
+    recraftUse: 'https://www.recraft.ai/docs/trust-and-security/data-use-and-model-training', recraftKeep: 'https://www.recraft.ai/docs/trust-and-security/data-protection-and-privacy' };
+  const ROWS = ['ai.r1', 'ai.r2', 'ai.r3', 'ai.r4'];
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  for (const k of [...ROWS.flatMap(r => [r + '.h', r + '.s']), 'privacy.ai.title', 'ai.allow', 'ai.notnow']) check(`app word ${k} is in src/app-words.json, five languages`, !!AW[k] && B.LANGS.every(l => typeof AW[k][l] === 'string' && AW[k][l]));
+  for (const l of B.LANGS) {
+    const f = l === 'en' ? 'privacy.html' : `${l}/privacy.html`;
+    if (!exists(f)) { check(`${f} exists`, false); continue; }
+    const h = pageText(f), ai = secOf(h, 'ai'), t = flat(ai);
+    check(`${f}: #ai exists`, !!ai);
+    for (const r of ROWS) check(`${f}: #ai says ${r} as the app does — ${AW[r + '.h'][l]}`, t.includes(AW[r + '.h'][l]) && t.includes(AW[r + '.s'][l].replace(/\s+/g, ' ')), AW[r + '.s'][l]);
+    for (const w of ['Anthropic', 'OpenAI', 'Recraft']) check(`${f}: #ai names ${w}`, t.includes(w));
+    check(`${f}: #ai names the switch (${AW['nav.me'][l]} → ${AW['menu.privacy'][l]} → ${AW['privacy.ai.title'][l]})`, t.includes(`${AW['nav.me'][l]} → ${AW['menu.privacy'][l]} → ${AW['privacy.ai.title'][l]}`));
+    check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
+    for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
+    check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
+    check(`${f}: version 3.0`, flat(h).includes('3.0'));
+    check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
+  }
+  const en = flat(secOf(pageText('privacy.html'), 'ai'));
+  check('en #ai: the same or equal protection, said once and plainly', (en.match(/same or equal protection/g) || []).length === 1);
+  check('en #ai: while it is off, nothing is sent to any AI company', /while it is off, nothing is sent to any AI company/i.test(en));
+  check('en #ai: the step in setup, the sheet at first use, the switch', /during setup/.test(en) && /before you first use/.test(en) && /switch/.test(en));
+  for (const q of ['Anthropic may not train models on Customer Content from Services', 'is not used to train or improve OpenAI models', 'API inputs and outputs are never used for model training',
+    'Recraft will not use any Assets created using the API Services to train Recraft AI models', 'deleted within 24 hours', 'within 30 days', 'does not monetize user data'])
+    check(`en #ai quotes the providers' own words: "${q}"`, en.includes(q));
+  check('en #ai: a portrait photo goes to Anthropic only to be described; Recraft never gets it', /only to describe/.test(en) && /never the photo/.test(en));
+  const all = flat(between(pageText('privacy.html'), /<main[\s\S]*?<\/main>/));
+  check('en privacy: no "short note" left (b74.10 sends three months of logs)', !/short note/.test(all) && /three months/.test(all));
+  check('en #choices: turn Bloom\'s AI off', /Bloom's AI/.test(flat(secOf(pageText('privacy.html'), 'choices'))));
+  check('en #health-data: Recraft gets a description only', /Recraft/.test(flat(secOf(pageText('privacy.html'), 'health-data'))));
+  for (const l of B.LANGS) check(`${l}: the support FAQ on Ask Bloom names the switch, not a short note`, B.words(l)['faq.ai.a'].includes('{{app:privacy.ai.title}}') && !/short note/.test(B.words(l)['faq.ai.a']));
 });
 
 module.exports = { ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };

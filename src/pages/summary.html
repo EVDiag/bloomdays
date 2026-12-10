@@ -1,6 +1,7 @@
 <section class="wrap page-head narrow">
   <h1>{{sum.title}}</h1>
   <p class="lede">{{sum.lede}}</p>
+  <p class="fine">{{sum.version}}</p>
 </section>
 
 <section class="wrap narrow section-sm summary">
@@ -16,6 +17,7 @@
     <ul class="ticks">
       <li>{{sum.short.1}}</li>
       <li>{{sum.short.2}}</li>
+      <li>{{sum.short.ai}}</li>
       <li>{{sum.short.3}}</li>
       <li>{{sum.short.4}}</li>
       <li>{{{sum.short.5}}}</li>
@@ -31,6 +33,7 @@
         <tr><td data-label="{{sum.col.what}}">{{sum.r1.what}}</td><td data-label="{{sum.col.when}}">{{sum.r1.when}}</td><td data-label="{{sum.col.who}}">{{sum.r1.who}}</td><td data-label="{{sum.col.long}}">{{sum.r1.long}}</td></tr>
         <tr><td data-label="{{sum.col.what}}">{{sum.r2.what}}</td><td data-label="{{sum.col.when}}">{{sum.r2.when}}</td><td data-label="{{sum.col.who}}">{{sum.r2.who}}</td><td data-label="{{sum.col.long}}">{{sum.r2.long}}</td></tr>
         <tr><td data-label="{{sum.col.what}}">{{sum.r3.what}}</td><td data-label="{{sum.col.when}}">{{sum.r3.when}}</td><td data-label="{{sum.col.who}}">{{sum.r3.who}}</td><td data-label="{{sum.col.long}}">{{sum.r3.long}}</td></tr>
+        <tr><td data-label="{{sum.col.what}}">{{sum.r11.what}}</td><td data-label="{{sum.col.when}}">{{sum.r11.when}}</td><td data-label="{{sum.col.who}}">{{sum.r11.who}}</td><td data-label="{{sum.col.long}}">{{sum.r11.long}}</td></tr>
         <tr><td data-label="{{sum.col.what}}">{{sum.r4.what}}</td><td data-label="{{sum.col.when}}">{{sum.r4.when}}</td><td data-label="{{sum.col.who}}">{{sum.r4.who}}</td><td data-label="{{sum.col.long}}">{{sum.r4.long}}</td></tr>
         <tr><td data-label="{{sum.col.what}}">{{sum.r5.what}}</td><td data-label="{{sum.col.when}}">{{sum.r5.when}}</td><td data-label="{{sum.col.who}}">{{sum.r5.who}}</td><td data-label="{{sum.col.long}}">{{sum.r5.long}}</td></tr>
         <tr><td data-label="{{sum.col.what}}">{{sum.r6.what}}</td><td data-label="{{sum.col.when}}">{{sum.r6.when}}</td><td data-label="{{sum.col.who}}">{{sum.r6.who}}</td><td data-label="{{sum.col.long}}">{{sum.r6.long}}</td></tr>
@@ -43,6 +46,20 @@
     <p>{{sum.hc}}</p>
   </section>
 
+  <section id="ai">
+    <h2>{{sum.ai.title}}</h2>
+    <p>{{sum.ai.ask}}</p>
+    <p>{{sum.ai.rows}}</p>
+    <ul>
+      <li><strong>{{app:ai.r1.h}}</strong> — {{app:ai.r1.s}}</li>
+      <li><strong>{{app:ai.r2.h}}</strong> — {{app:ai.r2.s}}</li>
+      <li><strong>{{app:ai.r3.h}}</strong> — {{app:ai.r3.s}}</li>
+      <li><strong>{{app:ai.r4.h}}</strong> — {{app:ai.r4.s}}</li>
+    </ul>
+    <p>{{sum.ai.photo}}</p>
+    <p>{{{sum.ai.protect}}}</p>
+  </section>
+
   <section id="choices">
     <h2>{{sum.choices.title}}</h2>
     <ul class="ticks">
@@ -50,6 +67,7 @@
       <li>{{{sum.choices.delete}}}</li>
       <li>{{{sum.choices.forget}}}</li>
       <li>{{{sum.choices.voices}}}</li>
+      <li>{{{sum.choices.ai}}}</li>
       <li>{{{sum.choices.backup}}}</li>
       <li>{{{sum.choices.write}}}</li>
     </ul>

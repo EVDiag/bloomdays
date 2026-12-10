@@ -1,13 +1,14 @@
 <div class="wrap narrow prose">
 <section class="page-head" id="top">
   <h1>Privacy policy</h1>
-  <p class="fine">Last updated: November 13, 2026 · Version 2.0</p>
+  <p class="fine">Last updated: December 10, 2026 · Version 3.0</p>
   <p class="lede">This is what Bloom keeps on your phone, what leaves it and why, who receives it, and what you can do about it — in plain words.</p>
   <div class="card warm">
     <h2 class="h-small">The short version</h2>
     <ul>
       <li>What you log stays on your phone. There is no account to make.</li>
-      <li>Only what a feature needs leaves your phone: your question when you ask Bloom, a call when you call her, and a copy of her memory if you turn the backup on.</li>
+      <li>Only what a feature needs leaves your phone: your question when you ask Bloom, a call when you call her, a photo when you ask for a portrait, and a copy of her memory if you turn the backup on.</li>
+      <li>Nothing goes to an AI company unless you allow <em>{{app:privacy.ai.title}}</em> — Bloom asks first, and you can turn it off at any time.</li>
       <li>No ads. No tracking. Nothing is sold, ever.</li>
       <li>You can export or delete everything from the app, at any time.</li>
       <li>Questions? Write to <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>.</li>
@@ -22,18 +23,19 @@
 
 <section id="phone">
   <h2>What stays on your phone</h2>
-  <p>Everything you log in every chapter — your periods and signs, your pregnancy, your baby's feeds, sleep and diapers, your milk, moods, symptoms, appointments, photos, your notes — is stored on your phone only. So are the voices Bloom knows (the voice prints never leave the phone), the reading of an ovulation-test photo, and your PIN. We cannot see any of it. It is removed when you delete it, when you use <em>Delete all my data</em>, or when you remove the app.</p>
+  <p>Everything you log in every chapter — your periods and signs, your pregnancy, your baby's feeds, sleep and diapers, your milk, moods, symptoms, appointments, photos, your notes — is stored on your phone only (a photo you choose for a portrait is sent once, to be described: <a href="#ai">see below</a>). So are the voices Bloom knows (the voice prints never leave the phone), the reading of an ovulation-test photo, and your PIN. We cannot see any of it. It is removed when you delete it, when you use <em>Delete all my data</em>, or when you remove the app.</p>
 </section>
 
 <section id="leaves">
   <h2>What leaves your phone, and why</h2>
-  <p>Bloom has a small server of its own (on Cloudflare). Data leaves your phone only for the features below, only when you use them, and only to make them work.</p>
+  <p>Bloom has a small server of its own (on Cloudflare). Data leaves your phone only for the features below, only when you use them, and only to make them work. The first four rows go to AI companies, and only while <em>{{app:privacy.ai.title}}</em> is on (<a href="#ai">below</a>).</p>
   <div class="table-wrap"><table>
     <thead><tr><th>What</th><th>When</th><th>Who receives it</th><th>How long it is kept</th></tr></thead>
     <tbody>
-      <tr><td>Your question, with a short note of where you are: your chapter and your week or your baby's age; your due date; today's logs and the symptoms you note most often; while trying, your temperature, ovulation tests, fluid, the days you logged sex and your fertile window; the medicines you track; that you have had a pregnancy loss, if you have; your next appointment; your name and the names of your baby, your partner and the people you have told Bloom about; and what Bloom remembers of you</td><td>When you ask Bloom</td><td>Bloom's server passes it to <strong>Anthropic</strong>, which writes the answer (and, when Bloom looks something up, searches the web for it)</td><td>Bloom's server keeps no copy. Anthropic: see <a href="#ai">below</a></td></tr>
-      <tr><td>Your voice and Bloom's during a call, and the words of the call</td><td>When you call Bloom</td><td>Bloom's server sets the call up and gives <strong>OpenAI</strong> the same short note and memory; the call itself goes straight from your phone to OpenAI. During the call, what was just said is passed through Bloom's server to <strong>Anthropic</strong> every few seconds, so Bloom can get answers ready; and when Bloom asks who is speaking, the words of the answer go to Anthropic so she can recognise the voice by name</td><td>Bloom's server keeps no copy. OpenAI and Anthropic: see <a href="#ai">below</a></td></tr>
-      <tr><td>The conversation you just had</td><td>After a chat or a call</td><td><strong>Anthropic</strong> writes a short dated note of it for Bloom's memory, which comes back to your phone</td><td>The note lives on your phone only</td></tr>
+      <tr><td>Your question, or what you say to log, with what an answer needs: your logs of the last three months, each month's totals and what Bloom remembers of you; when you ask about a day, what you logged and said that day; your name and the names of your baby, your partner and the people you have told Bloom about</td><td>When you ask Bloom, or log by voice</td><td>Bloom's server passes it to <strong>Anthropic</strong>, which writes the answer (and, when Bloom looks something up, searches the web for it)</td><td>Bloom's server keeps no copy. Anthropic: see <a href="#ai">below</a></td></tr>
+      <tr><td>Your voice and Bloom's during a call, and the words of the call</td><td>When you call Bloom</td><td>Bloom's server sets the call up and gives <strong>OpenAI</strong> the same logs and memory; the call itself goes straight from your phone to OpenAI. During the call, what was just said is passed through Bloom's server to <strong>Anthropic</strong> every few seconds, so Bloom can get answers ready; and when Bloom asks who is speaking, the words of the answer go to Anthropic so she can recognise the voice by name</td><td>Bloom's server keeps no copy. OpenAI and Anthropic: see <a href="#ai">below</a></td></tr>
+      <tr><td>The conversation you just had; before a call, the last few turns of your chat</td><td>After a chat or a call; when a call starts</td><td><strong>Anthropic</strong> writes a short dated note of it for Bloom's memory, which comes back to your phone, and gets a call ready</td><td>The note lives on your phone only. Bloom's server keeps no copy</td></tr>
+      <tr><td>A photo you choose for your portrait</td><td>When you ask Bloom to paint your portrait</td><td>Bloom's server passes the photo to <strong>Anthropic</strong>, only to describe you in words; only those words go to <strong>Recraft</strong>, which paints them — never the photo. The painting comes back to your phone</td><td>Bloom's server keeps no copy of the photo, the words or the painting. Anthropic and Recraft: see <a href="#ai">below</a></td></tr>
       <tr><td>A copy of what Bloom remembers (who you are, people and facts, past moments, open threads — not the dated notes)</td><td>Only if you turn on <em>Back up Bloom's memory</em></td><td>Bloom's server</td><td>Until you turn the backup off or tap <em>Forget everything Bloom has learned</em></td></tr>
       <tr><td>A random app ID made on your phone (no name, no email)</td><td>With the requests above</td><td>Bloom's server; RevenueCat</td><td>With your credits, invites and backup; deleted on request</td></tr>
       <tr><td>Your free Ask Bloom allowance, and invite codes (codes and app IDs, no names)</td><td>When you ask, invite or use a code</td><td>Bloom's server</td><td>While you use Bloom; deleted on request</td></tr>
@@ -42,18 +44,29 @@
       <tr><td>Your spoken question</td><td>If you tap the microphone to speak instead of typing</td><td>Your phone's own speech recognition (Apple's or Google's) turns it into text, under their privacy terms; Bloom then sends the text as a question</td><td>By Apple's or Google's terms</td></tr>
     </tbody>
   </table></div>
-  <p>If you connect <strong>Health Connect</strong> (on phones with Google Play), Bloom reads your temperature, weight, resting heart rate and sleep from it onto your phone, where they are kept like your other logs; Bloom writes nothing back and sends none of it anywhere except as part of the short note above.</p>
+  <p>If you connect <strong>Health Connect</strong> (on phones with Google Play), Bloom reads your temperature, weight, resting heart rate and sleep from it onto your phone, where they are kept like your other logs; Bloom writes nothing back and sends none of it anywhere except with a question or call, among your logs above.</p>
   <p>The weekly letter is the same for everyone in a week and a language; asking for it sends no ID.</p>
 </section>
 
 <section id="ai">
-  <h2>Anthropic and OpenAI</h2>
-  <p>Ask Bloom's answers and Bloom's memory notes are written by Anthropic's Claude models; calls run on OpenAI's voice models. Both receive your data as a service to Bloom, through their business offerings, not their consumer apps. As their own pages said on November 13, 2026:</p>
+  <h2>Bloom's AI: Anthropic, OpenAI and Recraft</h2>
+  <p>Ask Bloom's answers, logging by voice and Bloom's memory notes are written by Anthropic's Claude models; calls run on OpenAI's voice models; your portrait is painted by Recraft's image model.</p>
+  <p><strong>Bloom asks first.</strong> Nothing goes to any of them until you allow it: a <em>{{app:privacy.ai.title}}</em> step during setup (<em>{{app:ai.allow}}</em> or <em>{{app:ai.notnow}}</em>); the same question in a sheet before you first use Ask Bloom, a call, a voice log or a portrait, if you have not allowed it yet; and a switch in {{app:nav.me}} → {{app:menu.privacy}} → {{app:privacy.ai.title}} that you can turn off at any time. While it is off, nothing is sent to any AI company — everything you log by tap still works.</p>
+  <p><strong>Who gets what</strong>, as Bloom shows it in the app:</p>
   <ul>
-    <li><strong>Anthropic</strong> (<a href="https://www.anthropic.com/legal/commercial-terms">Commercial Terms</a>, effective June 17, 2025): “Anthropic may not train models on Customer Content from Services.” For API users, Anthropic says it automatically deletes inputs and outputs within 30 days, and keeps them longer only where needed to enforce its usage policy or by law (<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">retention, July 1, 2026</a>).</li>
-    <li><strong>OpenAI</strong> (<a href="https://developers.openai.com/api/docs/guides/your-data">your data, API</a>): data sent to the OpenAI API “is not used to train or improve OpenAI models”; abuse-monitoring logs are kept for up to 30 days, unless longer retention is required by law or to prevent harm.</li>
+    <li><strong>{{app:ai.r1.h}}</strong> — {{app:ai.r1.s}}</li>
+    <li><strong>{{app:ai.r2.h}}</strong> — {{app:ai.r2.s}}</li>
+    <li><strong>{{app:ai.r3.h}}</strong> — {{app:ai.r3.s}}</li>
+    <li><strong>{{app:ai.r4.h}}</strong> — {{app:ai.r4.s}}</li>
   </ul>
-  <p>A call goes straight from your phone to OpenAI: your voice is not stored by Bloom. You never have to use Ask Bloom or calls; everything else in Bloom works without them.</p>
+  <p>The portrait photo goes to Anthropic only to describe it; it is not kept by Bloom, and Recraft gets the words, never the photo. A call goes straight from your phone to OpenAI: your voice is not stored by Bloom.</p>
+  <p><strong>Each of these companies gives your data the same or equal protection as this policy:</strong> it receives your data only to provide its service to Bloom, under its terms for business and developer customers (not its consumer apps), does not train its models on it, and deletes it on a fixed schedule. We checked their own pages on December 10, 2026:</p>
+  <ul>
+    <li><strong>Anthropic</strong> — <a href="https://www.anthropic.com/legal/commercial-terms">Commercial Terms</a> (effective June 17, 2025): “Anthropic may not train models on Customer Content from Services”; the data is processed under Anthropic's Data Processing Addendum, which is part of those terms. Anthropic deletes API inputs and outputs within 30 days, and keeps them longer only where needed to enforce its usage policy or by law (<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">how long it stores data</a>, July 1, 2026).</li>
+    <li><strong>OpenAI</strong> — <a href="https://developers.openai.com/api/docs/guides/your-data">your data, API</a>: data sent to the OpenAI API “is not used to train or improve OpenAI models”. For calls (the Realtime API) OpenAI keeps abuse-monitoring logs for up to 30 days and no other copy, unless longer retention is required by law or to prevent harm.</li>
+    <li><strong>Recraft</strong> — <a href="https://www.recraft.ai/legal/developer-terms">Developer Terms</a> (effective October 20, 2026): “Recraft will not use any Assets created using the API Services to train Recraft AI models”, and Recraft's Data Processing Addendum governs its processing of personal information on Bloom's behalf. <a href="https://www.recraft.ai/docs/trust-and-security/data-use-and-model-training">Data use and model training</a>: “API inputs and outputs are never used for model training.” <a href="https://www.recraft.ai/docs/trust-and-security/data-protection-and-privacy">Data protection and privacy</a>: for API use, generation results are deleted within 24 hours, and Recraft “does not monetize user data”.</li>
+  </ul>
+  <p>You never have to allow Bloom's AI; everything else in Bloom works without it.</p>
 </section>
 
 <section id="backup">
@@ -75,8 +88,8 @@
   <h2>How this matches the App Store's privacy labels</h2>
   <p>Bloom's App Store listing shows these kinds of data. Each is <strong>linked to you</strong> (through your random app ID), <strong>used for app functionality only</strong>, and <strong>not used to track you</strong>:</p>
   <ul>
-    <li><strong>Name</strong> — your first name and the names of people you tell Bloom about, in the note sent with a question or call.</li>
-    <li><strong>Health</strong> — your logs and symptoms in that note, and in Bloom's memory.</li>
+    <li><strong>Name</strong> — your first name and the names of people you tell Bloom about, sent with a question or call.</li>
+    <li><strong>Health</strong> — your logs and symptoms sent with a question or call, and in Bloom's memory.</li>
     <li><strong>Sensitive Info</strong> — pregnancy or childbirth information, such as your week of pregnancy.</li>
     <li><strong>Audio Data</strong> — your voice during a call.</li>
     <li><strong>Other User Content</strong> — your questions, conversations and Bloom's memory notes.</li>
@@ -93,6 +106,7 @@
     <li><strong>Delete</strong> everything on your phone: <em>Delete all my data</em>.</li>
     <li><strong>Forget</strong> what Bloom has learned, on your phone and in the backup: <em>Forget everything Bloom has learned</em>.</li>
     <li><strong>Forget a voice</strong>, or all of them: <em>Voices Bloom knows</em>.</li>
+    <li>Turn <strong>{{app:privacy.ai.title}}</strong> off: {{app:nav.me}} → {{app:menu.privacy}} → <em>{{app:privacy.ai.title}}</em>. While it is off, nothing goes to any AI company.</li>
     <li>Turn the memory backup off, or never use Ask Bloom or calls.</li>
     <li>Ask us to see, correct or delete anything kept on Bloom's server (your backup, allowance or invites): write to <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>. We answer within 30 days.</li>
   </ul>
@@ -105,7 +119,7 @@
 
 <section id="health-data">
   <h2>Consumer health data</h2>
-  <p>Some US state laws, such as Washington's My Health My Data Act, ask apps to say plainly what consumer health data they collect. Bloom collects only what the table <a href="#leaves">above</a> describes. The consumer health data in it is: your chapter, your week of pregnancy and due date; your symptoms and today's logs; while trying, your temperature, ovulation test results, fluid, the days you logged sex and your fertile window; the medicines you track; whether you have had a pregnancy loss; your baby's age and feeds; your voice during a call; your questions and conversations; and the memory backup if you turn it on. We use it only to give you answers, calls and Bloom's memory. We share it only with Anthropic and OpenAI to make those, and with Cloudflare to run Bloom's server. We never sell it. To see or delete it, use the choices <a href="#choices">above</a> or write to us.</p>
+  <p>Some US state laws, such as Washington's My Health My Data Act, ask apps to say plainly what consumer health data they collect. Bloom collects only what the table <a href="#leaves">above</a> describes. The consumer health data in it is: your chapter, your week of pregnancy and due date; your symptoms and your logs of the last three months; while trying, your temperature, ovulation test results, fluid, the days you logged sex and your fertile window; the medicines you track; whether you have had a pregnancy loss; your baby's age and feeds; your voice during a call; your questions and conversations; and the memory backup if you turn it on. We use it only to give you answers, calls and Bloom's memory. We share it only with Anthropic and OpenAI to make those, and only while <em>{{app:privacy.ai.title}}</em> is on; Recraft receives only a written description of you, for a portrait; and Cloudflare runs Bloom's server. We never sell it. To see or delete it, use the choices <a href="#choices">above</a> or write to us.</p>
 </section>
 
 <section id="children">

@@ -558,5 +558,82 @@
     "ru": "Изменить эту менструацию",
     "th": "แก้ไขประจำเดือนครั้งนี้",
     "zh": "修改这次经期"
+  },
+  "ai.r1.h": {
+    "en": "Anthropic · Claude",
+    "cs": "Anthropic · Claude",
+    "ru": "Anthropic · Claude",
+    "th": "Anthropic · Claude",
+    "zh": "Anthropic · Claude"
+  },
+  "ai.r1.s": {
+    "en": "Your questions and what you say to log, with what an answer needs: your last three months of logs, each month's totals, what Bloom remembers of you — and a day's logs when you ask about it. A portrait photo too, only to describe it. And your chats and calls, to write what Bloom remembers.",
+    "cs": "Tvoje otázky a to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce, součty za každý měsíc, co si o tobě Bloom pamatuje — a záznamy dne, když se na něj zeptáš. Také fotka k portrétu, jen aby ji popsal. A tvoje rozhovory a hovory, aby napsal, co si o tobě Bloom pamatuje.",
+    "ru": "Твои вопросы и то, что ты говоришь для записи, вместе с тем, что нужно для ответа: твои записи за последние три месяца, итоги по месяцам, то, что Bloom помнит о тебе, — и записи дня, когда ты спрашиваешь о нём. И фото для портрета — только чтобы его описать. А также твои чаты и звонки — чтобы записать, что Bloom помнит о тебе.",
+    "th": "คำถามของคุณและสิ่งที่คุณพูดเพื่อบันทึก พร้อมสิ่งที่คำตอบต้องใช้: บันทึกสามเดือนล่าสุด ยอดรวมรายเดือน สิ่งที่ Bloom จำเกี่ยวกับคุณได้ — และบันทึกของวันที่คุณถามถึง รวมถึงรูปสำหรับภาพเหมือน เพื่อใช้บรรยายรูปเท่านั้น และบทสนทนากับการโทรของคุณ เพื่อเขียนสิ่งที่ Bloom จำเกี่ยวกับคุณ",
+    "zh": "你的问题和你说出来要记录的内容，以及回答所需的信息：你最近三个月的记录、每月汇总、Bloom 对你的记忆——你问到某一天时，还有那天的记录。还有画像用的照片，只用来描述它。以及你的聊天和通话，用来写下 Bloom 对你的记忆。"
+  },
+  "ai.r2.h": {
+    "en": "OpenAI",
+    "cs": "OpenAI",
+    "ru": "OpenAI",
+    "th": "OpenAI",
+    "zh": "OpenAI"
+  },
+  "ai.r2.s": {
+    "en": "During a call with Bloom: your voice, what you both say, and the same logs and memory, so Bloom can answer.",
+    "cs": "Během hovoru s Bloom: tvůj hlas, co si obě řeknete, a stejné záznamy a paměť, aby ti Bloom mohla odpovědět.",
+    "ru": "Во время звонка с Bloom: твой голос, всё, что вы обе говорите, и те же записи и память, чтобы Bloom могла ответить.",
+    "th": "ระหว่างโทรคุยกับ Bloom: เสียงของคุณ สิ่งที่ทั้งสองฝ่ายพูด และบันทึกกับความทรงจำชุดเดียวกัน เพื่อให้ Bloom ตอบได้",
+    "zh": "和 Bloom 通话时：你的声音、你们双方说的话，以及同样的记录和记忆，好让 Bloom 能回答。"
+  },
+  "ai.r3.h": {
+    "en": "Recraft",
+    "cs": "Recraft",
+    "ru": "Recraft",
+    "th": "Recraft",
+    "zh": "Recraft"
+  },
+  "ai.r3.s": {
+    "en": "A written description of you, to paint your portrait — never the photo.",
+    "cs": "Psaný popis tebe, aby namaloval tvůj portrét — nikdy ne fotku.",
+    "ru": "Текстовое описание тебя, чтобы нарисовать твой портрет, — никогда не фото.",
+    "th": "คำบรรยายตัวคุณเป็นข้อความ เพื่อวาดภาพเหมือนของคุณ — ไม่ใช่รูปถ่ายเด็ดขาด",
+    "zh": "一段描述你的文字，用来画你的画像——绝不是照片。"
+  },
+  "ai.r4.h": {
+    "en": "Stays on your phone",
+    "cs": "Zůstává v tvém telefonu",
+    "ru": "Остаётся в твоём телефоне",
+    "th": "อยู่ในโทรศัพท์ของคุณ",
+    "zh": "留在你的手机上"
+  },
+  "ai.r4.s": {
+    "en": "Your photos and Bloom's print of your voice. Bloom's own server passes your words on and keeps none of your questions or calls.",
+    "cs": "Tvoje fotky a otisk tvého hlasu, podle kterého tě Bloom pozná. Server Bloom tvá slova jen předá dál a neukládá žádné tvé otázky ani hovory.",
+    "ru": "Твои фото и отпечаток твоего голоса, по которому Bloom тебя узнаёт. Собственный сервер Bloom только передаёт твои слова дальше и не хранит ни твоих вопросов, ни звонков.",
+    "th": "รูปถ่ายของคุณและลายเสียงของคุณที่ Bloom ใช้จดจำคุณ เซิร์ฟเวอร์ของ Bloom แค่ส่งต่อคำพูดของคุณ และไม่เก็บคำถามหรือการโทรของคุณไว้เลย",
+    "zh": "你的照片和 Bloom 用来认出你的声纹。Bloom 自己的服务器只转发你的话，不保存你的任何问题或通话。"
+  },
+  "privacy.ai.title": {
+    "en": "Bloom's AI",
+    "cs": "AI v Bloom",
+    "ru": "ИИ Bloom",
+    "th": "AI ของ Bloom",
+    "zh": "Bloom 的 AI"
+  },
+  "ai.allow": {
+    "en": "Allow Bloom's AI",
+    "cs": "Povolit AI v Bloom",
+    "ru": "Разрешить ИИ Bloom",
+    "th": "อนุญาต AI ของ Bloom",
+    "zh": "允许 Bloom 的 AI"
+  },
+  "ai.notnow": {
+    "en": "Not now",
+    "cs": "Teď ne",
+    "ru": "Не сейчас",
+    "th": "ไว้ทีหลัง",
+    "zh": "以后再说"
   }
 }
