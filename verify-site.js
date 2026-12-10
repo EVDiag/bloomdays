@@ -490,13 +490,14 @@ SECTIONS.push(async () => {
   for (const a of ['who', 'phone', 'leaves', 'ai', 'backup', 'purchases', 'support', 'labels', 'choices', 'security', 'health-data', 'children', 'rights', 'changes', 'contact'])
     check(`#${a} exists`, new RegExp(`<section[^>]*id="${a}"`).test(main));
   const labels = sec('labels');
-  for (const l of ['Name', 'Health', 'Sensitive Info', 'Audio Data', 'Other User Content', 'User ID', 'Purchase History']) check(`#labels lists ${l}`, labels.includes(l));
+  for (const l of ['Name', 'Health', 'Sensitive Info', 'Audio Data', 'Photos or Videos', 'Other User Content', 'User ID', 'Purchase History', 'Product Interaction']) check(`#labels lists ${l}`, labels.includes(l));
+  check('#labels: nine, as App Store Connect and PrivacyInfo.xcprivacy (da6e6d4)', (between(main, /<section[^>]*id="labels"[\s\S]*?<\/section>/).match(/<li>/g) || []).length === 9);
   check('#labels: linked to you, app functionality, not used to track you', /linked to you/i.test(labels) && /app functionality/i.test(labels) && /not used to track you/i.test(labels));
   check('#backup: off unless she turns it on', /off unless you turn it on/i.test(sec('backup')));
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.0 at the top (b74.10, Apple 5.1.2(i))', /Last updated: December 10, 2026 · Version 3\.0/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.1 at the top (b74.10 + points, Apple 5.1.2(i))', /Last updated: December 10, 2026 · Version 3\.1/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -520,17 +521,17 @@ SECTIONS.push(async () => {
   if (!exists('terms.html')) return;
   const main = between(pageText('terms.html'), /<main[\s\S]*?<\/main>/), txt = textOf(main);
   const sec = id => textOf(between(main, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
-  for (const a of ['who', 'what', 'ai', 'pro', 'family', 'use', 'yours', 'liability', 'stores', 'law', 'changes', 'contact'])
+  for (const a of ['who', 'what', 'ai', 'points', 'family', 'use', 'yours', 'liability', 'stores', 'law', 'changes', 'contact'])
     check(`#${a} exists`, new RegExp(`<section[^>]*id="${a}"`).test(main));
   for (const w of ['Roman Franta', 'Singapore', 'support@bloomdays.family']) check(`terms name ${w}`, txt.includes(w));
   check('#what: not birth control, must not be used to prevent pregnancy', /not birth control/.test(sec('what')) && /must not be used to prevent pregnancy/.test(sec('what')));
-  check('#pro: no subscriptions and nothing else to buy', /There are no subscriptions and nothing else to buy in Bloom today\./.test(sec('pro')));
-  check('#pro: no credit packs, no "Always Bloom"', !/buy credits|credit pack|always bloom/i.test(txt));
-  check('#pro: "subscription" only as "no subscriptions"', !/subscription/i.test(sec('pro').replace(/no subscriptions/gi, '')));
+  check('#points: no subscriptions; points are the only thing to buy', /There are no subscriptions\./.test(sec('points')) && /points packs are the only thing to buy/i.test(sec('points')));
+  check('#points: no credits, no "Always Bloom", no Pro', !/buy credits|credit pack|always bloom|\bPro\b/i.test(txt.replace(/professional/gi, '')));
+  check('#points: "subscription" only as "no subscriptions"', !/subscription/i.test(sec('points').replace(/no subscriptions/gi, '')));
   check('#stores: Apple\'s standard EULA linked', main.includes('href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"'));
   check('#law: the laws of Singapore', /governed by the laws of Singapore/.test(sec('law')));
   check('#ai links /privacy.html#ai', main.includes('href="/privacy.html#ai"'));
-  check('Last updated at the top', /Last updated: [A-Z][a-z]+ \d{1,2}, 2026/.test(txt));
+  check('Last updated at the top: December 10, 2026 (points)', /Last updated: December 10, 2026/.test(txt));
 });
 
 // ── §11 phones: widths, tap targets, contrast, text size, the menu, larger text
@@ -800,7 +801,7 @@ SECTIONS.push(async () => {
   const BAN = { all: ['android', 'evdiag', 's.r.o', 'bloom.app', 'coming to google play'],
     cs: ['maminka', 'maminko', 'brzy na google play'], ru: ['андроид', 'мамочк', 'мамуль', 'скоро в google play'], th: ['แอนดรอยด์'], zh: ['安卓', '宝妈', '麻麻'] };
   const SOON = { cs: 'brzy', ru: 'скоро', th: 'เร็วๆ นี้', zh: '即将' };
-  const RECIPIENTS = ['Anthropic', 'OpenAI', 'Recraft', 'Cloudflare', 'RevenueCat', 'Apple', 'Google', 'Resend', 'Health Connect'];
+  const RECIPIENTS = ['Anthropic', 'OpenAI', 'Recraft', 'DeviceCheck', 'Play Integrity', 'Cloudflare', 'RevenueCat', 'Apple', 'Google', 'Resend', 'Health Connect'];
   const plain = h => textOf(h).replace(/\s+/g, ' ');
   for (const l of XX) {
     check(`${l}: src/i18n/${l}.json exists`, B.hasLang(l));
@@ -858,7 +859,7 @@ SECTIONS.push(async () => {
       for (const r of RECIPIENTS) check(`${sum}: names ${r}`, t.includes(r));
       const box = between(h, /<div class="card sage applies"[\s\S]*?<\/div>/);
       check(`${sum}: the box links the English policy and the terms`, box.includes('href="/privacy.html"') && box.includes('href="/terms.html"'));
-      check(`${sum}: eleven rows, as the English table + the support form`, (h.match(/<tr><td/g) || []).length === 11);
+      check(`${sum}: thirteen rows, as the English table + the support form`, (h.match(/<tr><td/g) || []).length === 13);
       check(`${sum}: Roman Franta and Singapore`, t.includes('Roman Franta') && /Singap|Сингап|สิงคโปร์|新加坡/.test(t));
       for (const id of ['who', 'short', 'leaves', 'choices', 'health-data']) check(`${sum}: #${id}`, h.includes(`id="${id}"`));
     }
@@ -1129,8 +1130,8 @@ SECTIONS.push(async () => {
   const allowed = html => html.replace(/\n\s*<a class="howto" href="[^"]*">[^<]*<\/a>/g, '')
     .replace(/\n\s*<p class="get-new">[\s\S]*?<\/p>/g, '').replace(/\n\s*<p class="fine guide-line">[\s\S]*?<\/p>/g, '').replace(/ <a class="faq-guide" href="[^"]*">[^<]*<\/a>/g, '')
     .replace(/ · <a href="\/guide\.html">[^<]*<\/a>/g, '').replace(/<meta name="apple-itunes-app" content="[^"]*">\n/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/g, '');
-  // support.html and privacy.html changed again for Bloom's AI (b74.10, 2026-12-10): §9 and §19 check them now
-  for (const f of ['index.html', 'terms.html', '404.html']) {
+  // support.html and privacy.html changed again for Bloom's AI (b74.10), Home and the terms for points (b70; 2026-12-10): §9, §10, §19, §20 check them now
+  for (const f of ['404.html']) {
     const old = spawnSync('git', ['show', `${process.env.SITE_BASE || '6fdd640'}:${f}`], { cwd: ROOT, encoding: 'utf8' });   // SITE_BASE: the same files under another commit id (a scratch copy)
     if (old.status !== 0) { console.log(`  SKIP ${f} against 6fdd640 (no git history here)`); continue; }
     const a = old.stdout, b = allowed(read(f));
@@ -1332,7 +1333,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.0`, flat(h).includes('3.0'));
+    check(`${f}: version 3.1`, flat(h).includes('3.1'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1348,6 +1349,48 @@ SECTIONS.push(async () => {
   check('en #choices: turn Bloom\'s AI off', /Bloom's AI/.test(flat(secOf(pageText('privacy.html'), 'choices'))));
   check('en #health-data: Recraft gets a description only', /Recraft/.test(flat(secOf(pageText('privacy.html'), 'health-data'))));
   for (const l of B.LANGS) check(`${l}: the support FAQ on Ask Bloom names the switch, not a short note`, B.words(l)['faq.ai.a'].includes('{{app:privacy.ai.title}}') && !/short note/.test(B.words(l)['faq.ai.a']));
+});
+
+// ── §20 points replace Pro (b70; Pro hidden, PRO_ON = false) — the privacy policy, the terms, Home and the FAQ in every language
+//    (the iOS chat's check of the live site, 2026-12-10; worker/src/points.js, checks.js, schema.sql read that day)
+SECTIONS.push(async () => {
+  if (!section(20, 'points replace Pro')) return;
+  const B = require(path.join(ROOT, 'build.js'));
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const P = pageText('privacy.html'), main = flat(between(P, /<main[\s\S]*?<\/main>/)), leaves = flat(secOf(P, 'leaves')), labels = flat(secOf(P, 'labels'));
+  check('privacy: no Pro anywhere', !/\bPro\b/.test(main), (main.match(/.{40}\bPro\b.{40}/) || [''])[0]);
+  check('privacy: no "allowance" or "credits" (they are points now)', !/allowance|credits/i.test(main));
+  check('#labels: Photos or Videos — the portrait photo, sent once to be described, no copy kept', /Photos or Videos — a photo you choose for your portrait, sent once to be described; Bloom keeps no copy/.test(labels));
+  check('#labels: Product Interaction — the points she spends, with her app ID on Bloom\'s server', /Product Interaction — the points you spend on calls, answers and portraits, kept with your app ID on Bloom's server/.test(labels));
+  check('#labels: Purchase History — the points packs she bought', /Purchase History — the points packs you bought/.test(labels));
+  check('#leaves: the points ledger — amounts, kinds, times, no names, nothing she said', /every change to your points/i.test(leaves) && /no names/i.test(leaves) && /nothing you said/.test(leaves) && /call's seconds/.test(leaves));
+  check('#leaves: the once-per-phone check (DeviceCheck, Play Integrity, only a fingerprint of the token kept)', /DeviceCheck/.test(leaves) && /Play Integrity/.test(leaves) && /SHA-256/.test(leaves) && /once per phone/.test(leaves));
+  check('#leaves: points packs bought through Apple or Google, with RevenueCat', /points packs? you buy/.test(leaves) && /RevenueCat/.test(leaves));
+  check('#leaves: the app ID kept by the phone (Keychain / Block Store), so points survive a reinstall', /Keychain/.test(leaves) && /Block Store/.test(leaves));
+  check('#leaves: new checked phones counted by IP address to limit abuse', /phone checks by IP address/.test(leaves));
+  const pur = flat(secOf(P, 'purchases'));
+  check('#purchases: points packs, the store takes the payment, the 10% to her inviter without her name', /points/.test(pur) && /10%/.test(pur) && /never see your card/.test(pur) && !/\bPro\b/.test(pur));
+  check('#choices: points stay with Bloom after Delete all my data, deleted on request', /points/.test(flat(secOf(P, 'choices'))));
+  const T = flat(between(pageText('terms.html'), /<main[\s\S]*?<\/main>/)), tp = flat(secOf(pageText('terms.html'), 'points'));
+  for (const w of ['2,000', '1,000', '10%', 'never run out', 'no cash value', 'refund']) check(`terms #points: ${w}`, tp.includes(w));
+  check('terms: the page description names points, not Pro', /points/.test(B.words('en')['page.terms.desc']) && !/\bPro\b/.test(B.words('en')['page.terms.desc']));
+  const PTS = { en: 'points', cs: 'bod', ru: 'балл', th: 'คะแนน', zh: '积分' }, PORT = { en: 'portrait', cs: 'portrét', ru: 'портрет', th: 'ภาพเหมือน', zh: '画像' };
+  for (const l of B.LANGS) {
+    const W = B.words(l);
+    for (const k of ['home.pro.title', 'home.pro.p', 'home.pro.fine', 'faq.free.a', 'faq.pro.q', 'faq.pro.a', 'page.terms.desc'].filter(k => W[k] !== undefined))
+      check(`${l}: ${k} — points, not Pro`, !/\bPro\b/.test(W[k]), W[k]);
+    for (const k of ['home.pro.title', 'home.pro.p', 'faq.free.a', 'faq.pro.q', 'faq.pro.a']) check(`${l}: ${k} names ${PTS[l]}`, W[k].toLowerCase().includes(PTS[l]), W[k]);
+    check(`${l}: faq.pro.a names Me → Your points`, W['faq.pro.a'].includes('{{app:nav.me}} → {{app:menu.pts}}'));
+    for (const k of ['home.priv.t3', 'faq.data.a']) check(`${l}: ${k} names the portrait photo`, W[k].toLowerCase().includes(PORT[l]), W[k]);
+    if (l !== 'en') {
+      const sum = flat(pageText(`${l}/privacy.html`));
+      check(`${l}/privacy.html: no Pro`, !/\bPro\b/.test(sum));
+      check(`${l}/privacy.html: names points (${PTS[l]})`, sum.toLowerCase().includes(PTS[l]));
+    }
+  }
+  for (const f of ['index.html', 'support.html', ...['cs', 'ru', 'th', 'zh'].flatMap(l => [`${l}/index.html`, `${l}/support.html`])])
+    check(`${f}: no Pro shown (outside the guide's links)`, !/\bPro\b/.test(flat(between(pageText(f), /<main[\s\S]*?<\/main>/))));
 });
 
 module.exports = { ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };

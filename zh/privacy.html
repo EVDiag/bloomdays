@@ -37,7 +37,7 @@
 <section class="wrap page-head narrow">
   <h1>隐私摘要</h1>
   <p class="lede">哪些留在你的手机上，哪些会离开、谁会收到，以及你可以做什么。</p>
-  <p class="fine">隐私政策 3.0 版摘要，最后更新于 2026年12月10日。</p>
+  <p class="fine">隐私政策 3.1 版摘要，最后更新于 2026年12月10日。</p>
 </section>
 
 <section class="wrap narrow section-sm summary">
@@ -54,6 +54,7 @@
       <li>你记录的内容留在你的手机上。不需要注册账号。</li>
       <li>只有功能需要的内容才会离开你的手机：你向 Bloom 提问时的问题，你给她打电话时的通话，你请她画画像时的一张照片，以及在你开启备份后她记忆的一份副本。</li>
       <li>除非你允许Bloom 的 AI，否则任何内容都不会发送给 AI 公司——Bloom 会先问你，你也可以随时关闭。</li>
+      <li>你的积分以你的随机应用 ID 保存在 Bloom 的服务器上——只有数量和时间，从不包括你的名字或你说过的话。</li>
       <li>没有广告。没有追踪。从不出售你的数据。</li>
       <li>你可以随时在应用里导出或删除全部内容。</li>
       <li>有问题？写信到 <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>。</li>
@@ -71,10 +72,12 @@
         <tr><td data-label="内容">你刚刚进行的对话；通话前，你聊天中最近的几条消息</td><td data-label="何时">聊天或通话之后；通话开始时</td><td data-label="谁会收到">Anthropic 为 Bloom 的记忆写一段带日期的简短笔记，再传回你的手机，并为通话做好准备</td><td data-label="保存多久">笔记只保存在你的手机上</td></tr>
         <tr><td data-label="内容">你为画像选的一张照片</td><td data-label="何时">你请 Bloom 画你的画像时</td><td data-label="谁会收到">Bloom 的服务器把照片交给 Anthropic，只用来把你描述成文字；只有这些文字会发给 Recraft，由它按文字作画——绝不是照片</td><td data-label="保存多久">Bloom 的服务器不保存照片、文字或画作的副本；画作会传回你的手机</td></tr>
         <tr><td data-label="内容">Bloom 记忆的一份副本（你是谁、人和事、过去的时刻——不含带日期的笔记）</td><td data-label="何时">仅当你开启“备份 Bloom 的记忆”</td><td data-label="谁会收到">Bloom 的服务器（在 Cloudflare 上）</td><td data-label="保存多久">直到你关闭备份，或点按“忘记 Bloom 学到的一切”</td></tr>
-        <tr><td data-label="内容">在你手机上生成的随机应用 ID（没有姓名，没有邮箱）</td><td data-label="何时">随上述请求一起发送</td><td data-label="谁会收到">Bloom 的服务器；RevenueCat</td><td data-label="保存多久">与你的提问额度、邀请和备份一起保存；可应要求删除</td></tr>
-        <tr><td data-label="内容">你的免费提问额度和邀请码（没有姓名）</td><td data-label="何时">你提问、邀请或使用邀请码时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">在你使用 Bloom 期间；可应要求删除</td></tr>
-        <tr><td data-label="内容">你购买了 Pro，以及购买时间</td><td data-label="何时">你购买 Pro 时</td><td data-label="谁会收到">Apple 或 Google 收款；RevenueCat 告诉 Bloom 你拥有 Pro</td><td data-label="保存多久">按照它们的政策；Bloom 从不会看到你的银行卡</td></tr>
-        <tr><td data-label="内容">技术连接数据（你的 IP 地址、时间）</td><td data-label="何时">随任何请求</td><td data-label="谁会收到">Cloudflare 运行 Bloom 的服务器，用于传送和保护它；Bloom 的服务器还会按 IP 地址统计邀请请求，以防滥用</td><td data-label="保存多久">Cloudflare 的短期日志；计数会定期清除</td></tr>
+        <tr><td data-label="内容">在你手机上生成的随机应用 ID（没有姓名，没有邮箱）；手机还会把它保存在钥匙串（iPhone）或 Google Block Store（装有 Google Play 的手机）里，这样重装后积分会回来</td><td data-label="何时">随上述请求一起发送</td><td data-label="谁会收到">Bloom 的服务器；RevenueCat</td><td data-label="保存多久">与你的积分、邀请和备份一起保存；可应要求删除</td></tr>
+        <tr><td data-label="内容">积分的每一笔变动：类型、数量、变动后的余额、时间、购买或通话的参考编号、通话秒数及其给 Bloom 带来的成本（没有名字，没有你说过的话）</td><td data-label="何时">你获得、购买或使用积分时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">在你使用 Bloom 期间；可应要求删除</td></tr>
+        <tr><td data-label="内容">一次性检查你的手机是真正的 iPhone 或装有 Google Play 的手机：来自 Apple（DeviceCheck）或 Google（Play Integrity）的令牌</td><td data-label="何时">Bloom 第一次启动时，直到检查通过</td><td data-label="谁会收到">Bloom 的服务器请 Apple 或 Google 验证它，只保留它的指纹（SHA-256），这样每部手机只能领一次欢迎积分</td><td data-label="保存多久">在你使用 Bloom 期间；可应要求删除</td></tr>
+        <tr><td data-label="内容">你今天已用的免费回答次数，以及邀请码（没有名字）</td><td data-label="何时">你提问、邀请或使用邀请码时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">在你使用 Bloom 期间；可应要求删除</td></tr>
+        <tr><td data-label="内容">你购买的积分包，以及购买时间</td><td data-label="何时">你购买积分时</td><td data-label="谁会收到">由 Apple 或 Google 收款；RevenueCat 告诉 Bloom 你买了哪一包，Bloom 就加上相应积分（并把其中 10% 给邀请你的朋友，不含你的名字）</td><td data-label="保存多久">按照它们的政策；Bloom 从不会看到你的银行卡</td></tr>
+        <tr><td data-label="内容">技术连接数据（你的 IP 地址、时间）</td><td data-label="何时">随任何请求</td><td data-label="谁会收到">Cloudflare 运行 Bloom 的服务器，用于传送和保护它；Bloom 的服务器还会按 IP 地址统计邀请请求和新的手机检查，以防滥用</td><td data-label="保存多久">Cloudflare 的短期日志；计数会定期清除</td></tr>
         <tr><td data-label="内容">你说出的问题</td><td data-label="何时">如果你点按麦克风而不是打字</td><td data-label="谁会收到">你手机自带的语音识别（Apple 或 Google 的）把它转成文字；Bloom 再把文字作为问题发送</td><td data-label="保存多久">按照 Apple 或 Google 的条款</td></tr>
         <tr><td data-label="内容">你的电子邮箱和消息</td><td data-label="何时">你写信给我们或发送支持表单时</td><td data-label="谁会收到">我们；表单消息经过 Bloom 在 Cloudflare 上的小型发送服务，由 Resend 投递</td><td data-label="保存多久">Bloom 只为回复你而保存；Resend 保存投递记录</td></tr>
       </tbody>
@@ -104,8 +107,9 @@
       <li>清除 Bloom 学到的内容，包括手机上和备份里的：<em>忘记 Bloom 学到的一切</em>。</li>
       <li>忘记一个声音或全部声音：<em>Bloom 认识的声音</em>。</li>
       <li>关闭Bloom 的 AI：我 → 隐私与数据 → <em>Bloom 的 AI</em>。关闭期间，任何内容都不会发送给任何 AI 公司。</li>
+      <li><em>删除我的全部数据</em> 会清空你的手机；你的积分按你的手机留在 Bloom，重新安装 Bloom 后会回来——除非你请我们删除。</li>
       <li>关闭记忆备份，或者完全不使用提问和通话——Bloom 的其他功能照样可用。</li>
-      <li>请我们查看、更正或删除保存在 Bloom 服务器上的任何内容：写信到 <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>。我们会在 30 天内回复。</li>
+      <li>请我们查看、更正或删除保存在 Bloom 服务器上的任何内容（你的积分、备份或邀请）：写信到 <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>。我们会在 30 天内回复。</li>
     </ul>
   </section>
 
