@@ -37,6 +37,9 @@ place in the app it names is an app word (`{{app:…}}` from `src/app-words.json
 walked in the app: `node tools/site/guide-walk.js --app www --all` in Bloom-app (Playwright), then
 `node tools/site/guide-walk.js --check ../bloomdays`. Its pictures come from `node tools/site/screens.js --lang <xx> --only …`.
 After an app build renames a menu: `node build.js --app ../Bloom-app/www/i18n`, the walk, `node build.js`, `node verify-site.js`.
+The points numbers the site states (2,000 to start, 1,000 each side of an invite, 10 %, three free answers a day) are the worker's own:
+`guide-walk.js --check` reads `worker/wrangler.toml` and fails when a page says another number, or names a price per call minute,
+answer or portrait (the app always shows the current one). The pictures show the app as her phone does: points on, Bloom's AI allowed.
 
 ## For search engines
 

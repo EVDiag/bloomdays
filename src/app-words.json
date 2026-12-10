@@ -475,27 +475,6 @@
     "th": "ล็อกแอป",
     "zh": "应用锁"
   },
-  "menu.pro": {
-    "en": "Upgrade to Pro",
-    "cs": "Upgrade na Pro",
-    "ru": "Перейти на Pro",
-    "th": "อัปเกรดเป็น Pro",
-    "zh": "升级Pro"
-  },
-  "pro.locked.cta": {
-    "en": "Unlock with Pro",
-    "cs": "Odemknout s Pro",
-    "ru": "Открыть с Pro",
-    "th": "ปลดล็อกด้วย Pro",
-    "zh": "解锁Pro"
-  },
-  "pro.locked.title": {
-    "en": "A Pro tool",
-    "cs": "Nástroj Bloom Pro",
-    "ru": "Инструмент Pro",
-    "th": "เครื่องมือสำหรับ Pro",
-    "zh": "Pro专属工具"
-  },
   "nb.diaper.both": {
     "en": "Both",
     "cs": "Obojí",
@@ -537,13 +516,6 @@
     "ru": "Последний день",
     "th": "วันสุดท้าย",
     "zh": "最后一天"
-  },
-  "per.ended.today": {
-    "en": "It ended today",
-    "cs": "Skončila dnes",
-    "ru": "Закончилась сегодня",
-    "th": "หมดวันนี้แล้ว",
-    "zh": "今天结束了"
   },
   "per.remove": {
     "en": "Remove this period",
@@ -642,5 +614,61 @@
     "ru": "Твои баллы",
     "th": "คะแนนของคุณ",
     "zh": "你的积分"
+  },
+  "per.none.today": {
+    "en": "No bleeding today",
+    "cs": "Dnes už nekrvácím",
+    "ru": "Сегодня крови нет",
+    "th": "วันนี้ไม่มีเลือดออก",
+    "zh": "今天没有出血"
+  },
+  "per.flow": {
+    "en": "Today's flow",
+    "cs": "Dnešní krvácení",
+    "ru": "Выделения сегодня",
+    "th": "ปริมาณประจำเดือนวันนี้",
+    "zh": "今天的经量"
+  },
+  "mem.row": {
+    "en": "What Bloom remembers",
+    "cs": "Co si Bloom pamatuje",
+    "ru": "Что помнит Bloom",
+    "th": "สิ่งที่ Bloom จำได้",
+    "zh": "Bloom 记得的事"
+  },
+  "face.me": {
+    "en": "Your picture",
+    "cs": "Tvůj obrázek",
+    "ru": "Ваш портрет",
+    "th": "รูปของคุณ",
+    "zh": "你的头像"
+  },
+  "face.paint": {
+    "en": "Paint from a photo",
+    "cs": "Namalovat z fotky",
+    "ru": "Нарисовать по фото",
+    "th": "วาดจากรูปถ่าย",
+    "zh": "照片画成画像"
+  },
+  "paint.go": {
+    "en": "Paint it",
+    "cs": "Namalovat",
+    "ru": "Нарисовать",
+    "th": "วาดเลย",
+    "zh": "开始画"
+  },
+  "pts.month": {
+    "en": "This month",
+    "cs": "Tento měsíc",
+    "ru": "Этот месяц",
+    "th": "เดือนนี้",
+    "zh": "本月"
+  },
+  "pts.list": {
+    "en": "Every change",
+    "cs": "Všechny pohyby",
+    "ru": "Все изменения",
+    "th": "ทุกรายการ",
+    "zh": "所有变动"
   }
 }

@@ -290,9 +290,9 @@ const SECTIONS = [];
 SECTIONS.push(async () => {
   if (!section(4, 'home')) return;
   const h = pageText('index.html'), main = between(h, /<main[\s\S]*?<\/main>/);
-  const order = ['chapters', 'ask', 'family', 'privacy', 'pro', 'get'].map(id => main.indexOf(`id="${id}"`));
+  const order = ['chapters', 'ask', 'family', 'privacy', 'points', 'get'].map(id => main.indexOf(`id="${id}"`));
   check('six anchors exist', order.every(i => i >= 0), JSON.stringify(order));
-  check('…in order: chapters ask family privacy pro get', order.every((v, i) => i === 0 || v > order[i - 1]));
+  check('…in order: chapters ask family privacy points get', order.every((v, i) => i === 0 || v > order[i - 1]));
   const heroEnd = main.indexOf('id="chapters"');
   check('hero: <h1>Bloom</h1>', /<h1[^>]*>Bloom<\/h1>/.test(main.slice(0, heroEnd)));
   check('hero: both badges before #chapters', main.slice(0, heroEnd).includes('data-store="appStore"') && main.slice(0, heroEnd).includes('data-store="googlePlay"'));
@@ -307,9 +307,9 @@ SECTIONS.push(async () => {
   check('#ask names Anthropic and OpenAI', /Anthropic/.test(ask) && /OpenAI/.test(ask));
   const fam = between(main, /<section[^>]*id="family"[\s\S]*?<\/section>/);
   check('#family: three faces or more', (fam.match(/src="\/img\/paint\/av-/g) || []).length >= 3);
-  const pro = between(main, /<section[^>]*id="pro"[\s\S]*?<\/section>/);
-  check('#pro: no price', !!pro && !/[$€£]|USD|\bprice/i.test(textOf(pro)));
-  check('#pro: no feature that does not exist yet', !/sweepstake|partner sync|weekly letters/i.test(pro));
+  const pts = between(main, /<section[^>]*id="points"[\s\S]*?<\/section>/);
+  check('#points: no price', !!pts && !/[$€£]|USD|\bprice/i.test(textOf(pts)));
+  check('#points: no feature that does not exist yet', !/sweepstake|partner sync|weekly letters/i.test(pts));
   const get = between(main, /<section[^>]*id="get"[\s\S]*?<\/section>/);
   check('#get: not birth control', /not birth control/.test(get));
   check('badge files exist', exists('img/badges/app-store.svg') && exists('img/badges/google-play.svg'));
@@ -1005,9 +1005,10 @@ SECTIONS.push(async () => {
 });
 
 // ── §15 the guide (guide.html in every language): its screens, its sections, its words
-const GUIDE_SHOTS = ['start', 'cycle-today', 'trying-today', 'today-pregnant', 'newborn-now', 'peri-today', 'ask', 'us', 'privacy', 'pro'];
+const GUIDE_SHOTS = ['start', 'cycle-today', 'trying-today', 'today-pregnant', 'newborn-now', 'peri-today', 'ask', 'us', 'privacy', 'points'];
 SECTIONS.push(async () => {
   if (!section(15, 'the guide — its screens')) return;
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) check(`img/screens${l === 'en' ? '' : '/' + l}: no pro.webp left (points replace Pro)`, !exists(l === 'en' ? 'img/screens/pro.webp' : `img/screens/${l}/pro.webp`));
   for (const l of ['en', 'cs', 'ru', 'th', 'zh']) for (const n of GUIDE_SHOTS) {
     const p = l === 'en' ? `img/screens/${n}.webp` : `img/screens/${l}/${n}.webp`;
     if (!exists(p)) { check(`${p} exists`, false); continue; }
@@ -1018,8 +1019,8 @@ SECTIONS.push(async () => {
 });
 
 // the guide's sections, in order, and each one's picture
-const GUIDE_SECS = ['start', 'cycle', 'trying', 'pregnant', 'newborn', 'peri', 'ask', 'family', 'privacy', 'pro'];
-const GUIDE_SHOT_OF = { start: 'start', cycle: 'cycle-today', trying: 'trying-today', pregnant: 'today-pregnant', newborn: 'newborn-now', peri: 'peri-today', ask: 'ask', family: 'us', privacy: 'privacy', pro: 'pro' };
+const GUIDE_SECS = ['start', 'cycle', 'trying', 'pregnant', 'newborn', 'peri', 'ask', 'family', 'privacy', 'points'];
+const GUIDE_SHOT_OF = { start: 'start', cycle: 'cycle-today', trying: 'trying-today', pregnant: 'today-pregnant', newborn: 'newborn-now', peri: 'peri-today', ask: 'ask', family: 'us', privacy: 'privacy', points: 'points' };
 // words that must stand in their section, per language: not birth control (Trying), not medical advice (Ask Bloom), the kicks warning (Pregnancy)
 const GUIDE_MUST = {
   en: { trying: ['not birth control'], ask: ['not medical advice'], pregnant: ['midwife', 'straight away', 'any hour', 'fewer movements'] },
@@ -1035,9 +1036,7 @@ SECTIONS.push(async () => {
   const B = require(path.join(ROOT, 'build.js'));
   check('siteForm drops a price: "Upgrade to Pro · $3 lifetime" → "Upgrade to Pro"', B.siteForm('Upgrade to Pro · $3 lifetime', 'menu.pro') === 'Upgrade to Pro', B.siteForm('Upgrade to Pro · $3 lifetime', 'menu.pro'));
   check('siteForm drops a price: "升级Pro · $3终身有效" → "升级Pro"', B.siteForm('升级Pro · $3终身有效', 'menu.pro') === '升级Pro');
-  const aw = JSON.parse(read('src/app-words.json'));
-  for (const k of ['menu.pro', 'pro.locked.cta']) for (const l of ['en', 'cs', 'ru', 'th', 'zh'])
-    check(`app word ${k} (${l}) has no price`, aw[k] && typeof aw[k][l] === 'string' && !/[$\d]/.test(aw[k][l]), aw[k] && aw[k][l]);
+  // (the app words' price: §21 (c), every key)
   for (const l of GUIDE_LANGS_BUILT) {
     const f = l === 'en' ? 'guide.html' : `${l}/guide.html`;
     if (!exists(f)) { check(`${f} exists`, false); continue; }
@@ -1097,7 +1096,7 @@ SECTIONS.push(async () => {
 SECTIONS.push(async () => {
   if (!section(15, 'the guide — the way in')) return;
   const B = require(path.join(ROOT, 'build.js'));
-  const HOWTO = ['cycle', 'trying', 'pregnant', 'newborn', 'peri', 'ask', 'family', 'privacy', 'pro'];
+  const HOWTO = ['cycle', 'trying', 'pregnant', 'newborn', 'peri', 'ask', 'family', 'privacy', 'points'];
   for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
     const root = l === 'en' ? '' : '/' + l, home = l === 'en' ? 'index.html' : `${l}/index.html`, guide = l === 'en' ? 'guide.html' : `${l}/guide.html`;
     if (!exists(home) || !exists(guide)) { check(`${home} and ${guide} exist`, false); continue; }
@@ -1108,12 +1107,13 @@ SECTIONS.push(async () => {
     for (const x of HOWTO) check(`${guide}: #${x} exists`, gids.has(x));
     const ch = [...h.matchAll(/<article class="card chapter">[\s\S]*?<\/article>/g)].map(m => m[0]);
     check(`${home}: each chapter card links its own part of the guide`, ch.length === 5 && ch.every((c, i) => c.includes(`href="${root}/guide.html#${HOWTO[i]}"`)));
-    for (const sec of ['ask', 'family', 'privacy', 'pro']) check(`${home} #${sec}: links the guide's #${sec}`, between(h, new RegExp(`<section[^>]*id="${sec}"[\\s\\S]*?</section>`)).includes(`href="${root}/guide.html#${sec}"`));
+    for (const sec of ['ask', 'family', 'privacy', 'points']) check(`${home} #${sec}: links the guide's #${sec}`, between(h, new RegExp(`<section[^>]*id="${sec}"[\\s\\S]*?</section>`)).includes(`href="${root}/guide.html#${sec}"`));
     check(`${home} #get: "New to Bloom?" links #start`, between(h, /<section[^>]*id="get"[\s\S]*?<\/section>/).includes(`href="${root}/guide.html#start"`));
     const sup = pageText(l === 'en' ? 'support.html' : `${l}/support.html`);
     check(`${l} support: Write to us links the guide`, between(sup, /<section[^>]*id="write"[\s\S]*?<\/section>/).includes(`href="${root}/guide.html"`));
-    for (const [q, x] of [['export', 'privacy'], ['invite', 'family'], ['pro', 'pro']]) {
-      const ans = between(sup, new RegExp(`<summary>${B.words(l)[`faq.${q}.q`].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</summary>[\\s\\S]*?</details>`));
+    for (const [q, x] of [['export', 'privacy'], ['invite', 'family'], ['points', 'points']]) {
+      const qw = B.words(l)[`faq.${q}.q`];   // a renamed key that is not there yet fails here, it does not stop the run
+      const ans = qw ? between(sup, new RegExp(`<summary>${qw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</summary>[\\s\\S]*?</details>`)) : '';
       check(`${l} support FAQ "${q}": links the guide's #${x}`, ans.includes(`href="${root}/guide.html#${x}"`));
     }
     for (const f of B.pagesFor(l)) {
@@ -1378,10 +1378,10 @@ SECTIONS.push(async () => {
   const PTS = { en: 'points', cs: 'bod', ru: 'балл', th: 'คะแนน', zh: '积分' }, PORT = { en: 'portrait', cs: 'portrét', ru: 'портрет', th: 'ภาพเหมือน', zh: '画像' };
   for (const l of B.LANGS) {
     const W = B.words(l);
-    for (const k of ['home.pro.title', 'home.pro.p', 'home.pro.fine', 'faq.free.a', 'faq.pro.q', 'faq.pro.a', 'page.terms.desc'].filter(k => W[k] !== undefined))
+    for (const k of ['home.points.title', 'home.points.p', 'home.points.fine', 'faq.free.a', 'faq.points.q', 'faq.points.a', 'page.terms.desc'].filter(k => W[k] !== undefined))
       check(`${l}: ${k} — points, not Pro`, !/\bPro\b/.test(W[k]), W[k]);
-    for (const k of ['home.pro.title', 'home.pro.p', 'faq.free.a', 'faq.pro.q', 'faq.pro.a']) check(`${l}: ${k} names ${PTS[l]}`, W[k].toLowerCase().includes(PTS[l]), W[k]);
-    check(`${l}: faq.pro.a names Me → Your points`, W['faq.pro.a'].includes('{{app:nav.me}} → {{app:menu.pts}}'));
+    for (const k of ['home.points.title', 'home.points.p', 'faq.free.a', 'faq.points.q', 'faq.points.a']) check(`${l}: ${k} names ${PTS[l]}`, !!W[k] && W[k].toLowerCase().includes(PTS[l]), W[k]);
+    check(`${l}: faq.points.a names Me → Your points`, !!W['faq.points.a'] && W['faq.points.a'].includes('{{app:nav.me}} → {{app:menu.pts}}'));
     for (const k of ['home.priv.t3', 'faq.data.a']) check(`${l}: ${k} names the portrait photo`, W[k].toLowerCase().includes(PORT[l]), W[k]);
     if (l !== 'en') {
       const sum = flat(pageText(`${l}/privacy.html`));
@@ -1391,6 +1391,74 @@ SECTIONS.push(async () => {
   }
   for (const f of ['index.html', 'support.html', ...['cs', 'ru', 'th', 'zh'].flatMap(l => [`${l}/index.html`, `${l}/support.html`])])
     check(`${f}: no Pro shown (outside the guide's links)`, !/\bPro\b/.test(flat(between(pageText(f), /<main[\s\S]*?<\/main>/))));
+});
+
+// ── §21 the guide follows b74.10 and points (2026-12-10, claude/bloom-website-guide-points-plan.md)
+SECTIONS.push(async () => {
+  if (!section(21, 'the guide follows b74.10 and points')) return;
+  const B = require(path.join(ROOT, 'build.js'));
+  // (a) pro became points everywhere at once: no id or link named pro is left, and every link into a guide lands on a section of it
+  const written = [...PAGES, ...XX_PAGES];
+  for (const f of written) {
+    const h = read(f);
+    check(`${f}: no id="pro"`, !/\sid="pro"/.test(h));
+    check(`${f}: no link to #pro`, !/href="[^"]*#pro"/.test(h), (h.match(/href="[^"]*#pro"/) || [''])[0]);
+    for (const m of h.matchAll(/href="((?:\/(cs|ru|th|zh))?\/guide\.html)#([^"]+)"/g)) {
+      const g = m[2] ? `${m[2]}/guide.html` : 'guide.html';
+      check(`${f}: ${m[1]}#${m[3]} lands on a section of that guide`, exists(g) && idsOf(read(g)).has(m[3]));
+    }
+  }
+  const gl = read('guide.html');
+  check('guide.html: the contents list and the sections end with #points', /<li><a href="#points">/.test(gl) && /<section class="guide-sec" id="points">/.test(gl));
+  // (b) no Pro where she reads the guide · (d) It ended today left the app with b62 · (e) the points section · (g) b74.10 and b62 in the steps
+  const NUMS = { en: ['2,000', '1,000', '10%'], cs: ['2\u00a0000', '1\u00a0000', '10\u00a0%'], ru: ['2\u00a0000', '1\u00a0000', '10\u00a0%'], th: ['2,000', '1,000', '10%'], zh: ['2,000', '1,000', '10%'] };
+  for (const l of B.LANGS) {
+    const f = l === 'en' ? 'guide.html' : `${l}/guide.html`, W = B.words(l), page = pageText(f);
+    const main = textOf(between(page, /<main[\s\S]*?<\/main>/));
+    const PRO = /(?<![\p{Script=Latin}\p{Script=Cyrillic}\d])Pro(?![\p{Script=Latin}\p{Script=Cyrillic}\d])/u;   // the word Pro: Czech "Proč" (why) is not it, Chinese "升级Pro" is
+    check(`${f}: no Pro`, !PRO.test(main), (main.match(new RegExp('.{0,30}' + PRO.source + '.{0,30}', 'u')) || [''])[0]);
+    const proWords = Object.entries(W).filter(([, v]) => /\{\{app:(menu\.pro|pro\.locked\.[a-z]+)\}\}/.test(v)).map(([k]) => k);
+    check(`${l}: no word names Pro's app words (menu.pro, pro.locked.*)`, proWords.length === 0, proWords.join(' '));
+    const ended = Object.entries(W).filter(([, v]) => v.includes('{{app:per.ended.today}}')).map(([k]) => k);
+    check(`${l}: no word names It ended today (b62: No bleeding today)`, ended.length === 0, ended.join(' '));
+    check(`${l}: guide.points.where is Me → Your points`, W['guide.points.where'] === '<span>{{app:nav.me}}</span> {{{guide.A}}} <span>{{app:menu.pts}}</span>', W['guide.points.where']);
+    const gp = Object.entries(W).filter(([k]) => k.startsWith('guide.points.')).map(([, v]) => v).join(' ');
+    for (const n of NUMS[l]) check(`${l}: the points section says ${JSON.stringify(n)} (the worker's own numbers: guide-walk --check)`, gp.includes(n));
+    check(`${l}: First steps names Allow Bloom's AI (b74.10: setup's last step)`, (W['guide.start.step1'] || '').includes('{{app:ai.allow}}'));
+    const ask = Object.entries(W).filter(([k]) => k.startsWith('guide.ask.')).map(([, v]) => v).join(' ');
+    check(`${l}: Ask names Allow Bloom's AI and its switch (Me → Privacy & data → Bloom's AI)`, ask.includes('{{app:ai.allow}}') && /\{\{app:menu\.privacy\}\}[\s\S]{0,80}\{\{app:privacy\.ai\.title\}\}/.test(ask));
+    check(`${l}: Privacy names the Bloom's AI switch`, Object.entries(W).some(([k, v]) => /^guide\.privacy\.step\d$/.test(k) && v.includes('{{app:privacy.ai.title}}')));
+    for (const sId of ['cycle', 'peri']) check(`${l}: ${sId} ends a period with No bleeding today (b62)`, Object.entries(W).some(([k, v]) => k.startsWith(`guide.${sId}.step`) && v.includes('{{app:per.none.today}}')));
+    for (const id of ['ask', 'points']) {
+      const sec = between(page, new RegExp(`<section class="guide-sec" id="${id}"[\\s\\S]*?</section>`));
+      check(`${f} #${id}: six steps`, (between(sec, /<ol class="steps">[\s\S]*?<\/ol>/).match(/<li>/g) || []).length === 6);
+    }
+  }
+  const aw = JSON.parse(read('src/app-words.json'));
+  check('app-words: It ended today is gone (it left the packs with b62)', !('per.ended.today' in aw));
+  // (c) every app word the site lists is used by some page's words, and none holds a price (all keys; menu.pro and pro.locked.* left with Pro)
+  const used = new Set();
+  for (const l of B.LANGS) for (const v of Object.values(B.words(l))) for (const m of String(v).matchAll(/\{\{app:([^}]+)\}\}/g)) used.add(m[1].trim());
+  for (const t of fs.readdirSync(path.join(ROOT, 'src', 'pages'))) for (const m of read(`src/pages/${t}`).matchAll(/\{\{app:([^}]+)\}\}/g)) used.add(m[1].trim());
+  const unused = Object.keys(aw).filter(k => !used.has(k));
+  check('app-words: every word listed is used by a page', unused.length === 0, unused.join(' '));
+  const priced = Object.entries(aw).filter(([, by]) => Object.values(by).some(v => /\$|[€£¥₽฿]\s?\d|\d\s?(Kč|₽|฿|元)/.test(v))).map(([k]) => k);
+  check('app-words: no word holds a price', priced.length === 0, priced.join(' '));
+  // (f) a number's groups are joined by a no-break space where a language spaces them (2 000), never a plain space that can break the line
+  for (const l of B.LANGS) {
+    const split = Object.entries(B.words(l)).filter(([, v]) => /\d \d{3}(?!\d)/.test(v)).map(([k]) => k);
+    check(`${l}: numbers keep their groups together (U+00A0, not a space)`, split.length === 0, split.join(' '));
+  }
+  // (h) b61 painted Send as a paper plane right of the box (www/js/bloom.js #aiSendBtn, ui-plane): the guide says so, and no
+  // guide word says "the arrow" any more (review I1; guide-walk's PLACES checks the plane is there and right of the field)
+  const PLANE = { en: /paper plane/, cs: /papírové letadélko/, ru: /бумажный самолётик/, th: /เครื่องบินกระดาษ/, zh: /纸飞机/ };
+  const ARROW = { en: /\barrow\b/i, cs: /šipk/i, ru: /стрелк/i, th: /ลูกศร/, zh: /箭头/ };
+  for (const l of B.LANGS) {
+    const W = B.words(l), send = W['guide.ask.step1'] || '';
+    check(`${l}: Ask's step 1 names Send by its paper plane (b61)`, PLANE[l].test(send) && send.includes('{{app:ask.send}}'), send);
+    const arrows = Object.entries(W).filter(([k, v]) => k.startsWith('guide.') && ARROW[l].test(v)).map(([k]) => k);
+    check(`${l}: no guide word names an arrow (Send is a paper plane since b61)`, arrows.length === 0, arrows.join(' '));
+  }
 });
 
 module.exports = { ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };
