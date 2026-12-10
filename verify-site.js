@@ -1451,7 +1451,8 @@ SECTIONS.push(async () => {
   }
   // (h) b61 painted Send as a paper plane right of the box (www/js/bloom.js #aiSendBtn, ui-plane): the guide says so, and no
   // guide word says "the arrow" any more (review I1; guide-walk's PLACES checks the plane is there and right of the field)
-  const PLANE = { en: /paper plane/, cs: /papírové letadélko/, ru: /бумажный самолётик/, th: /เครื่องบินกระดาษ/, zh: /纸飞机/ };
+  const PLANE = { en: /paper plane/, cs: /papírov\S* vlaštovk/,   // Roman's word: papírová vlaštovka (2026-12-10)
+                  ru: /бумажный самолётик/, th: /เครื่องบินกระดาษ/, zh: /纸飞机/ };
   const ARROW = { en: /\barrow\b/i, cs: /šipk/i, ru: /стрелк/i, th: /ลูกศร/, zh: /箭头/ };
   for (const l of B.LANGS) {
     const W = B.words(l), send = W['guide.ask.step1'] || '';

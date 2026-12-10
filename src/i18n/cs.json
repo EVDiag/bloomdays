@@ -308,7 +308,7 @@
   "guide.ask.title": "Zeptej se Bloom",
   "guide.ask.for": "Napiš Bloom, nebo jí zavolej a mluv. Odpovídá srozumitelně, pamatuje si, co jsi jí řekla, a řekne ti, kdy je potřeba lékař nebo porodní asistentka.",
   "guide.ask.where": "Telefon vpravo nahoře (<em>{{app:orb.label}}</em>)",
-  "guide.ask.step1": "Klepni na telefon vpravo nahoře. Napiš otázku do pole a klepni na papírové letadélko vpravo od něj (<em>{{app:ask.send}}</em>) — nebo klepni na jednu z otázek, které Bloom nabízí.",
+  "guide.ask.step1": "Klepni na telefon vpravo nahoře. Napiš otázku do pole a klepni na papírovou vlaštovku vpravo od něj (<em>{{app:ask.send}}</em>) — nebo klepni na jednu z otázek, které Bloom nabízí.",
   "guide.ask.step2": "Chceš raději mluvit? Klepni na <em>{{app:call.cta}}</em> a mluv jako s kamarádkou; pod tlačítkem Bloom ukáže, kolik bodů stojí minuta. Až budeš hotová, klepni na <em>{{app:call.end}}</em>.",
   "guide.ask.step3": "<em>{{app:voice.read}}</em> — Bloom ti své odpovědi přečte nahlas.",
   "guide.ask.step4": "Bloom si pamatuje, co jí svěříš — tvoje blízké, tvoje data — abys nemusela pokaždé začínat znovu. Vymazání: <em>{{app:nav.me}}</em> → <em>{{app:menu.privacy}}</em> → <em>{{app:privacy.aiforget}}</em>.",
