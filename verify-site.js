@@ -497,7 +497,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.1 at the top (b74.10 + points, Apple 5.1.2(i))', /Last updated: December 10, 2026 · Version 3\.1/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.2 at the top (her own backup, the PIN; 2026-12-11)', /Last updated: December 11, 2026 · Version 3\.2/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -859,7 +859,7 @@ SECTIONS.push(async () => {
       for (const r of RECIPIENTS) check(`${sum}: names ${r}`, t.includes(r));
       const box = between(h, /<div class="card sage applies"[\s\S]*?<\/div>/);
       check(`${sum}: the box links the English policy and the terms`, box.includes('href="/privacy.html"') && box.includes('href="/terms.html"'));
-      check(`${sum}: thirteen rows, as the English table + the support form`, (h.match(/<tr><td/g) || []).length === 13);
+      check(`${sum}: fourteen rows, as the English table + the support form (her own backup since 3.2)`, (h.match(/<tr><td/g) || []).length === 14);
       check(`${sum}: Roman Franta and Singapore`, t.includes('Roman Franta') && /Singap|Сингап|สิงคโปร์|新加坡/.test(t));
       for (const id of ['who', 'short', 'leaves', 'choices', 'health-data']) check(`${sum}: #${id}`, h.includes(`id="${id}"`));
     }
@@ -1333,7 +1333,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.1`, flat(h).includes('3.1'));
+    check(`${f}: version 3.2`, flat(h).includes('3.2'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1462,5 +1462,106 @@ SECTIONS.push(async () => {
   }
 });
 
-module.exports = { ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };
+// ── §22 her own backup (b71) and the PIN, a lock on the screen — privacy 3.2 (2026-12-11, claude/bloom-website-privacy-backup-plan.md;
+// the app chat's words: Bloom-app/tools/paint/raw/onb-website.md). Her backup: a locked copy in her own Google Drive or iCloud,
+// only if she turns it on, never on Bloom's server; the memory backup on Bloom's server is a separate thing and stays.
+SECTIONS.push(async () => {
+  if (!section(22, 'her own backup and the PIN (privacy 3.2)')) return;
+  const AWB = JSON.parse(read('src/app-words.json')), aw = (k, l) => ((AWB[k] || {})[l] || '');
+  for (const k of ['bk.where.drive', 'bk.where.icloud', 'onb.welcome.restore']) check(`app-words: ${k} (the app's own word)`, !!AWB[k]);
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  // (a) the English policy
+  const h = pageText('privacy.html'), all = flat(h), sec = id => flat(secOf(h, id));
+  const drive = aw('bk.where.drive', 'en'), icloud = aw('bk.where.icloud', 'en'), restore = aw('onb.welcome.restore', 'en');
+  check('privacy: Last updated: December 11, 2026 · Version 3.2', /Last updated: December 11, 2026 · Version 3\.2/.test(all));
+  const ids = [...h.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
+  check('privacy: #own-backup right after #leaves', ids.includes('own-backup') && ids.indexOf('own-backup') === ids.indexOf('leaves') + 1, ids.join(' '));
+  const own = sec('own-backup');
+  check('#own-backup: off until she turns it on', /off until you turn it on/i.test(own));
+  check(`#own-backup: in her own ${drive || 'Drive'} or her own ${icloud || 'iCloud'}`, !!drive && !!icloud && own.includes(`your own ${drive}`) && own.includes(`your own ${icloud}`));
+  check('#own-backup: locked on the phone first (AES-256)', own.includes('AES-256'));
+  check("#own-backup: Bloom's server never receives it", own.includes("Bloom's server never receives it"));
+  check('#own-backup: Google, Apple and Bloom cannot open it', own.includes('Google, Apple and Bloom cannot open'));
+  check('#own-backup: never holds her voice', own.includes('never holds your voice'));
+  check(`#own-backup: ${restore || 'Restore my Bloom'} on a new phone`, !!restore && own.includes(restore));
+  check('#own-backup: turning it off, and Delete all my data, delete it', own.includes('Turning the backup off deletes the copy') && own.includes('Delete all my data deletes it too'));
+  const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
+  check('#leaves: thirteen rows (her own backup added)', rows.length === 13, String(rows.length));
+  const mem = rows.findIndex(r => r.startsWith('A copy of what Bloom remembers')), hers = mem >= 0 ? rows[mem + 1] || '' : '';
+  check("#leaves: her backup's row right after the memory backup's — her own account, never Bloom's server", hers.startsWith('A locked copy of your Bloom') && !!drive && hers.includes(drive) && hers.includes(icloud) && hers.includes("Bloom's server never receives it"), hers);
+  const phone = sec('phone'), rm = phone.split(/(?<=\.)\s+/).filter(s => /remove the app/.test(s));
+  check('#phone: with her backup on, a locked copy of it all but the voices also goes to her own Drive or iCloud', !!drive && phone.includes(`a locked copy of all of it except the voices also goes to your own ${drive} or ${icloud}`));
+  const sn = phone.split(/(?<=\.)\s+/), iv = sn.findIndex(x => x.startsWith('So are the voices'));
+  check('#phone: "So are the voices…" still follows "stored on your phone only" (her backup comes after, without the voices)', iv > 0 && sn[iv - 1].includes('is stored on your phone only'), sn[iv - 1] || 'no "So are the voices"');
+  const only = all.split(/(?<=\.)\s+/).filter(x => /(stored|lives|kept|stays) on your phone only|only on your phone/.test(x));
+  check('privacy: "on your phone only" is said once — in #phone, where her backup follows', only.length === 1 && only[0].includes('is stored on your phone only'), only.join(' | '));
+  check("#leaves: the dated note lives on her phone — and in her own backup if it is on", rows.some(r => r.startsWith('The conversation you just had') && r.includes('The note lives on your phone, and in your own backup if it is on')));
+  check('#phone: "remove the app" never takes her backup with it', rm.length > 0 && rm.every(s => s.includes('your backup, if it is on, stays in your own account')), rm.join(' | '));
+  check('#backup: the memory backup says it is separate from hers', sec('backup').includes('separate from your own backup'));
+  check('#choices: turning her backup off deletes the copy', sec('choices').includes('Turn your backup off') && sec('choices').includes('The copy in your account is deleted'));
+  const secu = sec('security');
+  check("#security: the PIN is a lock on the screen, and it doesn't encrypt", secu.includes('a lock on the screen') && secu.includes('does not encrypt'));
+  check('#security: her backup is locked on her phone before it leaves', secu.includes('Your own backup is locked on your phone (AES-256) before it leaves'));
+  check('#security: no "Bloom can add a PIN" as protection any more', !secu.includes('Bloom can add a PIN'));
+  // two backups on one page: wherever "backup" means the one on Bloom's server, it says "memory backup" (review focus 2)
+  check('#security: "not encrypted" is said of the memory backup only', secu.includes('but the memory backup is not encrypted') && !/but the backup is not encrypted/.test(secu));
+  check("#leaves: the app ID's row keeps the memory backup, by name", rows.some(r => r.startsWith('A random app ID') && r.includes('memory backup')));
+  // review I1: the memory backup's row and hers sit one above the other — each says whose backup its "turn off" means
+  check("#leaves: the memory backup's row says turn the memory backup off", (rows[mem] || '').includes('Until you turn the memory backup off'), rows[mem] || '');
+  check("#leaves: her row says turn your backup off — never \"the backup\"", hers.includes('Until you turn your backup off') && !/the backup/.test(hers), hers);
+  const ch = sec('choices');
+  check('#choices: Forget reaches the memory backup, by name', ch.includes('on your phone and in the memory backup'));
+  check("#choices: what we keep on Bloom's server names the memory backup", ch.includes('your points, memory backup or invites'));
+  check('#choices: Delete all my data also deletes her backup', ch.includes('and your backup if it is on'));
+  const short = (all.match(/Only what a feature needs leaves your phone:[^.]*\./) || [''])[0];
+  check('the short version names both backups apart', short.includes('the memory backup') && !!drive && short.includes(`a locked copy of your Bloom in your own ${drive} or ${icloud}`), short);
+  // (b) Task 3 — the summaries (cs ru th zh), the support page's answers, Home's card and the guide, in five languages
+  const I18N = {}, W = l => (I18N[l] = I18N[l] || JSON.parse(read(`src/i18n/${l}.json`))), pre = l => (l === 'en' ? '' : `${l}/`);
+  const DATE = { cs: '11. prosince 2026', ru: '11 декабря 2026', th: '11 ธันวาคม 2569', zh: '2026年12月11日' };
+  // the two backups apart in every language: the memory backup by its name, hers as "your backup"
+  const MEMBK = { en: /memory backup/, cs: /zálo\S* paměti/, ru: /копи\S* памяти/, th: /สำรองความทรงจำ/, zh: /记忆备份/ };
+  const HERS = { en: /your backup/, cs: /(?:tv|sv)\S* zálo(?!\S* paměti)/, ru: /(?:тво|сво)\S* резервн\S* копи(?!\S* памяти)/, th: /ข้อมูลสำรองของคุณ/, zh: /你的备份/ };   // "svou/свою": the reflexive is the right word when she is the subject
+  const ONLY = { cs: /jen v tvém telefonu/, ru: /только в твоём телефоне/, th: /เท่านั้น/, zh: /只保存在/ };
+  // Bloom's PIN is "a lock on the screen" — never the phone's own screen lock (each pack's word for it), which keeps the backup's key
+  const PIN = { en: ['a lock on the screen', "doesn't encrypt", /screen lock/i], cs: ['zámek na obrazovce', 'nešifruje', /obrazovky/],
+    ru: ['замок на экране', 'не шифрует', /блокировк\S* экрана/i], th: ['ตัวล็อกบนหน้าจอ', 'ไม่ได้เข้ารหัส', /ล็อกหน้าจอ/], zh: ['屏幕上的一道锁', '不会加密', /锁屏|屏幕锁定/] };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const dr = aw('bk.where.drive', l), ic = aw('bk.where.icloud', l), rs = aw('onb.welcome.restore', l), dl = aw('privacy.delete', l), mb = aw('membk.row.off', l);
+    const both = t => !!dr && !!ic && t.includes(dr) && t.includes(ic), w = W(l);
+    if (l !== 'en') {
+      const f = `${l}/privacy.html`, sh = pageText(f), ssec = id => flat(secOf(sh, id));
+      check(`${f}: the summary of 3.2, ${DATE[l]}`, (w['sum.version'] || '').includes('3.2') && flat(sh).includes(DATE[l]));
+      const sids = [...sh.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
+      check(`${f}: her backup's section right after the table`, sids.includes('own-backup') && sids.indexOf('own-backup') === sids.indexOf('leaves') + 1, sids.join(' '));
+      const own = ssec('own-backup');
+      check(`${f}: her backup — her own ${dr} or ${ic}, AES-256, ${rs}, ${dl}`, both(own) && own.includes('AES-256') && !!rs && own.includes(rs) && !!dl && own.includes(dl), own.slice(0, 160));
+      const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
+      const mi = srows.findIndex(r => !!mb && r.includes(mb));
+      check(`${f}: her backup's row right after the memory backup's, in her own ${dr} or ${ic}`, mi >= 0 && both(srows[mi + 1] || ''), srows[mi + 1] || '');
+      check(`${f}: the dated note lives on her phone — and in her backup if it is on`, HERS[l].test(srows[2] || '') && !ONLY[l].test(srows[2] || ''), srows[2] || '');
+      const sshort = ssec('short');
+      check(`${f}: the short version names both backups apart`, both(sshort) && MEMBK[l].test(sshort), sshort.slice(0, 200));
+      const lis = (secOf(sh, 'choices').match(/<li>/g) || []).length;
+      check(`${f}: your choices — nine, with turning her backup off`, lis === 9, String(lis));
+      check(`${l}: sum.choices.delete deletes her backup too`, HERS[l].test(w['sum.choices.delete'] || ''));
+      for (const k of ['sum.choices.forget', 'sum.choices.write', 'sum.r5.long']) check(`${l}: ${k} names the memory backup`, MEMBK[l].test(w[k] || ''), w[k]);
+    }
+    check(`${pre(l)}support.html: where her data is — her backup in her own ${dr} or ${ic}`, both(flat(pageText(`${pre(l)}support.html`))));
+    check(`${l}: faq.export.a — Delete all my data takes her backup too; Forget reaches the memory backup`, HERS[l].test(w['faq.export.a'] || '') && MEMBK[l].test(w['faq.export.a'] || ''), w['faq.export.a']);
+    check(`${pre(l)}index.html: the privacy card names her backup in her own ${dr} or ${ic}`, both(flat(pageText(`${pre(l)}index.html`))));
+    check(`${l}: home.priv.t3 — what leaves her phone names the memory backup and hers (review I2)`, MEMBK[l].test(w['home.priv.t3'] || '') && HERS[l].test(w['home.priv.t3'] || ''), w['home.priv.t3']);
+    check(`${l}: sum.r4.long — the memory backup's row names the memory backup (review I1)`, MEMBK[l].test(w['sum.r4.long'] || ''), w['sum.r4.long']);
+    check(`${l}: guide.privacy.step2 — Delete all my data takes her backup too (review M6)`, HERS[l].test(w['guide.privacy.step2'] || ''), w['guide.privacy.step2']);
+    if (l === 'en') check('en: home.priv.t1 — her days stay on her phone AND, with her backup, in her account (not "or"; review M3)', !/— or, if you turn on your backup/.test(w['home.priv.t1'] || ''), w['home.priv.t1']);
+    const g = secOf(pageText(`${pre(l)}guide.html`), 'privacy'), forP = flat((g.match(/g-lbl">[^<]*<\/h3>\s*<p>([\s\S]*?)<\/p>/) || ['', ''])[1]);
+    const st = [...g.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => flat(m[1]));
+    check(`${pre(l)}guide.html#privacy: who it's for names her backup in her own ${dr} or ${ic}`, both(forP), forP);
+    check(`${pre(l)}guide.html#privacy: six steps`, st.length === 6, String(st.length));
+    check(`${pre(l)}guide.html#privacy step 4: her backup (${dr}, ${ic}, ${rs}), then the memory backup apart (${mb})`, both(st[3] || '') && !!rs && (st[3] || '').includes(rs) && !!mb && (st[3] || '').includes(mb) && (st[3] || '').indexOf(rs) < (st[3] || '').indexOf(mb), st[3]);
+    check(`${pre(l)}guide.html#privacy step 5: the PIN is a lock on the screen and doesn't encrypt — not the phone's screen lock`, (st[4] || '').includes(PIN[l][0]) && (st[4] || '').includes(PIN[l][1]) && !PIN[l][2].test(st[4] || ''), st[4]);
+  }
+});
+
+module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };
 if (require.main === module) main().catch(e => { console.error(e); console.log(`========== ${passed} passed, ${failed + 1} failed ==========`); process.exit(1); });

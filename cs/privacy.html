@@ -39,7 +39,7 @@
 <section class="wrap page-head narrow">
   <h1>Soukromí v kostce</h1>
   <p class="lede">Co zůstává v telefonu, co z něj odchází, kdo to dostává a jaké máš možnosti.</p>
-  <p class="fine">Shrnutí verze 3.1 zásad ochrany soukromí, naposledy aktualizováno 10. prosince 2026.</p>
+  <p class="fine">Shrnutí verze 3.2 zásad ochrany soukromí, naposledy aktualizováno 11. prosince 2026.</p>
 </section>
 
 <section class="wrap narrow section-sm summary">
@@ -54,7 +54,7 @@
     <h2>Ve zkratce</h2>
     <ul class="ticks">
       <li>Co si zapíšeš, zůstává v telefonu. Nemusíš si zakládat žádný účet.</li>
-      <li>Z telefonu odchází jen to, co funkce potřebuje: tvoje otázka, když se ptáš Bloom, hovor, když jí voláš, fotka, když si řekneš o portrét, a kopie její paměti, pokud zapneš zálohu.</li>
+      <li>Z telefonu odchází jen to, co funkce potřebuje: tvoje otázka, když se ptáš Bloom, hovor, když jí voláš, fotka, když si řekneš o portrét, kopie její paměti, pokud zapneš zálohu paměti, a zamčená kopie tvého Bloom ve tvém vlastním účtu (Disk Google nebo iCloud), pokud zapneš svou zálohu.</li>
       <li>Do žádné firmy s AI nejde nic, dokud nepovolíš AI v Bloom — Bloom se nejdřív zeptá a kdykoli to můžeš vypnout.</li>
       <li>Tvoje body jsou na serveru Bloom pod tvým náhodným ID aplikace — počty a časy, nikdy tvoje jméno ani to, co jsi řekla.</li>
       <li>Žádné reklamy. Žádné sledování. Nic se nikdy neprodává.</li>
@@ -71,10 +71,11 @@
       <tbody>
         <tr><td data-label="Co">Tvoje otázka nebo to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce, součty za každý měsíc a co si o tobě Bloom pamatuje; záznamy dne, když se na něj zeptáš; jména, která jsi Bloom řekla</td><td data-label="Kdy">Když se ptáš Bloom nebo zapisuješ hlasem</td><td data-label="Kdo to dostává">Server Bloom ji předá společnosti Anthropic, která napíše odpověď (a někdy kvůli ní hledá na webu)</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá žádnou kopii; podmínky Anthropic jsou v anglických zásadách</td></tr>
         <tr><td data-label="Co">Tvůj hlas a hlas Bloom během hovoru a slova z hovoru</td><td data-label="Kdy">Když voláš Bloom</td><td data-label="Kdo to dostává">Server Bloom hovor připraví a předá OpenAI stejné záznamy a paměť; samotný hovor jde z tvého telefonu přímo do OpenAI. Každých pár sekund jde to, co právě zaznělo, přes server Bloom ke společnosti Anthropic, aby Bloom měla odpovědi připravené a poznala hlas podle jména</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá žádnou kopii; podmínky OpenAI a Anthropic jsou v anglických zásadách</td></tr>
-        <tr><td data-label="Co">Rozhovor, který jsi právě vedla; před hovorem posledních pár zpráv z chatu</td><td data-label="Kdy">Po chatu nebo hovoru; když hovor začíná</td><td data-label="Kdo to dostává">Anthropic z něj napíše krátkou datovanou poznámku pro paměť Bloom, která se vrátí do tvého telefonu, a připraví hovor</td><td data-label="Jak dlouho se uchovává">Poznámka zůstává jen v tvém telefonu</td></tr>
+        <tr><td data-label="Co">Rozhovor, který jsi právě vedla; před hovorem posledních pár zpráv z chatu</td><td data-label="Kdy">Po chatu nebo hovoru; když hovor začíná</td><td data-label="Kdo to dostává">Anthropic z něj napíše krátkou datovanou poznámku pro paměť Bloom, která se vrátí do tvého telefonu, a připraví hovor</td><td data-label="Jak dlouho se uchovává">Poznámka zůstává v tvém telefonu, a pokud je tvoje záloha zapnutá, i v ní</td></tr>
         <tr><td data-label="Co">Fotka, kterou vybereš pro svůj portrét</td><td data-label="Kdy">Když požádáš Bloom, aby namalovala tvůj portrét</td><td data-label="Kdo to dostává">Server Bloom předá fotku společnosti Anthropic, jen aby tě popsala slovy; do Recraftu jdou jen ta slova a Recraft je namaluje — nikdy ne fotka</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá kopii fotky, slov ani obrazu; obraz se vrátí do tvého telefonu</td></tr>
-        <tr><td data-label="Co">Kopie toho, co si Bloom pamatuje (kdo jsi, lidé a fakta, minulé chvíle — ne datované poznámky)</td><td data-label="Kdy">Jen když zapneš „Záloha paměti Bloom“</td><td data-label="Kdo to dostává">Server Bloom (na Cloudflare)</td><td data-label="Jak dlouho se uchovává">Dokud zálohu nevypneš nebo neklepneš na „Zapomenout vše, co se Bloom naučila“</td></tr>
-        <tr><td data-label="Co">Náhodné ID aplikace vytvořené v telefonu (bez jména, bez e-mailu); telefon ho uchovává i ve své Klíčence (iPhone) nebo v Google Block Store (telefony s Google Play), aby se ti body po přeinstalaci vrátily</td><td data-label="Kdy">S požadavky výše</td><td data-label="Kdo to dostává">Server Bloom; RevenueCat</td><td data-label="Jak dlouho se uchovává">S tvými body, pozvánkami a zálohou; na požádání se smaže</td></tr>
+        <tr><td data-label="Co">Kopie toho, co si Bloom pamatuje (kdo jsi, lidé a fakta, minulé chvíle — ne datované poznámky)</td><td data-label="Kdy">Jen když zapneš „Záloha paměti Bloom“</td><td data-label="Kdo to dostává">Server Bloom (na Cloudflare)</td><td data-label="Jak dlouho se uchovává">Dokud zálohu paměti nevypneš nebo neklepneš na „Zapomenout vše, co se Bloom naučila“</td></tr>
+        <tr><td data-label="Co">Zamčená kopie tvého Bloom — nikdy tvůj hlas</td><td data-label="Kdy">Jen když zapneš svou zálohu</td><td data-label="Kdo to dostává">Tvůj vlastní účet (Disk Google nebo iCloud); kopie je zamčená už v telefonu a server Bloom ji nikdy nedostane</td><td data-label="Jak dlouho se uchovává">Dokud ji nevypneš nebo nepoužiješ „Smazat všechna moje data“</td></tr>
+        <tr><td data-label="Co">Náhodné ID aplikace vytvořené v telefonu (bez jména, bez e-mailu); telefon ho uchovává i ve své Klíčence (iPhone) nebo v Google Block Store (telefony s Google Play), aby se ti body po přeinstalaci vrátily</td><td data-label="Kdy">S požadavky výše</td><td data-label="Kdo to dostává">Server Bloom; RevenueCat</td><td data-label="Jak dlouho se uchovává">S tvými body, pozvánkami a zálohou paměti; na požádání se smaže</td></tr>
         <tr><td data-label="Co">Každá změna tvých bodů: její druh, počet, zůstatek po ní, čas, odkaz na nákup nebo hovor, délka hovoru v sekundách a jeho cena pro Bloom (žádná jména, nic z toho, co jsi řekla)</td><td data-label="Kdy">Když body dostaneš, koupíš nebo utratíš</td><td data-label="Kdo to dostává">Server Bloom</td><td data-label="Jak dlouho se uchovává">Dokud Bloom používáš; na požádání se smaže</td></tr>
         <tr><td data-label="Co">Jednorázové ověření, že tvůj telefon je skutečný iPhone nebo telefon s Google Play: token od Applu (DeviceCheck) nebo Googlu (Play Integrity)</td><td data-label="Kdy">Když Bloom poprvé spustíš, dokud ověření neprojde</td><td data-label="Kdo to dostává">Server Bloom ho nechá ověřit u Applu nebo Googlu a uchová si z něj jen otisk (SHA-256), aby se uvítací body daly jen jednou na telefon</td><td data-label="Jak dlouho se uchovává">Dokud Bloom používáš; na požádání se smaže</td></tr>
         <tr><td data-label="Co">Kolik bezplatných odpovědí jsi dnes využila, a kódy pozvánek (bez jmen)</td><td data-label="Kdy">Když se ptáš, zveš nebo použiješ kód</td><td data-label="Kdo to dostává">Server Bloom</td><td data-label="Jak dlouho se uchovává">Dokud Bloom používáš; na požádání smažeme</td></tr>
@@ -85,6 +86,12 @@
       </tbody>
     </table></div>
     <p>Když připojíš Health Connect (na telefonech s Google Play), Bloom z něj načte do telefonu tvou teplotu, váhu, klidovou tepovou frekvenci a spánek. Nic tam nezapisuje a nikam nic z toho neposílá — kromě krátké poznámky s otázkou.</p>
+  </section>
+
+  <section id="own-backup">
+    <h2>Tvoje záloha (jen když ji zapneš)</h2>
+    <p>Je vypnutá, dokud ji nezapneš — při úvodním nastavení nebo v Já → Soukromí a data: kopie tvého Bloom ve tvém vlastním účtu (Disk Google nebo iCloud), nejdřív zamčená v telefonu (AES-256) klíčem, který zůstává jen u tvého telefonu a v jeho zabezpečené záloze. Google, Apple ani Bloom ji nedokážou otevřít; server Bloom ji nikdy nedostane.</p>
+    <p>Obsahuje tvoje záznamy, chat, paměť Bloom, fotky, nastavení a PIN — nikdy tvůj hlas. Když ji vypneš nebo použiješ <em>Smazat všechna moje data</em>, smaže se. Na novém telefonu ji vrátí <em>Obnovit můj Bloom</em>.</p>
   </section>
 
   <section id="ai">
@@ -105,13 +112,14 @@
     <h2>Tvoje možnosti</h2>
     <ul class="ticks">
       <li>Exportovat vše: Já → Soukromí a data → <em>Exportovat moje data</em>.</li>
-      <li>Smazat vše v telefonu: <em>Smazat všechna moje data</em>.</li>
-      <li>Zapomenout, co se Bloom naučila, v telefonu i v záloze: <em>Zapomenout vše, co se Bloom naučila</em>.</li>
+      <li>Smazat vše v telefonu, a pokud je zapnutá, i svou zálohu: <em>Smazat všechna moje data</em>.</li>
+      <li>Zapomenout, co se Bloom naučila, v telefonu i v záloze paměti: <em>Zapomenout vše, co se Bloom naučila</em>.</li>
       <li>Zapomenout jeden hlas nebo všechny: <em>Hlasy, které Bloom zná</em>.</li>
       <li>Vypnout AI v Bloom: Já → Soukromí a data → <em>AI v Bloom</em>. Dokud je vypnutá, do žádné firmy s AI nic nejde.</li>
       <li><em>Smazat všechna moje data</em> vymaže tvůj telefon; tvoje body zůstanou u Bloom pro tvůj telefon, aby se po nové instalaci vrátily — pokud nás nepožádáš, abychom je smazali.</li>
       <li>Vypnout zálohu paměti, nebo Zeptej se Bloom a hovory vůbec nepoužívat — vše ostatní v Bloom funguje i bez nich.</li>
-      <li>Požádat nás, abychom ti ukázali, opravili nebo smazali cokoli uloženého na serveru Bloom (tvoje body, zálohu nebo pozvánky): napiš na <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>. Odpovíme do 30 dnů.</li>
+      <li>Vypnout svou zálohu: kopie ve tvém účtu se smaže.</li>
+      <li>Požádat nás, abychom ti ukázali, opravili nebo smazali cokoli uloženého na serveru Bloom (tvoje body, zálohu paměti nebo pozvánky): napiš na <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>. Odpovíme do 30 dnů.</li>
     </ul>
   </section>
 

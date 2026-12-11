@@ -639,7 +639,7 @@
   "face.me": {
     "en": "Your picture",
     "cs": "Tvůj obrázek",
-    "ru": "Ваш портрет",
+    "ru": "Твой портрет",
     "th": "รูปของคุณ",
     "zh": "你的头像"
   },
@@ -670,5 +670,26 @@
     "ru": "Все изменения",
     "th": "ทุกรายการ",
     "zh": "所有变动"
+  },
+  "bk.where.drive": {
+    "en": "Google Drive",
+    "cs": "Disk Google",
+    "ru": "Google Диск",
+    "th": "Google Drive",
+    "zh": "Google 云端硬盘"
+  },
+  "bk.where.icloud": {
+    "en": "iCloud",
+    "cs": "iCloud",
+    "ru": "iCloud",
+    "th": "iCloud",
+    "zh": "iCloud"
+  },
+  "onb.welcome.restore": {
+    "en": "Restore my Bloom",
+    "cs": "Obnovit můj Bloom",
+    "ru": "Восстановить мой Bloom",
+    "th": "กู้คืน Bloom ของฉัน",
+    "zh": "恢复我的 Bloom"
   }
 }
