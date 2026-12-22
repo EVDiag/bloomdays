@@ -34,6 +34,13 @@
     "th": "ลบข้อมูลทั้งหมดของฉัน",
     "zh": "删除我的全部数据"
   },
+  "privacy.delete.srv": {
+    "en": "Also delete what Bloom's server keeps",
+    "cs": "Smazat i to, co uchovává server Bloom",
+    "ru": "Удалить и то, что хранит сервер Bloom",
+    "th": "ลบสิ่งที่เซิร์ฟเวอร์ของ Bloom เก็บไว้ด้วย",
+    "zh": "同时删除 Bloom 服务器上保存的内容"
+  },
   "privacy.aiforget": {
     "en": "Forget everything Bloom has learned",
     "cs": "Zapomenout vše, co se Bloom naučila",
@@ -96,13 +103,6 @@
     "ru": "Голоса, которые знает Bloom",
     "th": "เสียงที่ Bloom จำได้",
     "zh": "Bloom 认识的声音"
-  },
-  "membk.row.off": {
-    "en": "Back up Bloom's memory",
-    "cs": "Záloha paměti Bloom",
-    "ru": "Резервная копия памяти Bloom",
-    "th": "สำรองความทรงจำของ Bloom",
-    "zh": "备份 Bloom 的记忆"
   },
   "onb.welcome.begin": {
     "en": "Begin",
@@ -461,13 +461,6 @@
     "th": "ใช้โค้ด",
     "zh": "兑换"
   },
-  "membk.yes": {
-    "en": "Yes, keep my memory safe",
-    "cs": "Ano, uchovat mou paměť",
-    "ru": "Да, сохранить мою память",
-    "th": "ตกลง เก็บความทรงจำของฉันไว้",
-    "zh": "好，保管我的记忆"
-  },
   "lock.row.off": {
     "en": "App lock",
     "cs": "Zámek aplikace",
@@ -539,11 +532,11 @@
     "zh": "Anthropic · Claude"
   },
   "ai.r1.s": {
-    "en": "Your questions and what you say to log, with what an answer needs: your last three months of logs, each month's totals, what Bloom remembers of you — and a day's logs when you ask about it. A portrait photo too, only to describe it. And your chats and calls, to write what Bloom remembers.",
-    "cs": "Tvoje otázky a to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce, součty za každý měsíc, co si o tobě Bloom pamatuje — a záznamy dne, když se na něj zeptáš. Také fotka k portrétu, jen aby ji popsal. A tvoje rozhovory a hovory, aby napsal, co si o tobě Bloom pamatuje.",
-    "ru": "Твои вопросы и то, что ты говоришь для записи, вместе с тем, что нужно для ответа: твои записи за последние три месяца, итоги по месяцам, то, что Bloom помнит о тебе, — и записи дня, когда ты спрашиваешь о нём. И фото для портрета — только чтобы его описать. А также твои чаты и звонки — чтобы записать, что Bloom помнит о тебе.",
-    "th": "คำถามของคุณและสิ่งที่คุณพูดเพื่อบันทึก พร้อมสิ่งที่คำตอบต้องใช้: บันทึกสามเดือนล่าสุด ยอดรวมรายเดือน สิ่งที่ Bloom จำเกี่ยวกับคุณได้ — และบันทึกของวันที่คุณถามถึง รวมถึงรูปสำหรับภาพเหมือน เพื่อใช้บรรยายรูปเท่านั้น และบทสนทนากับการโทรของคุณ เพื่อเขียนสิ่งที่ Bloom จำเกี่ยวกับคุณ",
-    "zh": "你的问题和你说出来要记录的内容，以及回答所需的信息：你最近三个月的记录、每月汇总、Bloom 对你的记忆——你问到某一天时，还有那天的记录。还有画像用的照片，只用来描述它。以及你的聊天和通话，用来写下 Bloom 对你的记忆。"
+    "en": "Your questions and what you say to log, with what an answer needs: your last three months of logs, each month's totals, what Bloom remembers of you — and a day's logs when you ask about it. A portrait photo too, only to describe it. And your chats and calls, to write what Bloom remembers. Anthropic keeps the questions and answers of the chat and calls for at least 30 days, for automated safety checks.",
+    "cs": "Tvoje otázky a to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce, součty za každý měsíc, co si o tobě Bloom pamatuje — a záznamy dne, když se na něj zeptáš. Také fotka k portrétu, jen aby ji popsal. A tvoje rozhovory a hovory, aby napsal, co si o tobě Bloom pamatuje. Otázky a odpovědi z chatu a z hovorů Anthropic uchovává nejméně 30 dní kvůli automatickým bezpečnostním kontrolám.",
+    "ru": "Твои вопросы и то, что ты говоришь для записи, вместе с тем, что нужно для ответа: твои записи за последние три месяца, итоги по месяцам, то, что Bloom помнит о тебе, — и записи дня, когда ты спрашиваешь о нём. И фото для портрета — только чтобы его описать. А также твои чаты и звонки — чтобы записать, что Bloom помнит о тебе. Вопросы и ответы из чата и звонков Anthropic хранит не меньше 30 дней — для автоматических проверок безопасности.",
+    "th": "คำถามของคุณและสิ่งที่คุณพูดเพื่อบันทึก พร้อมสิ่งที่คำตอบต้องใช้: บันทึกสามเดือนล่าสุด ยอดรวมรายเดือน สิ่งที่ Bloom จำเกี่ยวกับคุณได้ — และบันทึกของวันที่คุณถามถึง รวมถึงรูปสำหรับภาพเหมือน เพื่อใช้บรรยายรูปเท่านั้น และบทสนทนากับการโทรของคุณ เพื่อเขียนสิ่งที่ Bloom จำเกี่ยวกับคุณ Anthropic เก็บคำถามและคำตอบในแชตและการโทรไว้อย่างน้อย 30 วัน เพื่อการตรวจสอบความปลอดภัยแบบอัตโนมัติ",
+    "zh": "你的问题和你说出来要记录的内容，以及回答所需的信息：你最近三个月的记录、每月汇总、Bloom 对你的记忆——你问到某一天时，还有那天的记录。还有画像用的照片，只用来描述它。以及你的聊天和通话，用来写下 Bloom 对你的记忆。Anthropic 会把聊天和通话中的提问与回答保留至少 30 天，用于自动安全检查。"
   },
   "ai.r2.h": {
     "en": "OpenAI",

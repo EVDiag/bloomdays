@@ -497,7 +497,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.3 at the top (OpenAI\'s one-way code; 2026-12-13)', /Last updated: December 22, 2026 · Version 3\.3/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.4 at the top (what b77 deletes on the server; 2026-12-22)', /Last updated: December 22, 2026 · Version 3\.4/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -506,7 +506,7 @@ SECTIONS.push(async () => {
   check('#leaves: voices recognised by name through Anthropic', /recogni[sz]e/.test(leaves));
   check('#leaves: dictation by Apple\'s or Google\'s speech recognition', /speech recognition/i.test(leaves));
   check('#leaves: counters by IP address to limit abuse', /limit abuse/.test(leaves));
-  check('privacy describes Health Connect', /Health Connect/.test(txt));
+  check('privacy: no Health Connect (Bloom never read it: no plugin was ever in a build; its page is out since b77)', !/Health Connect/.test(txt));
   const hd = sec('health-data');
   for (const w of ['sex', 'temperature', 'ovulation test', 'medicines', 'pregnancy loss', 'due date']) check(`#health-data names ${w}`, hd.includes(w));
   check('#backup: facts, past moments and open threads — not the notes', /past moments/.test(sec('backup')) && /never your logs, your chats or the dated conversation notes/.test(sec('backup')) && (sec('backup').match(/notes/g) || []).length === 1);
@@ -801,7 +801,7 @@ SECTIONS.push(async () => {
   const BAN = { all: ['android', 'evdiag', 's.r.o', 'bloom.app', 'coming to google play'],
     cs: ['maminka', 'maminko', 'brzy na google play'], ru: ['андроид', 'мамочк', 'мамуль', 'скоро в google play'], th: ['แอนดรอยด์'], zh: ['安卓', '宝妈', '麻麻'] };
   const SOON = { cs: 'brzy', ru: 'скоро', th: 'เร็วๆ นี้', zh: '即将' };
-  const RECIPIENTS = ['Anthropic', 'OpenAI', 'Recraft', 'DeviceCheck', 'Play Integrity', 'Cloudflare', 'RevenueCat', 'Apple', 'Google', 'Resend', 'Health Connect'];
+  const RECIPIENTS = ['Anthropic', 'OpenAI', 'Recraft', 'DeviceCheck', 'Play Integrity', 'Cloudflare', 'RevenueCat', 'Apple', 'Google', 'Resend'];
   const plain = h => textOf(h).replace(/\s+/g, ' ');
   for (const l of XX) {
     check(`${l}: src/i18n/${l}.json exists`, B.hasLang(l));
@@ -1333,7 +1333,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.3`, flat(h).includes('3.3'));
+    check(`${f}: version 3.4`, flat(h).includes('3.4'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1371,7 +1371,7 @@ SECTIONS.push(async () => {
   check('#leaves: new checked phones counted by IP address to limit abuse', /phone checks by IP address/.test(leaves));
   const pur = flat(secOf(P, 'purchases'));
   check('#purchases: points packs, the store takes the payment, the 10% to her inviter without her name', /points/.test(pur) && /10%/.test(pur) && /never see your card/.test(pur) && !/\bPro\b/.test(pur));
-  check('#choices: points stay with Bloom after Delete all my data, deleted on request', /points/.test(flat(secOf(P, 'choices'))));
+  check('#choices: points stay with Bloom after Delete all my data, unless she deletes them too', /your points stay with Bloom for your phone/.test(flat(secOf(P, 'choices'))));
   const T = flat(between(pageText('terms.html'), /<main[\s\S]*?<\/main>/)), tp = flat(secOf(pageText('terms.html'), 'points'));
   for (const w of ['2,000', '1,000', '10%', 'never run out', 'no cash value', 'refund']) check(`terms #points: ${w}`, tp.includes(w));
   check('terms: the page description names points, not Pro', /points/.test(B.words('en')['page.terms.desc']) && !/\bPro\b/.test(B.words('en')['page.terms.desc']));
@@ -1526,7 +1526,7 @@ SECTIONS.push(async () => {
   const PIN = { en: ['a lock on the screen', "doesn't encrypt", /screen lock/i], cs: ['zámek na obrazovce', 'nešifruje', /obrazovky/],
     ru: ['замок на экране', 'не шифрует', /блокировк\S* экрана/i], th: ['ตัวล็อกบนหน้าจอ', 'ไม่ได้เข้ารหัส', /ล็อกหน้าจอ/], zh: ['屏幕上的一道锁', '不会加密', /锁屏|屏幕锁定/] };
   for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
-    const dr = aw('bk.where.drive', l), ic = aw('bk.where.icloud', l), rs = aw('onb.welcome.restore', l), dl = aw('privacy.delete', l), mb = aw('membk.row.off', l);
+    const dr = aw('bk.where.drive', l), ic = aw('bk.where.icloud', l), rs = aw('onb.welcome.restore', l), dl = aw('privacy.delete', l);
     const both = t => !!dr && !!ic && t.includes(dr) && t.includes(ic), w = W(l);
     if (l !== 'en') {
       const f = `${l}/privacy.html`, sh = pageText(f), ssec = id => flat(secOf(sh, id));
@@ -1536,7 +1536,7 @@ SECTIONS.push(async () => {
       const own = ssec('own-backup');
       check(`${f}: her backup — her own ${dr} or ${ic}, AES-256, ${rs}, ${dl}`, both(own) && own.includes('AES-256') && !!rs && own.includes(rs) && !!dl && own.includes(dl), own.slice(0, 160));
       const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
-      const mi = srows.findIndex(r => !!mb && r.includes(mb));
+      const mi = srows.findIndex(r => MEMBK[l].test(r));
       check(`${f}: her backup's row right after the memory backup's, in her own ${dr} or ${ic}`, mi >= 0 && both(srows[mi + 1] || ''), srows[mi + 1] || '');
       check(`${f}: the dated note lives on her phone — and in her backup if it is on`, HERS[l].test(srows[2] || '') && !ONLY[l].test(srows[2] || ''), srows[2] || '');
       const sshort = ssec('short');
@@ -1557,7 +1557,7 @@ SECTIONS.push(async () => {
     const st = [...g.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => flat(m[1]));
     check(`${pre(l)}guide.html#privacy: who it's for names her backup in her own ${dr} or ${ic}`, both(forP), forP);
     check(`${pre(l)}guide.html#privacy: six steps`, st.length === 6, String(st.length));
-    check(`${pre(l)}guide.html#privacy step 4: her backup (${dr}, ${ic}, ${rs}), then the memory backup apart (${mb})`, both(st[3] || '') && !!rs && (st[3] || '').includes(rs) && !!mb && (st[3] || '').includes(mb) && (st[3] || '').indexOf(rs) < (st[3] || '').indexOf(mb), st[3]);
+    check(`${pre(l)}guide.html#privacy step 4: her backup (${dr}, ${ic}, ${rs}), then the memory backup apart`, both(st[3] || '') && !!rs && (st[3] || '').includes(rs) && MEMBK[l].test(st[3] || '') && (st[3] || '').indexOf(rs) < (st[3] || '').search(MEMBK[l]), st[3]);
     check(`${pre(l)}guide.html#privacy step 5: the PIN is a lock on the screen and doesn't encrypt — not the phone's screen lock`, (st[4] || '').includes(PIN[l][0]) && (st[4] || '').includes(PIN[l][1]) && !PIN[l][2].test(st[4] || ''), st[4]);
   }
 });
@@ -1569,7 +1569,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 22, 2026 · Version 3.3', /Last updated: December 22, 2026 · Version 3\.3/.test(all));
+  check('privacy: Last updated: December 22, 2026 · Version 3.4', /Last updated: December 22, 2026 · Version 3\.4/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1581,7 +1581,7 @@ SECTIONS.push(async () => {
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.3, ${DATE[l]}`, (w['sum.version'] || '').includes('3.3') && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.4, ${DATE[l]}`, (w['sum.version'] || '').includes('3.4') && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1601,7 +1601,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.3 of December 22, 2026', (en['sum.version'] || '').includes('3.3') && en['sum.version'].includes('December 22, 2026'));
+  check('en: sum.version is 3.4 of December 22, 2026', (en['sum.version'] || '').includes('3.4') && en['sum.version'].includes('December 22, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1665,6 +1665,60 @@ SECTIONS.push(async () => {
     check(`${f}: #ai links Anthropic's page on it`, h.includes(`href="${COVERED}"`));
     check(`${f}: #ai no longer promises one fixed schedule ("at least" has no last day)`, !x.includes(FIXED[l]));
     check(`${l}: sum.ai.protect says the same (en is the master of the four)`, w.includes('Claude Opus 5.6') && SAY[l].every(q => w.includes(q)) && w.includes(COVERED) && !w.includes(FIXED[l]), w.slice(0, 300));
+  }
+});
+
+// ── §26 privacy 3.4: what Delete all my data deletes on Bloom's server, and what stays (b77; 2026-12-22, Roman: add it now) — and the
+//    memory backup nobody can turn on any more. True for the older versions too: there the switch is missing and the backup may be on
+SECTIONS.push(async () => {
+  if (!section(26, "Delete all my data on Bloom's server, the old memory backup (privacy 3.4)")) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const AWD = JSON.parse(read('src/app-words.json')), aw = (k, l) => ((AWD[k] || {})[l] || '');
+  const LL = ['en', 'cs', 'ru', 'th', 'zh'], W = Object.fromEntries(LL.map(l => [l, JSON.parse(read(`src/i18n/${l}.json`))]));
+  check('app-words: the switch (privacy.delete.srv), five languages', LL.every(l => aw('privacy.delete.srv', l)));
+  check('app-words: the words b77 took out are gone (membk.row.off, membk.yes)', !AWD['membk.row.off'] && !AWD['membk.yes']);
+  const h = pageText('privacy.html'), all = flat(h), sec = id => flat(secOf(h, id)), d = sec('delete');
+  // #delete: a part of its own, for the store's "delete data" link
+  check('#delete exists, right after #choices', /id="choices"[\s\S]*?<\/section>\s*<section id="delete"/.test(h));
+  check('#delete: Bloom, the way there (Me → Privacy & data → Delete all my data) and the switch by its name', [aw('nav.me', 'en'), aw('menu.privacy', 'en'), aw('privacy.delete', 'en'), aw('privacy.delete.srv', 'en')].every(x => !!x && d.includes(x)), d.slice(0, 300));
+  check('#delete: the switch is off until she turns it on; off, her points stay and come back', d.includes('off until you turn it on') && d.includes('your points stay with Bloom for your phone'));
+  for (const x of ['your points and their history', 'your invite code', 'the records of your calls', "the phone check's record", 'the memory backup']) check(`#delete: on, the server deletes ${x}`, d.includes(x));
+  check('#delete: paid points are not refunded, the welcome points come once', /not refunded/.test(d) && /welcome points come only once/.test(d));
+  for (const x of ['one-way mark', "the store's purchase and refund lines", 'who invited whom', "the fingerprint of the phone check's token", 'the date']) check(`#delete: what stays — ${x}`, d.includes(x));
+  check('#delete: the mark is never called anonymous (the same phone is recognised by it)', !/anonym/i.test(all) && /recognise/.test(d));
+  check("#delete: day counts about two days; the database's history up to 30 days (Cloudflare)", /about two days/.test(d) && /Cloudflare keeps/.test(d) && /up to 30 days/.test(d));
+  check('#delete: what others keep — Apple or Google, RevenueCat, the AI companies', /Apple or Google/.test(d) && /RevenueCat/.test(d) && /Anthropic, OpenAI and Recraft/.test(d));
+  check("#delete: no answer from the server is said, and older versions clear the phone only", /does not confirm/.test(d) && /[Oo]lder versions/.test(d));
+  check('#delete: Bloom removed already — the phone keeps the app ID, so install it again', /install it again/.test(d));
+  // a request by email cannot be matched to a phone: no promise of it
+  check('privacy: nothing is "deleted on request" any more', !/on request|unless you ask us to delete/i.test(all), (all.match(/.{40}on request.{20}/i) || [''])[0]);
+  check('#choices: a name or an email address cannot find her phone on the server', /cannot find your data by your name or email address/.test(sec('choices')));
+  // the memory backup: earlier versions only
+  check('#backup: earlier versions; newer ones no longer offer it; where it is still on, turning it off deletes the copy', /[Ee]arlier versions/.test(sec('backup')) && /no longer offer it/.test(sec('backup')) && /still on/.test(sec('backup')));
+  // each start calls Bloom's server and RevenueCat (b76 and b77), so "only when you use them" was not true
+  check('#leaves: the app ID goes at each start too', /each time Bloom starts/.test(sec('leaves')) && !/only when you use them/.test(sec('leaves')));
+  check('#leaves: the version of Bloom goes with a request (v)', /the version of Bloom/.test(sec('leaves')));
+  check('#phone: no reading of an ovulation-test photo (out in b77)', !/test photo/.test(all));
+  for (const x of ['meals', 'food', 'sleep', 'diapers', 'weight', 'supplies', 'timers']) check(`#health-data names ${x}`, sec('health-data').includes(x));
+  // the four summaries (en is their master)
+  const REQ = { en: /on request/, cs: /na požádání/, ru: /по запросу/, th: /ลบได้เมื่อร้องขอ/, zh: /可应要求/ };
+  const MARK = { en: 'one-way mark', cs: 'jednosměrnou značkou', ru: 'односторонней меткой', th: 'เครื่องหมายทางเดียว', zh: '单向标记' };
+  const NOMORE = { en: 'no longer offer it', cs: 'už nenabízejí', ru: 'больше не предлагают', th: 'ไม่มีให้เปิดแล้ว', zh: '不再提供' };
+  const NEWER = { en: 'newer versions', cs: 'novějších verzích', ru: 'новых версиях', th: 'เวอร์ชันใหม่', zh: '新版本' };
+  const START = { en: 'each time Bloom starts', cs: 'při každém spuštění', ru: 'при каждом запуске', th: 'ทุกครั้งที่ Bloom เปิด', zh: '每次启动' };
+  const HD = { en: ['meals', 'sleep', 'diapers', 'weight', 'supplies', 'timers'], cs: ['jídla', 'spánek', 'plen', 'váha', 'zásoby', 'časovače'], ru: ['еда', 'сон', 'подгузник', 'вес', 'запасы', 'таймеры'], th: ['มื้ออาหาร', 'การนอน', 'ผ้าอ้อม', 'น้ำหนัก', 'ของใช้', 'ตัวจับเวลา'], zh: ['餐', '睡眠', '尿布', '体重', '用品', '计时'] };
+  for (const l of LL) {
+    const w = W[l], srv = aw('privacy.delete.srv', l);
+    check(`${l}: nothing is deleted "on request" in the summary's table`, ['sum.r5.long', 'sum.r12.long', 'sum.r13.long', 'sum.r6.long'].every(k => !REQ[l].test(w[k] || '')));
+    for (const k of ['sum.r12.long', 'sum.r13.long', 'sum.r6.long']) check(`${l}: ${k} — the one-way mark stays`, (w[k] || '').includes(MARK[l]), w[k]);
+    check(`${l}: sum.r4.when — the memory backup of an earlier version, no longer offered`, (w['sum.r4.when'] || '').includes(NOMORE[l]), w['sum.r4.when']);
+    check(`${l}: sum.r5.when — at each start too`, (w['sum.r5.when'] || '').includes(START[l]), w['sum.r5.when']);
+    check(`${l}: sum.choices.delete — the switch, newer versions, a link to #delete`, (w['sum.choices.delete'] || '').includes('{{app:privacy.delete.srv}}') && (w['sum.choices.delete'] || '').includes(NEWER[l]) && (w['sum.choices.delete'] || '').includes('/privacy.html#delete'), w['sum.choices.delete']);
+    for (const k of ['faq.export.a', 'guide.privacy.step2', 'sum.short.4']) check(`${l}: ${k} — newer versions delete the server's part too`, (w[k] || '').includes(NEWER[l]), w[k]);
+    for (const x of HD[l]) check(`${l}: sum.hd.1 names ${x}`, (w['sum.hd.1'] || '').includes(x), w['sum.hd.1']);
+    check(`${l}: no Health Connect, no dead app word`, !/Health Connect|membk\./.test(JSON.stringify(w)));
+    if (l !== 'en') check(`${l}/privacy.html: your choices names the switch — ${srv}`, !!srv && flat(secOf(pageText(`${l}/privacy.html`), 'choices')).includes(srv));
   }
 });
 
