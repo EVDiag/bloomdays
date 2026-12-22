@@ -207,7 +207,7 @@ async function main() {
     if (section(5, 'no outside requests')) {
       const ALLOW = ['apps.apple.com', 'play.google.com', 'www.anthropic.com', 'anthropic.com', 'privacy.anthropic.com', 'openai.com', 'platform.openai.com',
         'www.revenuecat.com', 'www.cloudflare.com', 'resend.com', 'www.apple.com', 'policies.google.com', 'developer.apple.com', 'reportaproblem.apple.com',
-        'support.google.com', 'bloomdays.family', 'privacy.claude.com', 'developers.openai.com', 'www.recraft.ai', 'www.revenuecat.com', 'www.cloudflare.com', 'www.pdpc.gov.sg', 'commission.europa.eu', 'edpb.europa.eu', 'ico.org.uk', 'oag.ca.gov', 'www.atg.wa.gov', 'support.apple.com'];
+        'support.google.com', 'bloomdays.family', 'privacy.claude.com', 'developers.openai.com', 'www.recraft.ai', 'www.revenuecat.com', 'www.cloudflare.com', 'www.pdpc.gov.sg', 'commission.europa.eu', 'edpb.europa.eu', 'ico.org.uk', 'oag.ca.gov', 'www.atg.wa.gov', 'support.apple.com', 'support.claude.com'];
       for (const f of ALL_PAGES) {
         const h = pageText(f);
         for (const m of h.matchAll(/<(\w+)\b[^>]*\s(href|src|srcset)="([^"]*)"/g)) {
@@ -497,7 +497,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.2 at the top (her own backup, the PIN; 2026-12-11)', /Last updated: December 11, 2026 · Version 3\.2/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.3 at the top (OpenAI\'s one-way code; 2026-12-13)', /Last updated: December 22, 2026 · Version 3\.3/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -1333,7 +1333,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.2`, flat(h).includes('3.2'));
+    check(`${f}: version 3.3`, flat(h).includes('3.3'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1474,7 +1474,7 @@ SECTIONS.push(async () => {
   // (a) the English policy
   const h = pageText('privacy.html'), all = flat(h), sec = id => flat(secOf(h, id));
   const drive = aw('bk.where.drive', 'en'), icloud = aw('bk.where.icloud', 'en'), restore = aw('onb.welcome.restore', 'en');
-  check('privacy: Last updated: December 11, 2026 · Version 3.2', /Last updated: December 11, 2026 · Version 3\.2/.test(all));
+  check('privacy: version 3.2 or later (her own backup came with 3.2; the version itself is §23\'s)', /· Version 3\.[2-9]\b/.test(all));
   const ids = [...h.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
   check('privacy: #own-backup right after #leaves', ids.includes('own-backup') && ids.indexOf('own-backup') === ids.indexOf('leaves') + 1, ids.join(' '));
   const own = sec('own-backup');
@@ -1518,7 +1518,6 @@ SECTIONS.push(async () => {
   check('the short version names both backups apart', short.includes('the memory backup') && !!drive && short.includes(`a locked copy of your Bloom in your own ${drive} or ${icloud}`), short);
   // (b) Task 3 — the summaries (cs ru th zh), the support page's answers, Home's card and the guide, in five languages
   const I18N = {}, W = l => (I18N[l] = I18N[l] || JSON.parse(read(`src/i18n/${l}.json`))), pre = l => (l === 'en' ? '' : `${l}/`);
-  const DATE = { cs: '11. prosince 2026', ru: '11 декабря 2026', th: '11 ธันวาคม 2569', zh: '2026年12月11日' };
   // the two backups apart in every language: the memory backup by its name, hers as "your backup"
   const MEMBK = { en: /memory backup/, cs: /zálo\S* paměti/, ru: /копи\S* памяти/, th: /สำรองความทรงจำ/, zh: /记忆备份/ };
   const HERS = { en: /your backup/, cs: /(?:tv|sv)\S* zálo(?!\S* paměti)/, ru: /(?:тво|сво)\S* резервн\S* копи(?!\S* памяти)/, th: /ข้อมูลสำรองของคุณ/, zh: /你的备份/ };   // "svou/свою": the reflexive is the right word when she is the subject
@@ -1531,7 +1530,7 @@ SECTIONS.push(async () => {
     const both = t => !!dr && !!ic && t.includes(dr) && t.includes(ic), w = W(l);
     if (l !== 'en') {
       const f = `${l}/privacy.html`, sh = pageText(f), ssec = id => flat(secOf(sh, id));
-      check(`${f}: the summary of 3.2, ${DATE[l]}`, (w['sum.version'] || '').includes('3.2') && flat(sh).includes(DATE[l]));
+      check(`${f}: the summary of 3.2 or later (the version and date are §23's)`, /3\.[2-9]\b/.test(w['sum.version'] || ''));
       const sids = [...sh.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
       check(`${f}: her backup's section right after the table`, sids.includes('own-backup') && sids.indexOf('own-backup') === sids.indexOf('leaves') + 1, sids.join(' '));
       const own = ssec('own-backup');
@@ -1560,6 +1559,112 @@ SECTIONS.push(async () => {
     check(`${pre(l)}guide.html#privacy: six steps`, st.length === 6, String(st.length));
     check(`${pre(l)}guide.html#privacy step 4: her backup (${dr}, ${ic}, ${rs}), then the memory backup apart (${mb})`, both(st[3] || '') && !!rs && (st[3] || '').includes(rs) && !!mb && (st[3] || '').includes(mb) && (st[3] || '').indexOf(rs) < (st[3] || '').indexOf(mb), st[3]);
     check(`${pre(l)}guide.html#privacy step 5: the PIN is a lock on the screen and doesn't encrypt — not the phone's screen lock`, (st[4] || '').includes(PIN[l][0]) && (st[4] || '').includes(PIN[l][1]) && !PIN[l][2].test(st[4] || ''), st[4]);
+  }
+});
+
+// ── §23 privacy 3.3: OpenAI's one-way code (b74.13 sends OpenAI-Safety-Identifier = a hash of her app ID with every call;
+//    2026-12-13, claude/bloom-website-follow-b7418-plan.md D3) — the policy and the four summaries say it, and that it is never the ID
+SECTIONS.push(async () => {
+  if (!section(23, "OpenAI's one-way code with a call (privacy 3.3)")) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const h = pageText('privacy.html'), all = flat(h);
+  check('privacy: Last updated: December 22, 2026 · Version 3.3', /Last updated: December 22, 2026 · Version 3\.3/.test(all));
+  const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
+  const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
+  const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
+  check("#leaves: the call's row gives OpenAI a one-way code made from her app ID — never the ID itself", call.includes(CODE) && call.includes(NEVER) && call.includes(CANT), call.slice(-260));
+  const ai = flat(secOf(h, 'ai'));
+  check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
+  check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
+  const DATE = { cs: '22. prosince 2026', ru: '22 декабря 2026', th: '22 ธันวาคม 2569', zh: '2026年12月22日' };
+  const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
+  for (const l of ['cs', 'ru', 'th', 'zh']) {
+    const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
+    check(`${f}: the summary of 3.3, ${DATE[l]}`, (w['sum.version'] || '').includes('3.3') && flat(sh).includes(DATE[l]), w['sum.version']);
+    const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
+    check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
+  }
+  // review I2: a stable code — the same with every call (OpenAI links her calls by it)
+  check("#leaves: the call's row says the code is the same with every call", call.includes('the same code with every call'), call.slice(-200));
+  check('#ai: the code is the same each time', ai.includes('the same code each time'));
+  const SAME = { cs: ['tentýž', 'nezjistí', 'zneužití'], ru: ['один и тот же', 'не может', 'злоупотреблени'], th: ['รหัสเดิม', 'จากรหัสนี้ไม่ได้', 'ในทางที่ผิด'], zh: ['同一个', '无法从中推算', '滥用'] };
+  // review I1 and 8: b74.13 counts calls by IP address (vsip) and by app ID (vsess, beside call:)
+  const IPC = { cs: 'hovory', ru: 'звонки', th: 'การโทร', zh: '通话' }, IDC = { cs: 'hovorů', ru: 'звонков', th: 'การโทร', zh: '通话' };
+  const ipRow = rows.find(r => r.startsWith('Technical connection data')) || '', idRow = rows.find(r => r.startsWith('How many free answers')) || '';
+  check('#leaves: calls, invite requests and new phone checks counted by IP address', ipRow.includes('counts calls, invite requests and new phone checks by IP address'), ipRow.slice(-160));
+  check('#leaves: the counters by app ID include the calls she started today', idRow.includes('calls you have started today'), idRow.slice(0, 160));
+  for (const l of ['cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`));
+    check(`${l}: sum.r2.who — the same code each call; OpenAI can't work out the ID; for misuse`, SAME[l].every(x => (w['sum.r2.who'] || '').includes(x)), w['sum.r2.who']);
+    check(`${l}: sum.r8.who — calls counted by IP address too`, (w['sum.r8.who'] || '').includes(IPC[l]), w['sum.r8.who']);
+    check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
+  }
+  const en = JSON.parse(read('src/i18n/en.json'));
+  check('en: sum.version is 3.3 of December 22, 2026', (en['sum.version'] || '').includes('3.3') && en['sum.version'].includes('December 22, 2026'));
+  check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
+  check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
+});
+
+// ── §24 food in the guide (b74.16–b74.18: Your meal in every chapter, Baby food from 4 months; 2026-12-13,
+//    claude/bloom-website-follow-b7418-plan.md D4) — Start names Your meal; Newborn's pumping and milk are one step and Baby food has its own
+SECTIONS.push(async () => {
+  if (!section(24, 'food in the guide (b74.16–b74.18)')) return;
+  const AWF = JSON.parse(read('src/app-words.json')), aw = (k, l) => ((AWF[k] || {})[l] || '');
+  for (const k of ['log.tile.meal', 'nb.tile.food']) check(`app-words: ${k} (the app's own word)`, !!AWF[k]);
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const steps = (h, id) => [...secOf(h, id).matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => flat(m[1]));
+  const forOf = (h, id) => flat((secOf(h, id).match(/g-lbl">[^<]*<\/h3>\s*<p>([\s\S]*?)<\/p>/) || ['', ''])[1]);
+  // her baby's first foods in Newborn's "for" line, in each language's word
+  const FIRST = { en: 'first foods', cs: 'příkrm', ru: 'прикорм', th: 'อาหารเสริม', zh: '辅食' };
+  // review 6–7: the Chinese lines read as meant — "by side" is pumping only; Today is the page; "+ → 辅食" then "to log"
+  const ZH = JSON.parse(read('src/i18n/zh.json'));
+  check('zh: guide.newborn.for — by side is the pumping only', ZH['guide.newborn.for'].includes('分侧记录吸奶，还有') && ZH['guide.newborn.for'].includes('以及宝宝最初的辅食'), ZH['guide.newborn.for']);
+  check('zh: guide.newborn.step5 — on the Today page; + → Baby food, then to log', ZH['guide.newborn.step5'].includes('页面上') && ZH['guide.newborn.step5'].includes('来记录'), ZH['guide.newborn.step5']);
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const f = `${l === 'en' ? '' : l + '/'}guide.html`, h = pageText(f), W = JSON.parse(read(`src/i18n/${l}.json`));
+    const meal = aw('log.tile.meal', l), food = aw('nb.tile.food', l), today = aw('nav.today', l);
+    check(`${f}#start step 3: + logs your meals too (${meal})`, (W['guide.start.step3'] || '').includes('{{app:log.tile.meal}}') && !!meal && (steps(h, 'start')[2] || '').includes(meal), steps(h, 'start')[2]);
+    const nb = steps(h, 'newborn');
+    check(`${f}#newborn: six steps`, nb.length === 6, String(nb.length));
+    check(`${f}#newborn step 4: pumping and the milk in one step`, ['{{app:nb.tile.pump}}', '{{app:milk.title}}', '{{app:milk.fridge}}', '{{app:milk.freezer}}'].every(x => (W['guide.newborn.step4'] || '').includes(x)), W['guide.newborn.step4']);
+    check(`${f}#newborn step 5: ${food} on ${today} from about 6 months, and through + from 4`, (W['guide.newborn.step5'] || '').includes('{{app:nb.tile.food}}') && (W['guide.newborn.step5'] || '').includes('{{app:nav.today}}') && !!food && (nb[4] || '').includes(food) && /\b6\b|６/.test(nb[4] || '') && /\b4\b|４/.test(nb[4] || ''), nb[4]);
+    check(`${f}#newborn: who it's for names the first foods`, forOf(h, 'newborn').toLowerCase().includes(FIRST[l]), forOf(h, 'newborn'));
+    // review 4: Bloom marks the first taste of each new food, not only the baby's first food ever
+    const EACH = { en: 'the first taste of each new food', cs: 'něco ochutná poprvé', ru: 'пробует что-то впервые', th: 'ชนิดใหม่เป็นครั้งแรก', zh: '第一次吃某种食物' };
+    check(`${f}#newborn step 5: the first taste of each new food`, (nb[4] || '').includes(EACH[l]), nb[4]);
+    // review 5: an app word never repeats itself in the words just before its brackets ("i tvoje jídlo (Tvoje jídlo)")
+    const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const dup = [...steps(h, 'start'), ...steps(h, 'newborn')].filter(x => [meal, food].some(wd => wd && new RegExp(`${esc(wd)}\\s*[(（]\\s*${esc(wd)}\\s*[)）]`, 'i').test(x)));
+    check(`${f}: no app word repeated just before its own brackets`, dup.length === 0, dup.join(' | '));
+  }
+});
+
+// ── §25 Claude Opus 5.6 answers in the chat and during a call (b77's server): Anthropic keeps that model's inputs and outputs at least 30 days
+//    (a "Covered Model"; support.claude.com 15425695, read 2026-12-22), everything else is deleted within 30 days. The English words are Roman's
+//    yes of 2026-12-22; 3.3 was never live with its first date, so the version stays 3.3 and the date moves
+SECTIONS.push(async () => {
+  if (!section(25, 'Claude Opus 5.6: at least 30 days at Anthropic')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const COVERED = 'https://support.claude.com/en/articles/15425695-covered-models';
+  const WORDS = 'Anthropic deletes API inputs and outputs automatically within 30 days, except those of Claude Opus 5.6, the model that answers in the chat and during a call: those it keeps for at least 30 days, so that its automated safety systems can check them, and then deletes them. It keeps any of them longer only to enforce its usage policy, for a safety investigation or where the law requires it';
+  const ai = secOf(pageText('privacy.html'), 'ai'), t = flat(ai);
+  check('en #ai: Anthropic\'s item says Opus 5.6 is kept at least 30 days, in the words Roman approved', t.includes(WORDS), (t.match(/Anthropic deletes API[^(]*/) || [''])[0]);
+  check('en #ai: "within 30 days … longer only where needed" (before Opus 5.6) is gone', !/within 30 days, and keeps them longer/.test(t));
+  // in every language: the model, "at least 30 days", its automated safety systems, checked again on December 22
+  const SAY = { en: ['at least 30 days', 'automated safety systems', 'December 22, 2026', 'within 30 days'], cs: ['nejméně 30 dní', 'automatické bezpečnostní systémy', '22. prosince 2026', 'do 30 dnů'],
+    ru: ['не менее 30 дней', 'автоматические системы безопасности', '22 декабря 2026', 'в течение 30 дней'], th: ['อย่างน้อย 30 วัน', 'ระบบความปลอดภัยอัตโนมัติ', '22 ธันวาคม 2569', 'ภายใน 30 วัน'],
+    zh: ['至少保存 30 天', '自动安全系统', '2026年12月22日', '30 天内'] };
+  const FIXED = { en: 'on a fixed schedule', cs: 'v pevné lhůtě', ru: 'в установленный срок', th: 'ตามกำหนดเวลาที่แน่นอน', zh: '按固定期限' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const f = l === 'en' ? 'privacy.html' : `${l}/privacy.html`, h = secOf(pageText(f), 'ai'), x = flat(h), w = JSON.parse(read(`src/i18n/${l}.json`))['sum.ai.protect'] || '';
+    check(`${f}: #ai names Claude Opus 5.6`, x.includes('Claude Opus 5.6'));
+    for (const q of SAY[l]) check(`${f}: #ai says "${q}"`, x.includes(q));
+    check(`${f}: #ai links Anthropic's page on it`, h.includes(`href="${COVERED}"`));
+    check(`${f}: #ai no longer promises one fixed schedule ("at least" has no last day)`, !x.includes(FIXED[l]));
+    check(`${l}: sum.ai.protect says the same (en is the master of the four)`, w.includes('Claude Opus 5.6') && SAY[l].every(q => w.includes(q)) && w.includes(COVERED) && !w.includes(FIXED[l]), w.slice(0, 300));
   }
 });
 

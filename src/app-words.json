@@ -691,5 +691,19 @@
     "ru": "Восстановить мой Bloom",
     "th": "กู้คืน Bloom ของฉัน",
     "zh": "恢复我的 Bloom"
+  },
+  "log.tile.meal": {
+    "en": "Your meal",
+    "cs": "Tvoje jídlo",
+    "ru": "Твоя еда",
+    "th": "มื้อของคุณ",
+    "zh": "你的饮食"
+  },
+  "nb.tile.food": {
+    "en": "Baby food",
+    "cs": "Příkrm",
+    "ru": "Прикорм",
+    "th": "อาหารเสริม",
+    "zh": "辅食"
   }
 }
