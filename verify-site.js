@@ -497,7 +497,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.4 at the top (what b77 deletes on the server; 2026-12-22)', /Last updated: December 22, 2026 · Version 3\.4/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.5 at the top (b77 is out; 2026-12-23)', /Last updated: December 23, 2026 · Version 3\.5/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -531,7 +531,7 @@ SECTIONS.push(async () => {
   check('#stores: Apple\'s standard EULA linked', main.includes('href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"'));
   check('#law: the laws of Singapore', /governed by the laws of Singapore/.test(sec('law')));
   check('#ai links /privacy.html#ai', main.includes('href="/privacy.html#ai"'));
-  check('Last updated at the top: December 10, 2026 (points)', /Last updated: December 10, 2026/.test(txt));
+  check('Last updated at the top: December 23, 2026 (b77)', /Last updated: December 23, 2026/.test(txt));
 });
 
 // ── §11 phones: widths, tap targets, contrast, text size, the menu, larger text
@@ -1333,7 +1333,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.4`, flat(h).includes('3.4'));
+    check(`${f}: version 3.5`, flat(h).includes('3.5'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1368,7 +1368,7 @@ SECTIONS.push(async () => {
   check('#leaves: the once-per-phone check (DeviceCheck, Play Integrity, only a fingerprint of the token kept)', /DeviceCheck/.test(leaves) && /Play Integrity/.test(leaves) && /SHA-256/.test(leaves) && /once per phone/.test(leaves));
   check('#leaves: points packs bought through Apple or Google, with RevenueCat', /points packs? you buy/.test(leaves) && /RevenueCat/.test(leaves));
   check('#leaves: the app ID kept by the phone (Keychain / Block Store), so points survive a reinstall', /Keychain/.test(leaves) && /Block Store/.test(leaves));
-  check('#leaves: new checked phones counted by IP address to limit abuse', /phone checks by IP address/.test(leaves));
+  check('#leaves: new checked phones counted by IP address to limit abuse', /new phone checks, .*by IP address/.test(leaves));
   const pur = flat(secOf(P, 'purchases'));
   check('#purchases: points packs, the store takes the payment, the 10% to her inviter without her name', /points/.test(pur) && /10%/.test(pur) && /never see your card/.test(pur) && !/\bPro\b/.test(pur));
   check('#choices: points stay with Bloom after Delete all my data, unless she deletes them too', /your points stay with Bloom for your phone/.test(flat(secOf(P, 'choices'))));
@@ -1569,7 +1569,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 22, 2026 · Version 3.4', /Last updated: December 22, 2026 · Version 3\.4/.test(all));
+  check('privacy: Last updated: December 23, 2026 · Version 3.5', /Last updated: December 23, 2026 · Version 3\.5/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1577,11 +1577,11 @@ SECTIONS.push(async () => {
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '22. prosince 2026', ru: '22 декабря 2026', th: '22 ธันวาคม 2569', zh: '2026年12月22日' };
+  const DATE = { cs: '23. prosince 2026', ru: '23 декабря 2026', th: '23 ธันวาคม 2569', zh: '2026年12月23日' };
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.4, ${DATE[l]}`, (w['sum.version'] || '').includes('3.4') && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.5, ${DATE[l]}`, (w['sum.version'] || '').includes('3.5') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1592,7 +1592,7 @@ SECTIONS.push(async () => {
   // review I1 and 8: b74.13 counts calls by IP address (vsip) and by app ID (vsess, beside call:)
   const IPC = { cs: 'hovory', ru: 'звонки', th: 'การโทร', zh: '通话' }, IDC = { cs: 'hovorů', ru: 'звонков', th: 'การโทร', zh: '通话' };
   const ipRow = rows.find(r => r.startsWith('Technical connection data')) || '', idRow = rows.find(r => r.startsWith('How many free answers')) || '';
-  check('#leaves: calls, invite requests and new phone checks counted by IP address', ipRow.includes('counts calls, invite requests and new phone checks by IP address'), ipRow.slice(-160));
+  check('#leaves: calls, invite requests, new phone checks, welcome gifts and deletions counted by IP address', ipRow.includes('counts calls, invite requests, new phone checks, welcome gifts and deletions by IP address'), ipRow.slice(-160));
   check('#leaves: the counters by app ID include the calls she started today', idRow.includes('calls you have started today'), idRow.slice(0, 160));
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const w = JSON.parse(read(`src/i18n/${l}.json`));
@@ -1601,7 +1601,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.4 of December 22, 2026', (en['sum.version'] || '').includes('3.4') && en['sum.version'].includes('December 22, 2026'));
+  check('en: sum.version is 3.5 of December 23, 2026', (en['sum.version'] || '').includes('3.5') && en['sum.version'].includes('December 23, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1719,6 +1719,37 @@ SECTIONS.push(async () => {
     for (const x of HD[l]) check(`${l}: sum.hd.1 names ${x}`, (w['sum.hd.1'] || '').includes(x), w['sum.hd.1']);
     check(`${l}: no Health Connect, no dead app word`, !/Health Connect|membk\./.test(JSON.stringify(w)));
     if (l !== 'en') check(`${l}/privacy.html: your choices names the switch — ${srv}`, !!srv && flat(secOf(pageText(`${l}/privacy.html`), 'choices')).includes(srv));
+  }
+});
+
+// ── §27 b77 is out (a6cdcf4; 2026-12-23): the phone's check again until it passes, gifts and deletions counted by address, day counts after a
+//    deletion (privacy 3.5); the free answers share a daily limit (FREE_ALL_DAILY); the terms: deleting the server's part deletes the points
+SECTIONS.push(async () => {
+  if (!section(27, 'b77 is out (privacy 3.5, the free answers, the terms)')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ');
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const P = pageText('privacy.html'), T = pageText('terms.html'), W = l => JSON.parse(read(`src/i18n/${l}.json`));
+  const rows = [...secOf(P, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim());
+  const chk = rows.find(r => r.startsWith('A one-time check')) || rows.find(r => r.startsWith('A check that your phone')) || '';
+  check("#leaves: the phone's check runs again while she uses Bloom, until it passes", /about once an hour/.test(chk) && /before anything that uses points/.test(chk) && /until the check passes/.test(chk), chk.slice(0, 400));
+  const d = flat(secOf(P, 'delete'));
+  check('#delete: the day counts still carry her app ID for up to about two days', /day's counts [^.]*app ID[^.]*about two days/.test(d), (d.match(/The day's counts[^.]*\./) || [''])[0]);
+  const pts = flat(secOf(T, 'points')), ai = flat(secOf(T, 'ai'));
+  check("terms #points: deleting the server's part deletes the points, without a refund", pts.includes("Also delete what Bloom's server keeps") && /your points are deleted too/.test(pts) && /not refunded/.test(pts));
+  check('terms: up to three free answers a day, within a daily limit for everyone', /[Uu]p to three/.test(ai) && /up to three/.test(pts) && /daily limit for everyone together/.test(pts));
+  const IP = { en: ['welcome gifts', 'deletions'], cs: ['uvítací dárky', 'mazání'], ru: ['приветственные подарки', 'удаления'], th: ['ของขวัญต้อนรับ', 'การลบ'], zh: ['欢迎礼物', '删除'] };
+  const HOUR = { en: 'once an hour', cs: 'jednou za hodinu', ru: 'раз в час', th: 'ชั่วโมงละครั้ง', zh: '每小时' };
+  const AFTER = { en: 'after a deletion', cs: 'po smazání', ru: 'после удаления', th: 'หลังการลบ', zh: '删除后' };
+  const UPTO = { en: 'up to three', cs: 'až tři', ru: 'общий дневной лимит', th: 'สูงสุดวันละสาม', zh: '最多三次' };
+  const ALL = { en: 'for everyone together', cs: 'pro všechny dohromady', ru: 'общий дневной лимит', th: 'ทุกคนรวมกัน', zh: '所有人共用' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = W(l);
+    check(`${l}: sum.r8.who — gifts and deletions counted by address`, IP[l].every(x => (w['sum.r8.who'] || '').includes(x)), w['sum.r8.who']);
+    check(`${l}: sum.r13.when — again until it passes`, (w['sum.r13.when'] || '').includes(HOUR[l]), w['sum.r13.when']);
+    check(`${l}: sum.r6.long — the day's counts, also after a deletion`, (w['sum.r6.long'] || '').includes(AFTER[l]), w['sum.r6.long']);
+    for (const k of ['home.points.p', 'faq.free.a', 'guide.points.for']) check(`${l}: ${k} — the three free answers are not promised without their limit`, (w[k] || '').includes(UPTO[l]), w[k]);
+    check(`${l}: faq.free.a says the free answers' limit is everyone's`, (w['faq.free.a'] || '').includes(ALL[l]), w['faq.free.a']);
+    check(`${l}: guide.privacy.step2 names the switch`, (w['guide.privacy.step2'] || '').includes('{{app:privacy.delete.srv}}'), w['guide.privacy.step2']);
   }
 });
 
