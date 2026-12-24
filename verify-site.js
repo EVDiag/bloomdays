@@ -497,7 +497,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.5 at the top (b77 is out; 2026-12-23)', /Last updated: December 23, 2026 · Version 3\.5/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.6 at the top (b78; 2026-12-24)', /Last updated: December 24, 2026 · Version 3\.6/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -1005,7 +1005,7 @@ SECTIONS.push(async () => {
 });
 
 // ── §15 the guide (guide.html in every language): its screens, its sections, its words
-const GUIDE_SHOTS = ['start', 'cycle-today', 'trying-today', 'today-pregnant', 'newborn-now', 'peri-today', 'ask', 'us', 'privacy', 'points'];
+const GUIDE_SHOTS = ['start', 'cycle-today', 'trying-today', 'today-pregnant', 'newborn-now', 'newborn-report', 'peri-today', 'ask', 'us', 'privacy', 'points'];
 SECTIONS.push(async () => {
   if (!section(15, 'the guide — its screens')) return;
   for (const l of ['en', 'cs', 'ru', 'th', 'zh']) check(`img/screens${l === 'en' ? '' : '/' + l}: no pro.webp left (points replace Pro)`, !exists(l === 'en' ? 'img/screens/pro.webp' : `img/screens/${l}/pro.webp`));
@@ -1019,8 +1019,8 @@ SECTIONS.push(async () => {
 });
 
 // the guide's sections, in order, and each one's picture
-const GUIDE_SECS = ['start', 'cycle', 'trying', 'pregnant', 'newborn', 'peri', 'ask', 'family', 'privacy', 'points'];
-const GUIDE_SHOT_OF = { start: 'start', cycle: 'cycle-today', trying: 'trying-today', pregnant: 'today-pregnant', newborn: 'newborn-now', peri: 'peri-today', ask: 'ask', family: 'us', privacy: 'privacy', points: 'points' };
+const GUIDE_SECS = ['start', 'cycle', 'trying', 'pregnant', 'newborn', 'ends', 'peri', 'ask', 'family', 'privacy', 'points'];   // b78: ends = When Newborn ends
+const GUIDE_SHOT_OF = { start: 'start', cycle: 'cycle-today', trying: 'trying-today', pregnant: 'today-pregnant', newborn: 'newborn-now', ends: 'newborn-report', peri: 'peri-today', ask: 'ask', family: 'us', privacy: 'privacy', points: 'points' };
 // words that must stand in their section, per language: not birth control (Trying), not medical advice (Ask Bloom), the kicks warning (Pregnancy)
 const GUIDE_MUST = {
   en: { trying: ['not birth control'], ask: ['not medical advice'], pregnant: ['midwife', 'straight away', 'any hour', 'fewer movements'] },
@@ -1036,6 +1036,7 @@ SECTIONS.push(async () => {
   const B = require(path.join(ROOT, 'build.js'));
   check('siteForm drops a price: "Upgrade to Pro · $3 lifetime" → "Upgrade to Pro"', B.siteForm('Upgrade to Pro · $3 lifetime', 'menu.pro') === 'Upgrade to Pro', B.siteForm('Upgrade to Pro · $3 lifetime', 'menu.pro'));
   check('siteForm drops a price: "升级Pro · $3终身有效" → "升级Pro"', B.siteForm('升级Pro · $3终身有效', 'menu.pro') === '升级Pro');
+  check('siteForm drops tags: "Yours to <em>keep</em>" → "Yours to keep" (b78)', B.siteForm('Yours to <em>keep</em>', 'pdf.t') === 'Yours to keep', B.siteForm('Yours to <em>keep</em>', 'pdf.t'));
   // (the app words' price: §21 (c), every key)
   for (const l of GUIDE_LANGS_BUILT) {
     const f = l === 'en' ? 'guide.html' : `${l}/guide.html`;
@@ -1043,9 +1044,9 @@ SECTIONS.push(async () => {
     const h = pageText(f), W = B.words(l);
     const main = between(h, /<main[\s\S]*?<\/main>/);
     const ids = [...main.matchAll(/<section class="guide-sec" id="([^"]+)"/g)].map(m => m[1]);
-    check(`${f}: the ten sections in order`, JSON.stringify(ids) === JSON.stringify(GUIDE_SECS), ids.join(' '));
+    check(`${f}: the eleven sections in order`, JSON.stringify(ids) === JSON.stringify(GUIDE_SECS), ids.join(' '));
     const toc = between(main, /<nav class="toc"[\s\S]*?<\/nav>/);
-    check(`${f}: the contents list links the ten`, JSON.stringify([...toc.matchAll(/href="#([^"]+)"/g)].map(m => m[1])) === JSON.stringify(GUIDE_SECS));
+    check(`${f}: the contents list links the eleven`, JSON.stringify([...toc.matchAll(/href="#([^"]+)"/g)].map(m => m[1])) === JSON.stringify(GUIDE_SECS));
     check(`${f}: the contents list is labelled`, /<nav class="toc" aria-label="[^"]+"/.test(toc));
     const alts = new Set();
     for (const sId of GUIDE_SECS) {
@@ -1129,7 +1130,8 @@ SECTIONS.push(async () => {
   const { spawnSync } = require('node:child_process');
   const allowed = html => html.replace(/\n\s*<a class="howto" href="[^"]*">[^<]*<\/a>/g, '')
     .replace(/\n\s*<p class="get-new">[\s\S]*?<\/p>/g, '').replace(/\n\s*<p class="fine guide-line">[\s\S]*?<\/p>/g, '').replace(/ <a class="faq-guide" href="[^"]*">[^<]*<\/a>/g, '')
-    .replace(/ · <a href="\/guide\.html">[^<]*<\/a>/g, '').replace(/<meta name="apple-itunes-app" content="[^"]*">\n/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/g, '');
+    .replace(/ · <a href="\/guide\.html">[^<]*<\/a>/g, '').replace(/<meta name="apple-itunes-app" content="[^"]*">\n/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/g, '')
+    .replace(/<aside class="device-note"[^>]*>[\s\S]*?<\/aside>\n/g, '').replace(/,"warn\.device\.[tp]":"(?:[^"\\]|\\.)*"/g, '');   // the notice under the header and its words (b78): §29 checks them
   // support.html and privacy.html changed again for Bloom's AI (b74.10), Home and the terms for points (b70; 2026-12-10): §9, §10, §19, §20 check them now
   for (const f of ['404.html']) {
     const old = spawnSync('git', ['show', `${process.env.SITE_BASE || '6fdd640'}:${f}`], { cwd: ROOT, encoding: 'utf8' });   // SITE_BASE: the same files under another commit id (a scratch copy)
@@ -1217,8 +1219,8 @@ SECTIONS.push(async () => {
   for (const l of B.LANGS) {
     const f = l === 'en' ? '/guide.html' : `/${l}/guide.html`;
     await withPage(f + '#family', { js: false, width: 320 }, async p => {
-      check(`${f} JS off: the ten sections are visible`, (await p.locator('section.guide-sec h2').evaluateAll(hs => hs.filter(h => h.getBoundingClientRect().height > 0).length)) === 10);
-      check(`${f} JS off: the contents list is ten links`, (await p.locator('nav.toc a').count()) === 10);
+      check(`${f} JS off: the eleven sections are visible`, (await p.locator('section.guide-sec h2').evaluateAll(hs => hs.filter(h => h.getBoundingClientRect().height > 0).length)) === 11);
+      check(`${f} JS off: the contents list is eleven links`, (await p.locator('nav.toc a').count()) === 11);
       for (let last = -1, i = 0; i < 30; i++) { await p.waitForTimeout(150); const y = await p.evaluate(() => scrollY); if (y === last) break; last = y; }   // smooth scrolling comes to rest
       const top = await p.evaluate(() => document.querySelector('#family').getBoundingClientRect().top);
       check(`${f} JS off: the page opens at #family`, Math.abs(top) < 60, String(top));
@@ -1333,7 +1335,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.5`, flat(h).includes('3.5'));
+    check(`${f}: version 3.6`, flat(h).includes('3.6'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1569,7 +1571,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 23, 2026 · Version 3.5', /Last updated: December 23, 2026 · Version 3\.5/.test(all));
+  check('privacy: Last updated: December 24, 2026 · Version 3.6', /Last updated: December 24, 2026 · Version 3\.6/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1577,11 +1579,11 @@ SECTIONS.push(async () => {
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '23. prosince 2026', ru: '23 декабря 2026', th: '23 ธันวาคม 2569', zh: '2026年12月23日' };
+  const DATE = { cs: '24. prosince 2026', ru: '24 декабря 2026', th: '24 ธันวาคม 2569', zh: '2026年12月24日' };
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.5, ${DATE[l]}`, (w['sum.version'] || '').includes('3.5') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.6, ${DATE[l]}`, (w['sum.version'] || '').includes('3.6') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1601,7 +1603,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.5 of December 23, 2026', (en['sum.version'] || '').includes('3.5') && en['sum.version'].includes('December 23, 2026'));
+  check('en: sum.version is 3.6 of December 24, 2026', (en['sum.version'] || '').includes('3.6') && en['sum.version'].includes('December 24, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1751,6 +1753,51 @@ SECTIONS.push(async () => {
     check(`${l}: faq.free.a says the free answers' limit is everyone's`, (w['faq.free.a'] || '').includes(ALL[l]), w['faq.free.a']);
     check(`${l}: guide.privacy.step2 names the switch`, (w['guide.privacy.step2'] || '').includes('{{app:privacy.delete.srv}}'), w['guide.privacy.step2']);
   }
+});
+
+// ── §28 b78 (2385036; 2026-12-24): Newborn ends at 18 months — the policy on the baby's month photos (privacy 3.6), the guide's part
+//    "When Newborn ends" with its picture, in five languages
+SECTIONS.push(async () => {
+  if (!section(28, "b78: the baby's month photos (privacy 3.6) and When Newborn ends")) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' '), LL = ['en', 'cs', 'ru', 'th', 'zh'];
+  const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const ph = flat(secOf(pageText('privacy.html'), 'phone')), W = l => JSON.parse(read(`src/i18n/${l}.json`)), A = JSON.parse(read('src/app-words.json'));
+  const one = (ph.match(/Photos of your baby, one a month[^.]*\./) || [''])[0];
+  check("#phone: the baby's month photos stay on her phone and in her own locked backup, never Bloom's server, never an AI", /stay on your phone/.test(one) && /your own locked backup if you turn it on/.test(one) && /never/.test(one) && /server/.test(one) && /\bAI\b/.test(one), one);
+  check('#phone: the report is made on her phone and goes only where she sends it', /report at the end of Newborn is made on your phone[^.]*only where you save or send it\./.test(ph));
+  const NEVER = { en: ["never go to Bloom's server or to an AI", 'if it is on'], cs: ['nikdy neodcházejí na server Bloom ani do žádné AI', 'pokud je zapnutá'], ru: ['никогда не уходят ни на сервер Bloom, ни в ИИ', 'если она включена'], th: ['ไม่มีวันถูกส่งไปยังเซิร์ฟเวอร์ของ Bloom หรือ AI', 'หากเปิดไว้'], zh: ['绝不会发送到 Bloom 的服务器，也不会发给任何 AI', '如果已开启'] };
+  const KEYS = { 'guide.ends.where': ['nav.today'], 'guide.ends.step1': ['nav.today', 'end.open', 'end.later'], 'guide.ends.step3': ['pdf.t', 'pdf.ap', 'pdf.me'], 'guide.ends.step4': ['end.go.cycle', 'nav.me'],
+    'guide.ends.step5': ['nav.me', 'me.chapter.row', 'leave.go', 'leave.stay'], 'guide.ends.step6': ['nav.us', 'mon.add', 'nav.journey', 'first.add'] };
+  for (const l of LL) {
+    const w = W(l), all = Object.entries(w).filter(([k]) => k.startsWith('guide.ends.')).map(([, v]) => v).join(' ');
+    check(`${l}: sum.ai.photo — the month photos never go to the server or an AI`, NEVER[l].every(x => (w['sum.ai.photo'] || '').includes(x)), w['sum.ai.photo']);
+    for (const [k, ks] of Object.entries(KEYS)) check(`${l}: ${k} names ${ks.join(', ')}`, ks.every(x => (w[k] || '').includes(`{{app:${x}}}`) && A[x] && A[x][l]), w[k]);
+    check(`${l}: When Newborn ends says 18 months, both where it ends and where she may come back`, (w['guide.ends.for'] || '').includes('18') && (w['guide.ends.step1'] || '').includes('18') && (w['guide.ends.step5'] || '').includes('18'));
+    check(`${l}: no price and no points in it (the PDF is free)`, !!all && !/\{\{app:(pts|menu\.pts)/.test(all) && !/\d\s?(\$|€|Kč|₽|฿)/.test(all));
+    const sec = secOf(pageText(l === 'en' ? 'guide.html' : `${l}/guide.html`), 'ends');
+    check(`${l}: six steps, right after Newborn, with the report's picture`, (between(sec, /<ol class="steps">[\s\S]*?<\/ol>/).match(/<li>/g) || []).length === 6 && /newborn-report\.webp/.test(sec)
+      && /id="newborn"[\s\S]*id="ends"[\s\S]*id="peri"/.test(pageText(l === 'en' ? 'guide.html' : `${l}/guide.html`)));
+  }
+});
+
+// ── §29 the notice "Bloom is not a medical device" under the header of every page, in five languages (Roman, 2026-12-24: every visitor sees it;
+//    the sentence is the one Google Play asks for, answer 16679511, and the app says the same)
+const DEVICE = {"en": ["Bloom is not a medical device.", "It does not diagnose, treat, cure, or prevent any medical condition. Ask your doctor or midwife for medical advice, diagnosis or treatment. Dates and fertile days are estimates, never a form of contraception."], "cs": ["Bloom není zdravotnický prostředek.", "Žádné onemocnění nediagnostikuje, neléčí, nevyléčí ani mu nepředchází. O lékařskou radu, diagnózu nebo léčbu požádej svého lékaře nebo porodní asistentku. Termíny a plodné dny jsou jen odhad, nikdy antikoncepce."], "ru": ["Bloom — не медицинское изделие.", "Она не диагностирует, не лечит, не излечивает и не предотвращает никакие заболевания. За медицинским советом, диагнозом или лечением обратись к врачу или акушерке. Даты и фертильные дни — это лишь оценка, а не средство контрацепции."], "th": ["Bloom ไม่ใช่เครื่องมือแพทย์", "Bloom ไม่ได้วินิจฉัย รักษา ทำให้หายขาด หรือป้องกันโรคหรือภาวะทางการแพทย์ใด ๆ หากต้องการคำแนะนำ การวินิจฉัย หรือการรักษาทางการแพทย์ โปรดปรึกษาแพทย์หรือพยาบาลผดุงครรภ์ของคุณ วันที่และวันเจริญพันธุ์เป็นเพียงการประมาณ ไม่ใช่วิธีคุมกำเนิด"], "zh": ["Bloom 不是医疗器械。", "它不诊断、不治疗、不治愈，也不预防任何疾病。如需医疗建议、诊断或治疗，请咨询你的医生或助产士。日期和易孕日只是估算，绝不能当作避孕方法。"]};
+SECTIONS.push(async () => {
+  if (!section(29, 'not a medical device, on every page')) return;
+  for (const f of [...PAGES, ...XX_PAGES]) {
+    const h = read(f), l = (f.match(/^(cs|ru|th|zh)\//) || ['', 'en'])[1], box = between(h, /<aside class="device-note"[\s\S]*?<\/aside>/), t = textOf(box).replace(/\s+/g, ' ');
+    check(`${f}: the notice stands between the header and the page`, /<\/header>\s*<aside class="device-note"[\s\S]*?<\/aside>\s*<main /.test(h));
+    check(`${f}: it says so in the page's language, the first sentence strong`, textOf(between(box, /<strong[^>]*>[\s\S]*?<\/strong>/)).trim() === DEVICE[l][0] && t.includes(DEVICE[l][1]), t);
+    check(`${f}: once a page, with a name for a screen reader`, (h.match(/class="device-note"/g) || []).length === 1 && /aria-label="[^"]+"/.test(box));
+  }
+});
+SECTIONS.push(async () => {
+  if (!browserSection(29, 'not a medical device — on the first screen')) return;
+  for (const f of ['/index.html', '/cs/index.html', '/ru/index.html', '/th/index.html', '/zh/index.html', '/guide.html', '/privacy.html', '/no-such-page']) for (const width of [320, 390, 1280]) await withPage(f, { width }, async p => {
+    const r = await p.evaluate(() => { const e = document.querySelector('.device-note'); if (!e) return null; const b = e.getBoundingClientRect(), s = getComputedStyle(e.querySelector('p')); return { top: b.top, bottom: b.bottom, right: b.right, h: innerHeight, w: innerWidth, fs: parseFloat(s.fontSize), op: s.opacity, vis: s.visibility }; });
+    check(`${f} @${width}: the whole notice is on the first screen, 16 px or larger`, !!r && r.top >= 0 && r.bottom <= r.h && r.right <= r.w + 1 && r.fs >= 16 && r.op === '1' && r.vis === 'visible', JSON.stringify(r));
+  });
 });
 
 module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };

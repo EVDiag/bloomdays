@@ -168,7 +168,7 @@ function sitemap() {
 }
 
 // the not-found and invite words of every language, for js/site.js to choose from on the phone
-const WORDS_404 = ['nf.title', 'nf.lede', 'nf.home', 'nf.haveApp', 'inv.title', 'inv.lede', 'inv.copy', 'inv.copied', 'inv.copyFail', 'inv.steps', 'inv.docTitle'];
+const WORDS_404 = ['nf.title', 'nf.lede', 'nf.home', 'nf.haveApp', 'inv.title', 'inv.lede', 'inv.copy', 'inv.copied', 'inv.copyFail', 'inv.steps', 'inv.docTitle', 'warn.device.t', 'warn.device.p'];
 function i18n404() {
   const o = {};
   for (const l of LANGS) { o[l] = { title: text(l, 'page.404.title') }; for (const k of WORDS_404) o[l][k] = text(l, k); }
@@ -182,9 +182,10 @@ function all() {
   return out;
 }
 
-// the app's own words: the site's wording rules — no "(JSON)" after Export, sentence case for a word the app shows in capitals, a setting without its state
+// the app's own words: the site's wording rules — no "(JSON)" after Export, no tags, sentence case for a word the app shows in capitals, a setting without its state
 function siteForm(v, key) {
   v = String(v).replace(/\s*[（(]JSON[）)]/, '');
+  v = v.replace(/<[^>]+>/g, '');                       // no tags: "Yours to <em>keep</em>" → "Yours to keep"
   v = v.replace(/\s*·\s*[^·]*\$\s?\d[^·]*$/, '');   // no price: "Upgrade to Pro · $3 lifetime" → "Upgrade to Pro" (the store shows hers)
   if (/\.row\.off$/.test(key || '')) v = v.replace(/\s*[:：][^:：]*$/, '');   // a setting's name without its state (": off")
   if (v === v.toUpperCase() && v !== v.toLowerCase()) v = v.charAt(0) + v.slice(1).toLowerCase();

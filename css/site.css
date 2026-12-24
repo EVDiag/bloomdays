@@ -127,6 +127,11 @@ main { display: block; }
 .prose ul { padding-left: 1.2em; }
 .prose li { margin-bottom: .4em; }
 
+/* ── not a medical device: on every page, right under the header ── */
+.device-note { background: var(--accent-mist); border-top: 1px solid var(--blush); border-bottom: 1px solid var(--blush); padding: 12px 0; }
+.device-note p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.device-note strong { display: block; font-size: 18px; color: var(--terracotta-deep); }
+
 /* ── footer ── */
 .site-foot { margin-top: 48px; padding: 32px 0 40px; border-top: 1px solid var(--line-strong); background: var(--paper-warm); }
 .site-foot p { margin: 0 0 .7em; }

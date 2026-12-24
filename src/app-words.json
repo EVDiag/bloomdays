@@ -698,5 +698,75 @@
     "ru": "Прикорм",
     "th": "อาหารเสริม",
     "zh": "辅食"
+  },
+  "end.open": {
+    "en": "Open it",
+    "cs": "Otevřít",
+    "ru": "Открыть",
+    "th": "เปิดดู",
+    "zh": "打开"
+  },
+  "end.later": {
+    "en": "Not yet",
+    "cs": "Ještě ne",
+    "ru": "Пока нет",
+    "th": "ยังไม่ใช่ตอนนี้",
+    "zh": "再等等"
+  },
+  "pdf.t": {
+    "en": "Yours to keep",
+    "cs": "Na památku",
+    "ru": "На память",
+    "th": "เก็บไว้เป็นที่ระลึก",
+    "zh": "留作纪念"
+  },
+  "pdf.ap": {
+    "en": "Appointments",
+    "cs": "Prohlídky",
+    "ru": "Приёмы",
+    "th": "นัดหมาย",
+    "zh": "预约"
+  },
+  "pdf.me": {
+    "en": "Your weight and feelings",
+    "cs": "Tvoje váha a pocity",
+    "ru": "Твой вес и настроение",
+    "th": "น้ำหนักและความรู้สึกของคุณ",
+    "zh": "你的体重和心情"
+  },
+  "end.go.cycle": {
+    "en": "Begin Cycle",
+    "cs": "Začít Cyklus",
+    "ru": "Начать «Цикл»",
+    "th": "เริ่ม “รอบเดือน”",
+    "zh": "开始“周期”"
+  },
+  "leave.go": {
+    "en": "Leave Newborn",
+    "cs": "Opustit kapitolu Novorozeně",
+    "ru": "Выйти из «Новорождённого»",
+    "th": "ออกจากบทแรกเกิด",
+    "zh": "离开“新生儿”"
+  },
+  "leave.stay": {
+    "en": "Stay in Newborn",
+    "cs": "Zůstat v kapitole Novorozeně",
+    "ru": "Остаться в «Новорождённом»",
+    "th": "อยู่ในบทแรกเกิดต่อ",
+    "zh": "留在“新生儿”"
+  },
+  "mon.add": {
+    "en": "Add this month's photo",
+    "cs": "Přidat fotku tohoto měsíce",
+    "ru": "Добавить фото этого месяца",
+    "th": "เพิ่มรูปของเดือนนี้",
+    "zh": "添加这个月的照片"
+  },
+  "first.add": {
+    "en": "Add a first",
+    "cs": "Přidat něco poprvé",
+    "ru": "Добавить «впервые»",
+    "th": "เพิ่มครั้งแรก",
+    "zh": "添加一个“第一次”"
   }
 }
