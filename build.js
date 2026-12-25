@@ -17,7 +17,12 @@ const SWITCH_TEXT = { en: 'EN', cs: 'CS', ru: 'RU', th: 'TH', zh: '中文' };
 const SITE = 'https://bloomdays.family';
 // the store listings (the App Store one answers once Apple approves Bloom; js/site.js holds the same two)
 const STORE = { appStore: 'https://apps.apple.com/app/id6833483759', googlePlay: 'https://play.google.com/store/apps/details?id=family.bloomdays' };
-const EN_PAGES = ['index.html', 'support.html', 'privacy.html', 'terms.html', '404.html', 'guide.html'];
+const EN_PAGES = ['index.html', 'support.html', 'privacy.html', 'terms.html', '404.html', 'guide.html', 'c/index.html'];
+// the pages a person lands on by a link and not by a search: not in the sitemap, no canonical, noindex, no language switch — each
+// carries its words in five languages, and js/site.js chooses by the phone. c/index.html = https://bloomdays.family/c/#<the family link>
+const LANDING = ['404.html', 'c/index.html'];
+const TEMPLATE = { 'c/index.html': 'family-link.html' };
+const keyOf = page => (TEMPLATE[page] || page).replace('.html', '');
 const XX_PAGES = ['index.html', 'support.html', 'privacy.html', 'guide.html'];
 // the languages the guide is written in
 const GUIDE_LANGS = LANGS;
@@ -42,7 +47,7 @@ const rootOf = lang => (lang === 'en' ? '' : '/' + lang);
 const outPath = (lang, page) => (lang === 'en' ? page : `${lang}/${page}`);
 function pagesFor(lang) { return (lang === 'en' ? EN_PAGES : XX_PAGES).filter(p => p !== 'guide.html' || GUIDE_LANGS.includes(lang)).map(p => outPath(lang, p)); }
 function split(file) { const m = file.match(/^(cs|ru|th|zh)\/(.+)$/); return m ? [m[1], m[2]] : ['en', file]; }
-function templateOf(lang, page) { return lang !== 'en' && page === 'privacy.html' ? 'summary.html' : page; }
+function templateOf(lang, page) { return lang !== 'en' && page === 'privacy.html' ? 'summary.html' : TEMPLATE[page] || page; }
 const readTemplate = name => fs.readFileSync(path.join(SRC, 'pages', name), 'utf8');
 
 // {{key}} → the language's word, escaped; {{{key}}} → as HTML; {{app:key}} → the app's own word; {{@x}} → a value the writer made;
@@ -93,13 +98,13 @@ function keysUsed(lang, file) {
   const [, page] = split(file);
   const seen = keysIn(readTemplate('frame.html'), new Set(), lang);
   keysIn(readTemplate(templateOf(lang, page)), seen, lang);
-  const key = page.replace('.html', '');
+  const key = keyOf(page);
   for (const k of [`page.${key}.title`, `page.${key}.desc`]) seen.add(k);
   return [...seen];
 }
 
 function switchFor(lang, page) {
-  if (page === '404.html') return '';
+  if (LANDING.includes(page)) return '';
   const sib = lang === 'en' ? (SIBLINGS[page] || ['en']) : (SIBLINGS[page] || (page === 'privacy.html' ? LANGS.filter(l => l !== 'en') : [lang]));
   const a = LANGS.map(l => {
     const target = sib.includes(l) ? '/' + outPath(l, page) : '/' + outPath(l, 'index.html');
@@ -122,18 +127,18 @@ function alternatesOf(lang, page) {
 function render(lang, file) {
   const [l2, page] = file.includes('/') ? split(file) : [lang, file];
   if (l2 !== lang) throw new Error(`${file} is not a ${lang} page`);
-  const key = page.replace('.html', '');
+  const key = keyOf(page);
   const url = `${SITE}/${page === 'index.html' ? (lang === 'en' ? '' : lang + '/') : outPath(lang, page)}`;
-  const is404 = page === '404.html';
+  const is404 = page === '404.html', landing = LANDING.includes(page);
   const alternates = alternatesOf(lang, page).map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}">\n`).join('');
   const ctx = { path: '/' + file };
   ctx['@title'] = text(lang, `page.${key}.title`, ctx);
   ctx['@desc'] = text(lang, `page.${key}.desc`, ctx);
-  ctx['@robots'] = is404 ? '<meta name="robots" content="noindex">\n' : '';
-  ctx['@canon'] = is404 ? '' : `<link rel="canonical" href="${url}">\n`;
+  ctx['@robots'] = landing ? '<meta name="robots" content="noindex">\n' : '';
+  ctx['@canon'] = landing ? '' : `<link rel="canonical" href="${url}">\n`;
   ctx['@alternates'] = alternates;
   ctx['@ogLocale'] = lang === 'en' ? '' : `<meta property="og:locale" content="${OG_LOCALE[lang]}">\n`;
-  ctx['@ogUrl'] = is404 ? SITE + '/' : url;
+  ctx['@ogUrl'] = landing ? SITE + '/' : url;
   ctx['@preload'] = ['en', 'cs'].includes(lang) ? PRELOAD : '';
   ctx['@nav'] = NAV.map(([h, k, cur]) => `<a href="${rootOf(lang)}${h}"${cur === page ? ' aria-current="page"' : ''}>${esc(text(lang, k, ctx))}</a>`).join('');
   ctx['@switch'] = switchFor(lang, page);
@@ -141,7 +146,8 @@ function render(lang, file) {
   ctx['@appStore'] = STORE.appStore;
   ctx['@googlePlay'] = STORE.googlePlay;
   ctx['@shots'] = lang === 'en' ? '/img/screens' : `/img/screens/${lang}`;
-  ctx['@i18n404'] = is404 ? i18n404() : '';
+  ctx['@i18n404'] = is404 ? i18nBlock('i18n-404', 'page.404.title', WORDS_404) : '';
+  ctx['@i18nFamily'] = page === 'c/index.html' ? i18nBlock('i18n-family', 'page.family-link.title', WORDS_FAMILY) : '';
   ctx['@jsonld'] = page === 'index.html' ? jsonld(lang, url) : '';
   ctx['@body'] = expand(readTemplate(templateOf(lang, page)).replace(/\n+$/, ''), lang, ctx);
   return expand(readTemplate('frame.html'), lang, ctx);
@@ -155,13 +161,13 @@ function jsonld(lang, url) {
   return `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>\n`;
 }
 
-// sitemap.xml: every page of every language but 404.html, at its canonical address, with the alternates its head lists
+// sitemap.xml: every page of every language but the landing pages (404.html, c/index.html), at its canonical address, with the alternates its head lists
 function sitemap() {
   const x = s => s.replace(/&/g, '&amp;');
   const rows = [];
   for (const lang of LANGS) for (const f of pagesFor(lang)) {
     const [, page] = split(f);
-    if (page === '404.html') continue;
+    if (LANDING.includes(page)) continue;
     rows.push(`<url><loc>${x(urlOf(lang, page))}</loc>${alternatesOf(lang, page).map(a => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${x(a.href)}"/>`).join('')}</url>`);
   }
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows.join('\n') + '\n</urlset>\n';
@@ -169,10 +175,11 @@ function sitemap() {
 
 // the not-found and invite words of every language, for js/site.js to choose from on the phone
 const WORDS_404 = ['nf.title', 'nf.lede', 'nf.home', 'nf.haveApp', 'inv.title', 'inv.lede', 'inv.copy', 'inv.copied', 'inv.copyFail', 'inv.steps', 'inv.docTitle', 'warn.device.t', 'warn.device.p'];
-function i18n404() {
+const WORDS_FAMILY = ['fam.title', 'fam.lede', 'fam.s1', 'fam.s2', 'fam.s3', 'fam.copy', 'fam.copied', 'fam.copyFail', 'fam.note', 'fam.bad.title', 'fam.bad.lede', 'warn.device.t', 'warn.device.p'];
+function i18nBlock(id, title, keys) {
   const o = {};
-  for (const l of LANGS) { o[l] = { title: text(l, 'page.404.title') }; for (const k of WORDS_404) o[l][k] = text(l, k); }
-  return `<script type="application/json" id="i18n-404">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+  for (const l of LANGS) { o[l] = { title: text(l, title) }; for (const k of keys) o[l][k] = text(l, k); }
+  return `<script type="application/json" id="${id}">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 }
 
 function all() {

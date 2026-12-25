@@ -1,4 +1,4 @@
-// bloomdays.family — the small shared script: the phone menu, the store badges, the not-found and invite page in her language.
+// bloomdays.family — the small shared script: the phone menu, the store badges, the not-found, the invite and the family link in her language.
 'use strict';
 document.documentElement.classList.add('js');
 
@@ -19,22 +19,24 @@ function pickLang(languages, have) {
   return 'en';
 }
 let W404 = null;
-function applyLang404(lang, W) {
+function applyLang(lang, W) {
   document.documentElement.lang = HTML_LANG[lang] || lang;
   document.querySelectorAll('[data-t]').forEach(el => { if (W[el.dataset.t]) el.textContent = W[el.dataset.t]; });
   const home = document.querySelector('#notfound a.btn');
   if (home) home.setAttribute('href', lang === 'en' ? '/index.html' : `/${lang}/index.html`);
   if (W.title) document.title = W.title;
 }
-function init404() {
-  const el = document.getElementById('i18n-404');
-  if (!el) return;
-  let all; try { all = JSON.parse(el.textContent); } catch { return; }
+function landingWords(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  let all; try { all = JSON.parse(el.textContent); } catch { return null; }
   const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
   const lang = pickLang(langs, Object.keys(all));
-  W404 = all[lang] || all.en;
-  applyLang404(lang, W404);
+  const W = all[lang] || all.en;
+  applyLang(lang, W);
+  return W;
 }
+function init404() { W404 = landingWords('i18n-404'); }
 
 function setBadge(el, href) {
   if (href) {
@@ -87,6 +89,22 @@ function copyText(text) {
   });
 }
 
+// The App Store's badge: her tap copies `text()` first, then the App Store opens.
+function copyOnStore(box, text) {
+  const store = box.querySelector('[data-store="appStore"]');
+  if (store) store.addEventListener('click', e => {
+    const href = store.getAttribute('href'), t = text();
+    if (!t) return;
+    const copied = copyText(t);
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !href) return;   // a new tab: the link opens as usual
+    e.preventDefault();
+    let gone = false;
+    const go = () => { if (!gone) { gone = true; location.href = href; } };
+    copied.then(go, go);
+    setTimeout(go, 800);   // a copy that never answers does not keep her here
+  });
+}
+
 function initInvite() {
   const box = document.getElementById('invite'), nf = document.getElementById('notfound');
   if (!box || !nf || !W404) return;
@@ -97,17 +115,7 @@ function initInvite() {
   if (play) setBadge(play, `https://play.google.com/store/apps/details?id=${PLAY_ID}&referrer=${encodeURIComponent('code=' + code)}`);
   // App Store: her tap copies the invite link (a page may copy only on a tap), then goes to the App Store.
   // A new iPhone's Bloom reads https://bloomdays.family/r/CODE from the clipboard once, at the end of onboarding (b64).
-  const store = box.querySelector('[data-store="appStore"]');
-  if (store) store.addEventListener('click', e => {
-    const href = store.getAttribute('href');
-    const copied = copyText(INVITE_BASE + code);
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !href) return;   // a new tab: the link opens as usual
-    e.preventDefault();
-    let gone = false;
-    const go = () => { if (!gone) { gone = true; location.href = href; } };
-    copied.then(go, go);
-    setTimeout(go, 800);   // a copy that never answers does not keep her here
-  });
+  copyOnStore(box, () => INVITE_BASE + code);
   const copy = box.querySelector('[data-copy]');
   if (copy) copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(code); copy.textContent = W404['inv.copied']; }
@@ -116,6 +124,27 @@ function initInvite() {
   nf.hidden = true;
   box.hidden = false;
   document.title = W404['inv.docTitle'];
+}
+
+// The family link (c/index.html): https://bloomdays.family/c/#<circle>.<link>.<secret>, made by the app (www/js/circle-crypt.js). What stands
+// after the # opens the circle: a browser never sends it, and neither does this page. It is only read here, to see that the link is whole,
+// and copied on a tap. Google Play's address never carries it (that would send it to Google).
+const FAMILY_BASE = 'https://bloomdays.family/c/#';
+function familyLink(hash) {
+  const m = String(hash || '').match(/^#([A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{11}\.[A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/);
+  return m ? FAMILY_BASE + m[1] : '';
+}
+function initFamily() {
+  const box = document.getElementById('family-link'), bad = document.getElementById('family-bad');
+  if (!box || !bad) return;
+  const W = landingWords('i18n-family');
+  if (!W) return;
+  const copy = box.querySelector('[data-copy]');
+  const show = () => { const ok = !!familyLink(location.hash); box.hidden = !ok; bad.hidden = ok; copy.hidden = !ok; copy.textContent = W['fam.copy']; document.title = ok ? W.title : W['fam.bad.title'] + ' — Bloom'; };
+  copyOnStore(box, () => familyLink(location.hash));
+  copy.addEventListener('click', () => copyText(familyLink(location.hash)).then(() => { copy.textContent = W['fam.copied']; }, () => { copy.textContent = W['fam.copyFail']; }));
+  addEventListener('hashchange', show);   // another link tapped while this page is open
+  show();
 }
 
 // The language switch keeps the part of the page she is on (#ask, #faq …) when it goes to the same page in another language.
@@ -127,9 +156,10 @@ function initSwitch() {
   }));
 }
 
-window.BloomSite = { pickLang, inviteCode };
+window.BloomSite = { pickLang, inviteCode, familyLink };
 initBadges();
 initMenu();
 initSwitch();
 init404();
 initInvite();
+initFamily();

@@ -768,5 +768,40 @@
     "ru": "Добавить «впервые»",
     "th": "เพิ่มครั้งแรก",
     "zh": "添加一个“第一次”"
+  },
+  "cc.fl.b": {
+    "en": "I have a family link",
+    "cs": "Mám rodinný odkaz",
+    "ru": "У меня есть ссылка от семьи",
+    "th": "ฉันมีลิงก์จากครอบครัว",
+    "zh": "我有家人发来的链接"
+  },
+  "cc.m.report": {
+    "en": "Report to Bloom",
+    "cs": "Nahlásit Bloom",
+    "ru": "Пожаловаться в Bloom",
+    "th": "รายงานถึง Bloom",
+    "zh": "向 Bloom 举报"
+  },
+  "cc.ai.row": {
+    "en": "Bloom's answers for them",
+    "cs": "Odpovědi Bloom pro ně",
+    "ru": "Ответы Bloom для них",
+    "th": "คำตอบของ Bloom สำหรับพวกเขา",
+    "zh": "Bloom 对他们的回答"
+  },
+  "cc.never.b": {
+    "en": "Never in the circle:",
+    "cs": "V okruhu nikdy:",
+    "ru": "Никогда в круге:",
+    "th": "ไม่มีวันอยู่ในวง:",
+    "zh": "永远不会进入圈子："
+  },
+  "cc.never": {
+    "en": "sex, test results, your weight, your notes, your medicines, the mood check and your talks with Bloom.",
+    "cs": "sex, výsledky testů, tvoje váha, poznámky, léky, dotazník nálady a tvoje rozhovory s Bloom.",
+    "ru": "секс, результаты тестов, твой вес, заметки, лекарства, опросник настроения и твои разговоры с Bloom.",
+    "th": "เรื่องเพศ ผลตรวจ น้ำหนักของคุณ บันทึก ยา แบบสำรวจอารมณ์ และบทสนทนาของคุณกับ Bloom",
+    "zh": "性生活、检测结果、你的体重、笔记、用药、情绪自评，以及你和 Bloom 的对话。"
   }
 }

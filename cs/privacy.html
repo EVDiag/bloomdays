@@ -40,7 +40,7 @@
 <section class="wrap page-head narrow">
   <h1>Soukromí v kostce</h1>
   <p class="lede">Co zůstává v telefonu, co z něj odchází, kdo to dostává a jaké máš možnosti.</p>
-  <p class="fine">Shrnutí verze 3.6 zásad ochrany soukromí, naposledy aktualizováno 24. prosince 2026.</p>
+  <p class="fine">Shrnutí verze 3.7 zásad ochrany soukromí, naposledy aktualizováno 25. prosince 2026.</p>
 </section>
 
 <section class="wrap narrow section-sm summary">
@@ -54,8 +54,9 @@
   <section id="short">
     <h2>Ve zkratce</h2>
     <ul class="ticks">
-      <li>Co si zapíšeš, zůstává v telefonu. Nemusíš si zakládat žádný účet.</li>
-      <li>Z telefonu odchází jen to, co funkce potřebuje: tvoje otázka, když se ptáš Bloom, hovor, když jí voláš, fotka, když si řekneš o portrét, kopie její paměti, pokud je zapnutá záloha paměti ze starší verze, a zamčená kopie tvého Bloom ve tvém vlastním účtu (Disk Google nebo iCloud), pokud zapneš svou zálohu.</li>
+      <li>Co si zapíšeš, zůstává v telefonu, pokud z toho sama neukážeš část lidem ve svém rodinném okruhu. Nemusíš si zakládat žádný účet.</li>
+      <li>Z telefonu odchází jen to, co funkce potřebuje: tvoje otázka, když se ptáš Bloom, hovor, když jí voláš, fotka, když si řekneš o portrét, kopie její paměti, pokud je zapnutá záloha paměti ze starší verze, to, co píšeš a ukazuješ v rodinném okruhu, pokud ho založíš nebo do něj vstoupíš, a zamčená kopie tvého Bloom ve tvém vlastním účtu (Disk Google nebo iCloud), pokud zapneš svou zálohu.</li>
+      <li>Rodinný okruh je zamčený v telefonech lidí, kteří v něm jsou: přečtou si ho jen ti, které pustíš dovnitř. Server Bloom ho jen předává a otevřít ho nedokáže.</li>
       <li>Do žádné firmy s AI nejde nic, dokud nepovolíš AI v Bloom — Bloom se nejdřív zeptá a kdykoli to můžeš vypnout.</li>
       <li>Tvoje body jsou na serveru Bloom pod tvým náhodným ID aplikace — počty a časy, nikdy tvoje jméno ani to, co jsi řekla.</li>
       <li>Žádné reklamy. Žádné sledování. Nic se nikdy neprodává.</li>
@@ -76,12 +77,15 @@
         <tr><td data-label="Co">Fotka, kterou vybereš pro svůj portrét</td><td data-label="Kdy">Když požádáš Bloom, aby namalovala tvůj portrét</td><td data-label="Kdo to dostává">Server Bloom předá fotku společnosti Anthropic, jen aby tě popsala slovy; do Recraftu jdou jen ta slova a Recraft je namaluje — nikdy ne fotka</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá kopii fotky, slov ani obrazu; obraz se vrátí do tvého telefonu</td></tr>
         <tr><td data-label="Co">Kopie toho, co si Bloom pamatuje (kdo jsi, lidé a fakta, minulé chvíle — ne datované poznámky)</td><td data-label="Kdy">Jen když je zapnutá záloha paměti ze starší verze Bloom; novější verze ji už nenabízejí</td><td data-label="Kdo to dostává">Server Bloom (na Cloudflare)</td><td data-label="Jak dlouho se uchovává">Dokud zálohu paměti nevypneš nebo neklepneš na „Zapomenout vše, co se Bloom naučila“</td></tr>
         <tr><td data-label="Co">Zamčená kopie tvého Bloom — nikdy tvůj hlas</td><td data-label="Kdy">Jen když zapneš svou zálohu</td><td data-label="Kdo to dostává">Tvůj vlastní účet (Disk Google nebo iCloud); kopie je zamčená už v telefonu a server Bloom ji nikdy nedostane</td><td data-label="Jak dlouho se uchovává">Dokud ji nevypneš nebo nepoužiješ „Smazat všechna moje data“</td></tr>
+        <tr><td data-label="Co">Co píšeš a ukazuješ v rodinném okruhu: zprávy, fotky, tvoje jméno a obrázek v něm a věci, které jsi pro lidi v okruhu zapnula. Všechno se nejdřív zamkne v telefonu</td><td data-label="Kdy">Jen když okruh založíš nebo do něj vstoupíš</td><td data-label="Kdo to dostává">Server Bloom, který to předá telefonům lidí v okruhu a otevřít to nedokáže</td><td data-label="Jak dlouho se uchovává">Zpráva nebo fotka: dokud ji nemají všechny telefony, kterým patří, nejdéle 30 dní. Co ukazuješ: dokud to nezměníš, nevypneš nebo okruh nezavřeš</td></tr>
+        <tr><td data-label="Co">Co server potřebuje, aby okruh fungoval: náhodná čísla okruhu a lidí v něm, veřejná půlka klíčů, jednosměrná značka z tvého ID aplikace, velikost a čas zpráv; a pokud povolíš upozornění, adresa tvého telefonu pro ně</td><td data-label="Kdy">Dokud jsi v okruhu</td><td data-label="Kdo to dostává">Server Bloom; upozornění doručuje Apple a stojí v něm jen, že je tu něco nového, nikdy kdo psal ani co</td><td data-label="Jak dlouho se uchovává">Dokud se okruh nezavře; když ho rok nikdo neotevře, zavře se sám. Adresa pro upozornění: dokud je nevypneš nebo neodejdeš</td></tr>
+        <tr><td data-label="Co">Jedna zpráva, kterou nahlásíš: její slova nebo fotka a čísla toho, kdo ji napsal, a tvoje</td><td data-label="Kdy">Jen když u ní klepneš na „Nahlásit Bloom“</td><td data-label="Kdo to dostává">Server Bloom a my: její slova nám přijdou e-mailem, který doručuje Resend</td><td data-label="Jak dlouho se uchovává">Na serveru Bloom 90 dní; e-mail do vyřešení věci</td></tr>
         <tr><td data-label="Co">Náhodné ID aplikace vytvořené v telefonu (bez jména, bez e-mailu); telefon ho uchovává i ve své Klíčence (iPhone) nebo v Google Block Store (telefony s Google Play), aby se ti body po přeinstalaci vrátily</td><td data-label="Kdy">S požadavky výše a při každém spuštění Bloom (kvůli tvým bodům a nákupům)</td><td data-label="Kdo to dostává">Server Bloom; RevenueCat</td><td data-label="Jak dlouho se uchovává">S tvými body, pozvánkami a zálohou paměti, dokud nesmažeš to, co uchovává server Bloom</td></tr>
         <tr><td data-label="Co">Každá změna tvých bodů: její druh, počet, zůstatek po ní, čas, odkaz na nákup nebo hovor, délka hovoru v sekundách a jeho cena pro Bloom (žádná jména, nic z toho, co jsi řekla)</td><td data-label="Kdy">Když body dostaneš, koupíš nebo utratíš</td><td data-label="Kdo to dostává">Server Bloom</td><td data-label="Jak dlouho se uchovává">Dokud nesmažeš to, co uchovává server Bloom; řádky o nákupech a vrácených platbách pak zůstanou pod jednosměrnou značkou místo ID aplikace</td></tr>
         <tr><td data-label="Co">Ověření, že tvůj telefon je skutečný iPhone nebo telefon s Google Play: token od Applu (DeviceCheck) nebo Googlu (Play Integrity)</td><td data-label="Kdy">Když Bloom poprvé spustíš, a pak znovu, když ji používáš (asi jednou za hodinu a před vším, co stojí body), dokud ověření neprojde</td><td data-label="Kdo to dostává">Server Bloom ho nechá ověřit u Applu nebo Googlu a uchová si z něj jen otisk (SHA-256), aby se uvítací body daly jen jednou na telefon</td><td data-label="Jak dlouho se uchovává">Dokud nesmažeš to, co uchovává server Bloom; otisk tokenu pak zůstane pod stejnou jednosměrnou značkou, aby uvítací body přišly jen jednou</td></tr>
         <tr><td data-label="Co">Kolik bezplatných odpovědí jsi dnes využila a kolik hovorů jsi zahájila, a kódy pozvánek (bez jmen)</td><td data-label="Kdy">Když se ptáš, voláš, zveš nebo použiješ kód</td><td data-label="Kdo to dostává">Server Bloom</td><td data-label="Jak dlouho se uchovává">Denní počty: asi dva dny, i po smazání. Kódy pozvánek: dokud nesmažeš to, co uchovává server Bloom; údaj, kdo koho pozval, pak zůstane pod jednosměrnou značkou</td></tr>
         <tr><td data-label="Co">Balíčky bodů, které koupíš, a kdy</td><td data-label="Kdy">Když kupuješ body</td><td data-label="Kdo to dostává">Platbu přijímá Apple nebo Google; RevenueCat řekne Bloom, který balíček jsi koupila, aby přidala jeho body (a 10 % z nich kamarádce, která tě pozvala, bez tvého jména)</td><td data-label="Jak dlouho se uchovává">Podle jejich zásad; Bloom tvoji kartu nikdy nevidí</td></tr>
-        <tr><td data-label="Co">Technické údaje o připojení (tvoje IP adresa, čas, verze Bloom)</td><td data-label="Kdy">S každým požadavkem</td><td data-label="Kdo to dostává">Cloudflare, který provozuje server Bloom, aby ho doručil a chránil; server Bloom také počítá hovory, požadavky na pozvánky, nová ověření telefonů, uvítací dárky a mazání podle IP adresy, aby omezil zneužití</td><td data-label="Jak dlouho se uchovává">Krátké záznamy Cloudflare; počítadla se pravidelně mažou</td></tr>
+        <tr><td data-label="Co">Technické údaje o připojení (tvoje IP adresa, čas, verze Bloom)</td><td data-label="Kdy">S každým požadavkem</td><td data-label="Kdo to dostává">Cloudflare, který provozuje server Bloom, aby ho doručil a chránil; server Bloom také počítá hovory, požadavky na pozvánky, nová ověření telefonů, rodinné odkazy, uvítací dárky a mazání podle IP adresy, aby omezil zneužití</td><td data-label="Jak dlouho se uchovává">Krátké záznamy Cloudflare; počítadla se pravidelně mažou</td></tr>
         <tr><td data-label="Co">Tvoje vyslovená otázka</td><td data-label="Kdy">Když místo psaní klepneš na mikrofon</td><td data-label="Kdo to dostává">Rozpoznávání řeči ve tvém telefonu (od Apple nebo Google) ji převede na text; Bloom pošle text jako otázku</td><td data-label="Jak dlouho se uchovává">Podle podmínek Apple nebo Google</td></tr>
         <tr><td data-label="Co">Tvoje e-mailová adresa a zpráva</td><td data-label="Kdy">Když nám napíšeš nebo pošleš formulář podpory</td><td data-label="Kdo to dostává">My; zprávu z formuláře přes malý odesílač Bloom na Cloudflare doručí Resend</td><td data-label="Jak dlouho se uchovává">Bloom ji uchová jen kvůli odpovědi; Resend uchovává záznamy o doručení</td></tr>
       </tbody>
@@ -91,7 +95,14 @@
   <section id="own-backup">
     <h2>Tvoje záloha (jen když ji zapneš)</h2>
     <p>Je vypnutá, dokud ji nezapneš — při úvodním nastavení nebo v Já → Soukromí a data: kopie tvého Bloom ve tvém vlastním účtu (Disk Google nebo iCloud), nejdřív zamčená v telefonu (AES-256) klíčem, který zůstává jen u tvého telefonu a v jeho zabezpečené záloze. Google, Apple ani Bloom ji nedokážou otevřít; server Bloom ji nikdy nedostane.</p>
-    <p>Obsahuje tvoje záznamy, chat, paměť Bloom, fotky, nastavení a PIN — nikdy tvůj hlas. Když ji vypneš nebo použiješ <em>Smazat všechna moje data</em>, smaže se. Na novém telefonu ji vrátí <em>Obnovit můj Bloom</em>.</p>
+    <p>Obsahuje tvoje záznamy, chat, paměť Bloom, fotky, nastavení, PIN a okruhy, ve kterých jsi, i s jejich chaty a klíči — nikdy tvůj hlas. Když ji vypneš nebo použiješ <em>Smazat všechna moje data</em>, smaže se. Na novém telefonu ji vrátí <em>Obnovit můj Bloom</em>.</p>
+  </section>
+
+  <section id="circle">
+    <h2>Rodinný okruh (jen když ho založíš nebo do něj vstoupíš)</h2>
+    <p>Malá soukromá skupina: ten, kdo ji založí, a nejvýš dvanáct pozvaných lidí. Veřejné okruhy neexistují, nikdo je nemůže vyhledat a dovnitř se nikdo nedostane bez odkazu, který jeden člověk poslal druhému. Zprávy, fotky i všechno, co se ukazuje, se zamkne v telefonu, který to posílá (AES-256), a klíče mají jen telefony v okruhu.</p>
+    <p>Nic se neukazuje, dokud to nezapneš, po jedné věci a pro každou skupinu zvlášť. V okruhu nikdy: sex, výsledky testů, tvoje váha, poznámky, léky, dotazník nálady a tvoje rozhovory s Bloom. Co si lidé v okruhu píšou, nejde nikdy do firmy s AI. Když se někdo z tvého okruhu zeptá Bloom na tebe nebo na miminko, jde s otázkou i to, co mu ukazuješ, jen pokud povolíš <em>Odpovědi Bloom pro ně</em>; je to vypnuté, dokud to nezapneš.</p>
+    <p>Člověka můžeš kdykoli odebrat, můžeš odejít nebo svůj okruh zavřít; zavřený okruh se ze serveru Bloom hned smaže. Okruh číst nemůžeme, a tak vidíme jen zprávu, kterou z něj někdo nahlásí. Celá část je v <a href="/privacy.html#circle">anglických zásadách</a> a pravidla okruhu v <a href="/terms.html#family">podmínkách</a> (anglicky).</p>
   </section>
 
   <section id="ai">
@@ -104,7 +115,7 @@
       <li><strong>Recraft</strong> — Psaný popis tebe, aby namaloval tvůj portrét — nikdy ne fotku.</li>
       <li><strong>Zůstává v tvém telefonu</strong> — Tvoje fotky a otisk tvého hlasu, podle kterého tě Bloom pozná. Server Bloom tvá slova jen předá dál a neukládá žádné tvé otázky ani hovory.</li>
     </ul>
-    <p>Fotka k portrétu jde do Anthropic jen proto, aby ji popsal, a Recraft dostane slova, nikdy ne fotku. Hovor jde z tvého telefonu přímo do OpenAI. Fotky, které přidáš k měsícům svého miminka, zůstávají v tvém telefonu a v tvé vlastní záloze, pokud je zapnutá; nikdy neodcházejí na server Bloom ani do žádné AI.</p>
+    <p>Fotka k portrétu jde do Anthropic jen proto, aby ji popsal, a Recraft dostane slova, nikdy ne fotku. Hovor jde z tvého telefonu přímo do OpenAI. Fotky, které přidáš k měsícům svého miminka, zůstávají v tvém telefonu a v tvé vlastní záloze, pokud je zapnutá; nikdy neodcházejí do žádné AI. Když některou ukážeš v rodinném okruhu, jde k lidem, které vybereš, zamčená přes server Bloom.</p>
     <p>Každá z těchto firem dává tvým datům stejnou nebo rovnocennou ochranu jako tyto zásady: dostává je jen proto, aby poskytla svou službu Bloom, podle svých podmínek pro firemní zákazníky, netrénuje na nich své modely a automaticky je maže: Anthropic do 30 dnů, kromě toho, co zpracuje Claude Opus 5.6, model, který odpovídá v chatu a během hovoru — to Anthropic uchovává nejméně 30 dní, aby to mohly zkontrolovat jeho automatické bezpečnostní systémy, a pak to smaže; OpenAI záznamy hovorů do 30 dnů, Recraft do 24 hodin (Anthropic a OpenAI déle jen tam, kde to vyžaduje zákon nebo ochrana před zneužitím). Jejich vlastní stránky jsme ověřili 10. prosince 2026 a stránky Anthropic znovu 22. prosince 2026: Anthropic (<a href="https://www.anthropic.com/legal/commercial-terms">obchodní podmínky</a>, <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">doba uložení dat</a>, <a href="https://support.claude.com/en/articles/15425695-covered-models">pravidla pro Claude Opus 5.6</a>), OpenAI (<a href="https://developers.openai.com/api/docs/guides/your-data">data v API</a>), Recraft (<a href="https://www.recraft.ai/legal/developer-terms">podmínky pro vývojáře</a>, <a href="https://www.recraft.ai/docs/trust-and-security/data-use-and-model-training">použití dat</a>, <a href="https://www.recraft.ai/docs/trust-and-security/data-protection-and-privacy">ochrana dat</a>). Jejich přesná slova najdeš v <a href="/privacy.html#ai">anglických zásadách</a>.</p>
   </section>
 
@@ -112,7 +123,8 @@
     <h2>Tvoje možnosti</h2>
     <ul class="ticks">
       <li>Exportovat vše: Já → Soukromí a data → <em>Exportovat moje data</em>.</li>
-      <li>Smazat vše v telefonu, a pokud je zapnutá, i svou zálohu: <em>Smazat všechna moje data</em>. V novějších verzích tam přepínač <em>Smazat i to, co uchovává server Bloom</em> smaže ze serveru Bloom i tvoje body, jejich historii, zvací kód a zálohu paměti; peníze za koupené body se nevracejí. <a href="/privacy.html#delete">Co se smaže a co zůstane (anglicky)</a>.</li>
+      <li>Smazat vše v telefonu, a pokud je zapnutá, i svou zálohu: <em>Smazat všechna moje data</em>. Zavře se tím i tvůj rodinný okruh a odejdeš z těch, ve kterých jsi. V novějších verzích tam přepínač <em>Smazat i to, co uchovává server Bloom</em> smaže ze serveru Bloom i tvoje body, jejich historii, zvací kód a zálohu paměti; peníze za koupené body se nevracejí. <a href="/privacy.html#delete">Co se smaže a co zůstane (anglicky)</a>.</li>
+      <li>V rodinném okruhu, v části My: vypnout, co ukazuješ, všechno pozastavit, odebrat člověka, odejít nebo okruh zavřít, skrýt něčí zprávy nebo jednu nahlásit.</li>
       <li>Zapomenout, co se Bloom naučila, v telefonu i v záloze paměti: <em>Zapomenout vše, co se Bloom naučila</em>.</li>
       <li>Zapomenout jeden hlas nebo všechny: <em>Hlasy, které Bloom zná</em>.</li>
       <li>Vypnout AI v Bloom: Já → Soukromí a data → <em>AI v Bloom</em>. Dokud je vypnutá, do žádné firmy s AI nic nejde.</li>
@@ -126,13 +138,13 @@
   <section id="health-data">
     <h2>Zdravotní údaje spotřebitelů</h2>
     <p>Zdravotní údaje, se kterými Bloom pracuje, jsou ty z tabulky: tvoje kapitola, týden těhotenství a termín porodu, příznaky, nálady, jídla, váha a další tvé záznamy za poslední tři měsíce, při snažení tvoje znaky a plodné okno, léky a schůzky, ztráta těhotenství, věk miminka, jeho krmení, jídlo, spánek, plenky a váha, tvoje zásoby a časovače, které právě běží, tvůj hlas při hovoru, tvoje otázky a záloha paměti, pokud je zapnutá.</p>
-    <p>Používají se jen pro odpovědi, hovory a paměť Bloom, sdílejí se jen s Anthropic, OpenAI a Cloudflare, aby to fungovalo — s Anthropic a OpenAI jen tehdy, když je AI v Bloom zapnutá — a nikdy se neprodávají. Recraft dostane jen psaný popis tebe, k portrétu. <a href="/privacy.html#health-data">Celá část (anglicky)</a></p>
+    <p>Používají se jen pro odpovědi, hovory a paměť Bloom, sdílejí se jen s Anthropic, OpenAI a Cloudflare, aby to fungovalo — s Anthropic a OpenAI jen tehdy, když je AI v Bloom zapnutá — a nikdy se neprodávají. Recraft dostane jen psaný popis tebe, k portrétu. V rodinném okruhu jde to, co zapneš, jen lidem, které vybereš, zamčené tak, že to přečtou jen oni. <a href="/privacy.html#health-data">Celá část (anglicky)</a></p>
   </section>
 
   <section id="no-ads">
     <h2>Žádné reklamy, žádné sledování</h2>
     <p>Žádné reklamy. Žádné sledování. Žádný prodej ani sdílení kvůli reklamě. V aplikaci žádná analytika ani hlášení pádů.</p>
-    <p>Bloom je určena dospělým a není pro nikoho mladšího 16 let.</p>
+    <p>Bloom je určena dospělým a není pro nikoho mladšího 16 let. To platí i pro každého v rodinném okruhu.</p>
   </section>
 
   <p class="fine">Roman Franta, Bloom · support@bloomdays.family · Bloom poskytuje obecné informace, ne lékařské rady; není zdravotnický prostředek ani antikoncepce.</p>

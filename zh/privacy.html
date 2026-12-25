@@ -38,7 +38,7 @@
 <section class="wrap page-head narrow">
   <h1>隐私摘要</h1>
   <p class="lede">哪些留在你的手机上，哪些会离开、谁会收到，以及你可以做什么。</p>
-  <p class="fine">隐私政策 3.6 版摘要，最后更新于 2026年12月24日。</p>
+  <p class="fine">隐私政策 3.7 版摘要，最后更新于 2026年12月25日。</p>
 </section>
 
 <section class="wrap narrow section-sm summary">
@@ -52,8 +52,9 @@
   <section id="short">
     <h2>简而言之</h2>
     <ul class="ticks">
-      <li>你记录的内容留在你的手机上。不需要注册账号。</li>
-      <li>只有功能需要的内容才会离开你的手机：你向 Bloom 提问时的问题，你给她打电话时的通话，你请她画画像时的一张照片，在旧版本的记忆备份开启时她记忆的一份副本，以及在你开启你的备份后，存放在你自己的 Google 云端硬盘或 iCloud 中的一份加密的 Bloom 副本。</li>
+      <li>你记录的内容留在你的手机上，除非你自己选择把其中一部分给家庭圈子里的人看。不需要注册账号。</li>
+      <li>只有功能需要的内容才会离开你的手机：你向 Bloom 提问时的问题，你给她打电话时的通话，你请她画画像时的一张照片，在旧版本的记忆备份开启时她记忆的一份副本，在你创建或加入家庭圈子后你在里面写的和展示的内容，以及在你开启你的备份后，存放在你自己的 Google 云端硬盘或 iCloud 中的一份加密的 Bloom 副本。</li>
+      <li>家庭圈子在圈内各人的手机上加密：只有你让进来的人能读。Bloom 的服务器只负责转交，打不开它。</li>
       <li>除非你允许Bloom 的 AI，否则任何内容都不会发送给 AI 公司——Bloom 会先问你，你也可以随时关闭。</li>
       <li>你的积分以你的随机应用 ID 保存在 Bloom 的服务器上——只有数量和时间，从不包括你的名字或你说过的话。</li>
       <li>没有广告。没有追踪。从不出售你的数据。</li>
@@ -74,12 +75,15 @@
         <tr><td data-label="内容">你为画像选的一张照片</td><td data-label="何时">你请 Bloom 画你的画像时</td><td data-label="谁会收到">Bloom 的服务器把照片交给 Anthropic，只用来把你描述成文字；只有这些文字会发给 Recraft，由它按文字作画——绝不是照片</td><td data-label="保存多久">Bloom 的服务器不保存照片、文字或画作的副本；画作会传回你的手机</td></tr>
         <tr><td data-label="内容">Bloom 记忆的一份副本（你是谁、人和事、过去的时刻——不含带日期的笔记）</td><td data-label="何时">仅当旧版本 Bloom 的记忆备份开启时；新版本不再提供</td><td data-label="谁会收到">Bloom 的服务器（在 Cloudflare 上）</td><td data-label="保存多久">直到你关闭记忆备份，或点按“忘记 Bloom 学到的一切”</td></tr>
         <tr><td data-label="内容">一份加密的 Bloom 副本——不含你的声音</td><td data-label="何时">仅当你开启你的备份</td><td data-label="谁会收到">你自己的 Google 云端硬盘或 iCloud，先在手机上加密；Bloom 的服务器从不接收</td><td data-label="保存多久">直到你关闭它，或点按“删除我的全部数据”</td></tr>
+        <tr><td data-label="内容">你在家庭圈子里写的和展示的内容：消息、照片、你在圈里的名字和头像，以及你为圈里的人打开的内容。全部先在手机上加密</td><td data-label="何时">仅当你创建或加入圈子</td><td data-label="谁会收到">Bloom 的服务器，它把内容转交给圈里各人的手机，自己打不开</td><td data-label="保存多久">消息或照片：直到该收到的手机都收到为止，最多 30 天。你展示的内容：直到你更改、关掉它或关闭圈子</td></tr>
+        <tr><td data-label="内容">服务器运行圈子所需的内容：圈子和圈内各人的随机编号、密钥的公开部分、由你的应用 ID 生成的单向标记、消息的大小和时间；如果你允许通知，还有你手机的通知地址</td><td data-label="何时">当你在圈子里时</td><td data-label="谁会收到">Bloom 的服务器；通知由 Apple 送达，只说有新内容，从不说是谁写的、写了什么</td><td data-label="保存多久">直到圈子关闭；如果一年没有人打开，圈子会自动关闭。通知地址：直到你关掉通知或离开</td></tr>
+        <tr><td data-label="内容">你举报的那一条消息：其中的文字或照片，以及写它的人和你的编号</td><td data-label="何时">仅当你在那条消息上点按“向 Bloom 举报”</td><td data-label="谁会收到">Bloom 的服务器和我们：其中的文字会通过 Resend 发送的邮件到达我们</td><td data-label="保存多久">在 Bloom 的服务器上保存 90 天；邮件保存到事情处理完为止</td></tr>
         <tr><td data-label="内容">在你手机上生成的随机应用 ID（没有姓名，没有邮箱）；手机还会把它保存在钥匙串（iPhone）或 Google Block Store（装有 Google Play 的手机）里，这样重装后积分会回来</td><td data-label="何时">随上述请求一起发送，以及 Bloom 每次启动时（用于你的积分和购买）</td><td data-label="谁会收到">Bloom 的服务器；RevenueCat</td><td data-label="保存多久">与你的积分、邀请和记忆备份一起保存，直到你删除 Bloom 服务器上保存的内容</td></tr>
         <tr><td data-label="内容">积分的每一笔变动：类型、数量、变动后的余额、时间、购买或通话的参考编号、通话秒数及其给 Bloom 带来的成本（没有名字，没有你说过的话）</td><td data-label="何时">你获得、购买或使用积分时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">直到你删除 Bloom 服务器上保存的内容；之后，商店的购买和退款记录会保留在一个单向标记下，不再带你的应用 ID</td></tr>
         <tr><td data-label="内容">检查你的手机是否为真正的 iPhone 或装有 Google Play 的手机：来自 Apple（DeviceCheck）或 Google（Play Integrity）的令牌</td><td data-label="何时">Bloom 第一次启动时，以及你使用 Bloom 期间（大约每小时一次，以及在任何要用积分的操作之前），直到检查通过</td><td data-label="谁会收到">Bloom 的服务器请 Apple 或 Google 验证它，只保留它的指纹（SHA-256），这样每部手机只能领一次欢迎积分</td><td data-label="保存多久">直到你删除 Bloom 服务器上保存的内容；之后，令牌的指纹会保留在同一个单向标记下，这样欢迎积分只发放一次</td></tr>
         <tr><td data-label="内容">你今天已用的免费回答次数和发起的通话次数，以及邀请码（没有名字）</td><td data-label="何时">你提问、通话、邀请或使用邀请码时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">当天的计数：约两天，删除后也是如此。邀请码：直到你删除 Bloom 服务器上保存的内容；之后，谁邀请了谁会保留在单向标记下</td></tr>
         <tr><td data-label="内容">你购买的积分包，以及购买时间</td><td data-label="何时">你购买积分时</td><td data-label="谁会收到">由 Apple 或 Google 收款；RevenueCat 告诉 Bloom 你买了哪一包，Bloom 就加上相应积分（并把其中 10% 给邀请你的朋友，不含你的名字）</td><td data-label="保存多久">按照它们的政策；Bloom 从不会看到你的银行卡</td></tr>
-        <tr><td data-label="内容">技术连接数据（你的 IP 地址、时间、Bloom 的版本）</td><td data-label="何时">随任何请求</td><td data-label="谁会收到">Cloudflare 运行 Bloom 的服务器，用于传送和保护它；Bloom 的服务器还会按 IP 地址统计通话、邀请请求、新的手机检查、欢迎礼物和删除操作，以防滥用</td><td data-label="保存多久">Cloudflare 的短期日志；计数会定期清除</td></tr>
+        <tr><td data-label="内容">技术连接数据（你的 IP 地址、时间、Bloom 的版本）</td><td data-label="何时">随任何请求</td><td data-label="谁会收到">Cloudflare 运行 Bloom 的服务器，用于传送和保护它；Bloom 的服务器还会按 IP 地址统计通话、邀请请求、新的手机检查、家庭链接、欢迎礼物和删除操作，以防滥用</td><td data-label="保存多久">Cloudflare 的短期日志；计数会定期清除</td></tr>
         <tr><td data-label="内容">你说出的问题</td><td data-label="何时">如果你点按麦克风而不是打字</td><td data-label="谁会收到">你手机自带的语音识别（Apple 或 Google 的）把它转成文字；Bloom 再把文字作为问题发送</td><td data-label="保存多久">按照 Apple 或 Google 的条款</td></tr>
         <tr><td data-label="内容">你的电子邮箱和消息</td><td data-label="何时">你写信给我们或发送支持表单时</td><td data-label="谁会收到">我们；表单消息经过 Bloom 在 Cloudflare 上的小型发送服务，由 Resend 投递</td><td data-label="保存多久">Bloom 只为回复你而保存；Resend 保存投递记录</td></tr>
       </tbody>
@@ -89,7 +93,14 @@
   <section id="own-backup">
     <h2>你的备份（仅在你开启时）</h2>
     <p>在你开启之前一直关闭；可在初次设置时或在我 → 隐私与数据中开启：一份 Bloom 副本，保存在你自己的 Google 云端硬盘或 iCloud 中，离开手机前先在手机上加密（AES-256），密钥只留在你的手机及其安全备份中。Google、Apple 和 Bloom 都无法打开它；Bloom 的服务器从不接收它。</p>
-    <p>其中包括你的记录、聊天、Bloom 的记忆、照片、设置和 PIN——但从不包括你的声音。关闭它，或使用<em>删除我的全部数据</em>，它就会被删除。在新手机上，<em>恢复我的 Bloom</em>可以把它找回来。</p>
+    <p>其中包括你的记录、聊天、Bloom 的记忆、照片、设置、PIN，以及你所在的圈子（连同聊天和密钥）——但从不包括你的声音。关闭它，或使用<em>删除我的全部数据</em>，它就会被删除。在新手机上，<em>恢复我的 Bloom</em>可以把它找回来。</p>
+  </section>
+
+  <section id="circle">
+    <h2>家庭圈子（仅在你创建或加入时）</h2>
+    <p>一个小小的私密小组：创建它的人，以及最多十二位受邀的人。没有公开的圈子，谁也搜不到，没有别人亲自发来的链接就进不来。消息、照片和所有展示的内容都在发送的手机上加密（AES-256），只有圈内的手机有密钥。</p>
+    <p>在你打开之前，什么都不会展示；每一项、每一组都分开打开。永远不会进入圈子：性生活、检测结果、你的体重、笔记、用药、情绪自评，以及你和 Bloom 的对话。大家在圈子里互相写的内容从不发送给 AI 公司。当你圈子里的人向 Bloom 问起你或宝宝时，只有在你允许<em>Bloom 对他们的回答</em>后，你给那个人看的内容才会随问题一起发送；它在你打开之前一直关闭。</p>
+    <p>你可以随时移除一个人、离开或关闭你的圈子；关闭的圈子会立即从 Bloom 的服务器上删除。我们读不了圈子里的内容，所以只能看到圈里有人举报的那条消息。完整章节在<a href="/privacy.html#circle">英文政策</a>中，圈子的规则在<a href="/terms.html#family">条款</a>中（英文）。</p>
   </section>
 
   <section id="ai">
@@ -102,7 +113,7 @@
       <li><strong>Recraft</strong> — 一段描述你的文字，用来画你的画像——绝不是照片。</li>
       <li><strong>留在你的手机上</strong> — 你的照片和 Bloom 用来认出你的声纹。Bloom 自己的服务器只转发你的话，不保存你的任何问题或通话。</li>
     </ul>
-    <p>画像用的照片发给 Anthropic 只是为了描述它，Recraft 拿到的是文字，绝不是照片。通话从你的手机直接连到 OpenAI。你添加的宝宝每月照片只留在你的手机上，如果已开启备份，也在你自己的备份里；绝不会发送到 Bloom 的服务器，也不会发给任何 AI。</p>
+    <p>画像用的照片发给 Anthropic 只是为了描述它，Recraft 拿到的是文字，绝不是照片。通话从你的手机直接连到 OpenAI。你添加的宝宝每月照片只留在你的手机上，如果已开启备份，也在你自己的备份里；绝不会发给任何 AI。如果你在家庭圈子里展示其中一张，它会加密后经 Bloom 的服务器送到你选择的人那里。</p>
     <p>这几家公司都为你的数据提供与本政策相同或同等的保护：只为向 Bloom 提供服务而接收你的数据，遵循其面向企业客户的条款，不用它训练自己的模型，并会自动删除：Anthropic 在 30 天内，但经 Claude Opus 5.6（在聊天和通话中回答你的模型）处理的内容除外——这部分 Anthropic 至少保存 30 天，供其自动安全系统检查，然后删除；OpenAI 的通话日志在 30 天内，Recraft 在 24 小时内（Anthropic 和 OpenAI 只有在法律或防止滥用需要时才会保存更久）。我们在 2026年12月10日 核对了它们自己的页面，并在 2026年12月22日 再次核对了 Anthropic 的页面：Anthropic (<a href="https://www.anthropic.com/legal/commercial-terms">商业条款</a>, <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">数据保存期限</a>, <a href="https://support.claude.com/en/articles/15425695-covered-models">Claude Opus 5.6 的规则</a>), OpenAI (<a href="https://developers.openai.com/api/docs/guides/your-data">API 数据说明</a>), Recraft (<a href="https://www.recraft.ai/legal/developer-terms">开发者条款</a>, <a href="https://www.recraft.ai/docs/trust-and-security/data-use-and-model-training">数据使用</a>, <a href="https://www.recraft.ai/docs/trust-and-security/data-protection-and-privacy">数据保护</a>)。原文措辞见<a href="/privacy.html#ai">英文政策</a>。</p>
   </section>
 
@@ -110,7 +121,8 @@
     <h2>你的选择</h2>
     <ul class="ticks">
       <li>导出全部内容：我 → 隐私与数据 → <em>导出我的数据</em>。</li>
-      <li>删除手机上的全部内容，以及你的备份（如果已开启）：<em>删除我的全部数据</em>。在新版本中，那里的开关<em>同时删除 Bloom 服务器上保存的内容</em>还会从 Bloom 服务器上删除你的积分、积分记录、邀请码和记忆备份；花钱购买的积分不予退款。<a href="/privacy.html#delete">哪些会删除，哪些会保留（英文）</a>。</li>
+      <li>删除手机上的全部内容，以及你的备份（如果已开启）：<em>删除我的全部数据</em>。这也会关闭你的家庭圈子，并让你离开你所在的圈子。在新版本中，那里的开关<em>同时删除 Bloom 服务器上保存的内容</em>还会从 Bloom 服务器上删除你的积分、积分记录、邀请码和记忆备份；花钱购买的积分不予退款。<a href="/privacy.html#delete">哪些会删除，哪些会保留（英文）</a>。</li>
+      <li>在家庭圈子里（我们）：关掉你展示的内容、全部暂停、移除一个人、离开或关闭圈子、隐藏某人的消息，或举报一条消息。</li>
       <li>清除 Bloom 学到的内容，包括手机上和记忆备份里的：<em>忘记 Bloom 学到的一切</em>。</li>
       <li>忘记一个声音或全部声音：<em>Bloom 认识的声音</em>。</li>
       <li>关闭Bloom 的 AI：我 → 隐私与数据 → <em>Bloom 的 AI</em>。关闭期间，任何内容都不会发送给任何 AI 公司。</li>
@@ -124,13 +136,13 @@
   <section id="health-data">
     <h2>消费者健康数据</h2>
     <p>Bloom 处理的健康数据就是上表所描述的：你的篇章、孕周和预产期，你的症状、心情、三餐、体重和你最近三个月的其他记录，备孕时的信号和易孕窗口，药物和预约，妊娠丢失，宝宝的月龄、喂养、辅食、睡眠、尿布和体重，你的用品存量和正在运行的计时器，通话中你的声音，你的问题，以及开启时的记忆备份。</p>
-    <p>这些数据只用于回答、通话和 Bloom 的记忆，只为此与 Anthropic、OpenAI 和 Cloudflare 共享——与 Anthropic 和 OpenAI 共享仅限于Bloom 的 AI开启期间——并且从不出售。Recraft 只拿到一段描述你的文字，用于画像。<a href="/privacy.html#health-data">完整章节（英文）</a></p>
+    <p>这些数据只用于回答、通话和 Bloom 的记忆，只为此与 Anthropic、OpenAI 和 Cloudflare 共享——与 Anthropic 和 OpenAI 共享仅限于Bloom 的 AI开启期间——并且从不出售。Recraft 只拿到一段描述你的文字，用于画像。在家庭圈子里，你打开的内容只会到达你选择的人，并且加密，只有他们能读。<a href="/privacy.html#health-data">完整章节（英文）</a></p>
   </section>
 
   <section id="no-ads">
     <h2>没有广告，没有追踪</h2>
     <p>没有广告。没有追踪。不为广告出售或共享数据。应用里没有分析统计，也没有崩溃报告。</p>
-    <p>Bloom 为成年人设计，不适合 16 岁以下的人使用。</p>
+    <p>Bloom 为成年人设计，不适合 16 岁以下的人使用。家庭圈子里的每个人也一样。</p>
   </section>
 
   <p class="fine">Roman Franta, Bloom · support@bloomdays.family · Bloom 提供的是一般信息，不是医疗建议，不是医疗器械，也不是避孕方法。</p>

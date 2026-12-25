@@ -15,7 +15,9 @@ const ORIGIN = `http://localhost:${PORT}`;
 
 // today's assetlinks.json (731cf61), byte for byte
 const ASSETLINKS_SHA = 'ba738b9df485d5fd4049d17ce3313b69d76a8e39e847125c1dd260a1ce5614ad';
-const PAGES_SPEC = ['index.html', 'support.html', 'privacy.html', 'terms.html', '404.html', 'guide.html'];
+const PAGES_SPEC = ['index.html', 'support.html', 'privacy.html', 'terms.html', '404.html', 'guide.html', 'c/index.html'];
+// a family link as the app makes it (made up): where it lands when Bloom isn't on the phone
+const FAMILY = '/c/#AAAAAAAAAAAAAAAAAAAAAA.BBBBBBBBBBB.CCCCCCCCCCCCCCCCCCCCCC';
 const PAGES = PAGES_SPEC.filter(f => fs.existsSync(path.join(ROOT, f)));
 // every page of every language (the English pages first); the generic checks (§5 requests, §11 phones) run over all of them
 const XX_LANGS = ['cs', 'ru', 'th', 'zh'];
@@ -157,7 +159,7 @@ async function main() {
         check(`${f}: lang="en"`, /<html lang="en"/.test(h));
         check(`${f}: <title>`, /<title>[^<]{3,}<\/title>/.test(h));
         check(`${f}: meta description`, /<meta name="description" content="[^"]{20,}"/.test(h));
-        const canon = f === '404.html' ? null : `https://bloomdays.family/${f === 'index.html' ? '' : f}`;
+        const canon = f === '404.html' || f === 'c/index.html' ? null : `https://bloomdays.family/${f === 'index.html' ? '' : f}`;
         if (canon) check(`${f}: canonical ${canon}`, h.includes(`<link rel="canonical" href="${canon}">`));
         check(`${f}: og:image`, h.includes('<meta property="og:image" content="https://bloomdays.family/img/og.png">'));
         check(`${f}: og:title, og:description, og:url`, /property="og:title"/.test(h) && /property="og:description"/.test(h) && /property="og:url"/.test(h));
@@ -490,14 +492,14 @@ SECTIONS.push(async () => {
   for (const a of ['who', 'phone', 'leaves', 'ai', 'backup', 'purchases', 'support', 'labels', 'choices', 'security', 'health-data', 'children', 'rights', 'changes', 'contact'])
     check(`#${a} exists`, new RegExp(`<section[^>]*id="${a}"`).test(main));
   const labels = sec('labels');
-  for (const l of ['Name', 'Health', 'Sensitive Info', 'Audio Data', 'Photos or Videos', 'Other User Content', 'User ID', 'Purchase History', 'Product Interaction']) check(`#labels lists ${l}`, labels.includes(l));
-  check('#labels: nine, as App Store Connect and PrivacyInfo.xcprivacy (da6e6d4)', (between(main, /<section[^>]*id="labels"[\s\S]*?<\/section>/).match(/<li>/g) || []).length === 9);
+  for (const l of ['Name', 'Health', 'Sensitive Info', 'Audio Data', 'Photos or Videos', 'Other User Content', 'User ID', 'Device ID', 'Purchase History', 'Product Interaction']) check(`#labels lists ${l}`, labels.includes(l));
+  check('#labels: ten, as App Store Connect and PrivacyInfo.xcprivacy (the family circle: Device ID, the address for notices)', (between(main, /<section[^>]*id="labels"[\s\S]*?<\/section>/).match(/<li>/g) || []).length === 10);
   check('#labels: linked to you, app functionality, not used to track you', /linked to you/i.test(labels) && /app functionality/i.test(labels) && /not used to track you/i.test(labels));
   check('#backup: off unless she turns it on', /off unless you turn it on/i.test(sec('backup')));
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.6 at the top (b78; 2026-12-24)', /Last updated: December 24, 2026 · Version 3\.6/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.7 at the top (the family circle)', /Last updated: December 25, 2026 · Version 3\.7/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -531,7 +533,7 @@ SECTIONS.push(async () => {
   check('#stores: Apple\'s standard EULA linked', main.includes('href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"'));
   check('#law: the laws of Singapore', /governed by the laws of Singapore/.test(sec('law')));
   check('#ai links /privacy.html#ai', main.includes('href="/privacy.html#ai"'));
-  check('Last updated at the top: December 23, 2026 (b77)', /Last updated: December 23, 2026/.test(txt));
+  check('Last updated at the top: December 25, 2026 (the family circle)', /Last updated: December 25, 2026/.test(txt));
 });
 
 // ── §11 phones: widths, tap targets, contrast, text size, the menu, larger text
@@ -753,7 +755,7 @@ SECTIONS.push(async () => {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   check('LANGS', JSON.stringify(B.LANGS) === '["en","cs","ru","th","zh"]');
   check('HTML_LANG', JSON.stringify(B.HTML_LANG) === '{"en":"en","cs":"cs","ru":"ru","th":"th","zh":"zh-Hans"}');
-  check('pagesFor(en)', JSON.stringify(B.pagesFor('en')) === '["index.html","support.html","privacy.html","terms.html","404.html","guide.html"]', JSON.stringify(B.pagesFor('en')));
+  check('pagesFor(en)', JSON.stringify(B.pagesFor('en')) === '["index.html","support.html","privacy.html","terms.html","404.html","guide.html","c/index.html"]', JSON.stringify(B.pagesFor('en')));
   check('pagesFor(cs)', JSON.stringify(B.pagesFor('cs')) === '["cs/index.html","cs/support.html","cs/privacy.html","cs/guide.html"]', JSON.stringify(B.pagesFor('cs')));
   for (const lang of B.LANGS.filter(B.hasLang)) for (const page of B.pagesFor(lang)) {
     const keys = B.keysUsed(lang, page);
@@ -780,14 +782,14 @@ SECTIONS.push(async () => {
     check(`${f}: EN is marked current, only EN`, L.length === 5 && L[0].cur && L.slice(1).every(l => !l.cur));
     check(`${f}: hreflang and lang on each`, JSON.stringify(L.map(l => l.hreflang)) === '["en","cs","ru","th","zh-Hans"]' && L.every(l => l.lang === l.hreflang));
   }
-  check('404.html: no switch', !/class="lang-switch"/.test(read('404.html')));
+  for (const f of ['404.html', 'c/index.html']) check(`${f}: no switch`, !/class="lang-switch"/.test(read(f)));
   for (const f of ['index.html', 'support.html']) {
     const h = read(f), u = f === 'index.html' ? '' : f;
     const alt = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => m[1] + '=' + m[2]);
     check(`${f}: hreflang alternates`, JSON.stringify(alt) === JSON.stringify(['en=https://bloomdays.family/' + u, 'cs=https://bloomdays.family/cs/' + u, 'ru=https://bloomdays.family/ru/' + u,
       'th=https://bloomdays.family/th/' + u, 'zh-Hans=https://bloomdays.family/zh/' + u, 'x-default=https://bloomdays.family/' + u]), alt.join(' '));
   }
-  for (const f of ['privacy.html', 'terms.html', '404.html']) check(`${f}: no hreflang alternates`, !/rel="alternate"/.test(read(f)));
+  for (const f of ['privacy.html', 'terms.html', '404.html', 'c/index.html']) check(`${f}: no hreflang alternates`, !/rel="alternate"/.test(read(f)));
 });
 
 // ── §13 the four other languages: words, the summary, fonts
@@ -859,7 +861,7 @@ SECTIONS.push(async () => {
       for (const r of RECIPIENTS) check(`${sum}: names ${r}`, t.includes(r));
       const box = between(h, /<div class="card sage applies"[\s\S]*?<\/div>/);
       check(`${sum}: the box links the English policy and the terms`, box.includes('href="/privacy.html"') && box.includes('href="/terms.html"'));
-      check(`${sum}: fourteen rows, as the English table + the support form (her own backup since 3.2)`, (h.match(/<tr><td/g) || []).length === 14);
+      check(`${sum}: seventeen rows: the English table's, the circle's five in three, + the support form`, (h.match(/<tr><td/g) || []).length === 17);
       check(`${sum}: Roman Franta and Singapore`, t.includes('Roman Franta') && /Singap|Сингап|สิงคโปร์|新加坡/.test(t));
       for (const id of ['who', 'short', 'leaves', 'choices', 'health-data']) check(`${sum}: #${id}`, h.includes(`id="${id}"`));
     }
@@ -954,7 +956,7 @@ const AUDIT = () => {
 SECTIONS.push(async () => {
   if (!browserSection(11, 'phones')) return;
   for (const f of ALL_PAGES) {
-    const url = f === '404.html' ? '/r/ABC123' : '/' + f;
+    const url = f === '404.html' ? '/r/ABC123' : f === 'c/index.html' ? FAMILY : '/' + f;
     for (const w of [320, 360, 390, 412]) {
       await withPage(url, { width: w }, async p => {
         await p.evaluate(() => document.fonts.ready);
@@ -1167,9 +1169,9 @@ SECTIONS.push(async () => {
   check('sitemap.xml exists', !!sm);
   check('sitemap.xml: the sitemap and xhtml namespaces', sm.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') && sm.trimEnd().endsWith('</urlset>'));
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => ({ loc: (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1], alts: [...m[1].matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(a => a[1] + '=' + a[2]) }));
-  const pages = B.LANGS.flatMap(l => B.pagesFor(l)).filter(f => !f.endsWith('404.html'));
-  check('sitemap.xml: 21 addresses, one per page but 404', urls.length === 21 && pages.length === 21, `${urls.length} / ${pages.length}`);
-  check('sitemap.xml: no 404', !/404/.test(sm));
+  const pages = B.LANGS.flatMap(l => B.pagesFor(l)).filter(f => !f.endsWith('404.html') && f !== 'c/index.html');
+  check('sitemap.xml: 21 addresses, one per page but 404 and the family link', urls.length === 21 && pages.length === 21, `${urls.length} / ${pages.length}`);
+  check('sitemap.xml: no 404, no family link', !/404|\/c\//.test(sm));
   for (const f of pages) {
     const h = read(f), canon = (h.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
     const u = urls.find(x => x.loc === canon);
@@ -1188,7 +1190,7 @@ SECTIONS.push(async () => {
   for (const f of B.LANGS.flatMap(l => B.pagesFor(l))) check(`${f}: Safari's app banner`, read(f).includes('<meta name="apple-itunes-app" content="app-id=6833483759">'));
   for (const l of B.LANGS) for (const f of B.pagesFor(l)) {
     const blocks = [...read(f).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
-    const home = f.endsWith('index.html');
+    const home = f.endsWith('index.html') && f !== 'c/index.html';
     check(`${f}: ${home ? 'one JSON-LD block' : 'no JSON-LD'}`, blocks.length === (home ? 1 : 0), String(blocks.length));
     if (!home || blocks.length !== 1) continue;
     let j = null; try { j = JSON.parse(blocks[0]); } catch (e) { /* below */ }
@@ -1232,7 +1234,8 @@ SECTIONS.push(async () => {
 });
 
 // ── §17 iPhone links: apple-app-site-association hands https://bloomdays.family/r/CODE to Bloom (Team ID WVYCZK9F9V, Roman 2026-11-21)
-const AASA = { applinks: { details: [{ appIDs: ['WVYCZK9F9V.family.bloomdays'], components: [{ '/': '/r/*', comment: 'An invite: https://bloomdays.family/r/CODE' }] }] } };
+const AASA = { applinks: { details: [{ appIDs: ['WVYCZK9F9V.family.bloomdays'], components: [{ '/': '/r/*', comment: 'An invite: https://bloomdays.family/r/CODE' },
+  { '/': '/c/*', comment: 'A family link: https://bloomdays.family/c/#..., what follows the # stays on the phone' }] }] } };
 SECTIONS.push(async () => {
   if (!section(17, 'iPhone links (apple-app-site-association)')) return;
   const f = '.well-known/apple-app-site-association';
@@ -1241,7 +1244,7 @@ SECTIONS.push(async () => {
   const raw = read(f);
   let j = null; try { j = JSON.parse(raw); } catch (e) { /* below */ }
   check(`${f} parses as JSON`, !!j);
-  check(`${f} is exactly Bloom's: WVYCZK9F9V.family.bloomdays, /r/*`, JSON.stringify(j) === JSON.stringify(AASA), JSON.stringify(j));
+  check(`${f} is exactly Bloom's: WVYCZK9F9V.family.bloomdays, /r/* and /c/*`, JSON.stringify(j) === JSON.stringify(AASA), JSON.stringify(j));
   check(`${f}: UTF-8 without BOM, LF only, under 128 KB`, raw.charCodeAt(0) !== 0xFEFF && !raw.includes('\r') && readBuf(f).length < 128 * 1024);
   check(`${f}: the Team ID is ten capitals and digits`, /^[A-Z0-9]{10}\.family\.bloomdays$/.test(((j || {}).applinks?.details?.[0]?.appIDs || [])[0] || ''));
   const r = await get('/' + f);
@@ -1335,7 +1338,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.6`, flat(h).includes('3.6'));
+    check(`${f}: version 3.7`, flat(h).includes('3.7'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1489,7 +1492,7 @@ SECTIONS.push(async () => {
   check(`#own-backup: ${restore || 'Restore my Bloom'} on a new phone`, !!restore && own.includes(restore));
   check('#own-backup: turning it off, and Delete all my data, delete it', own.includes('Turning the backup off deletes the copy') && own.includes('Delete all my data deletes it too'));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
-  check('#leaves: thirteen rows (her own backup added)', rows.length === 13, String(rows.length));
+  check('#leaves: eighteen rows (the family circle’s five added)', rows.length === 18, String(rows.length));
   const mem = rows.findIndex(r => r.startsWith('A copy of what Bloom remembers')), hers = mem >= 0 ? rows[mem + 1] || '' : '';
   check("#leaves: her backup's row right after the memory backup's — her own account, never Bloom's server", hers.startsWith('A locked copy of your Bloom') && !!drive && hers.includes(drive) && hers.includes(icloud) && hers.includes("Bloom's server never receives it"), hers);
   const phone = sec('phone'), rm = phone.split(/(?<=\.)\s+/).filter(s => /remove the app/.test(s));
@@ -1544,7 +1547,7 @@ SECTIONS.push(async () => {
       const sshort = ssec('short');
       check(`${f}: the short version names both backups apart`, both(sshort) && MEMBK[l].test(sshort), sshort.slice(0, 200));
       const lis = (secOf(sh, 'choices').match(/<li>/g) || []).length;
-      check(`${f}: your choices — nine, with turning her backup off`, lis === 9, String(lis));
+      check(`${f}: your choices — ten, with turning her backup off and the circle`, lis === 10, String(lis));
       check(`${l}: sum.choices.delete deletes her backup too`, HERS[l].test(w['sum.choices.delete'] || ''));
       for (const k of ['sum.choices.forget', 'sum.choices.write', 'sum.r5.long']) check(`${l}: ${k} names the memory backup`, MEMBK[l].test(w[k] || ''), w[k]);
     }
@@ -1571,7 +1574,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 24, 2026 · Version 3.6', /Last updated: December 24, 2026 · Version 3\.6/.test(all));
+  check('privacy: Last updated: December 25, 2026 · Version 3.7', /Last updated: December 25, 2026 · Version 3\.7/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1579,11 +1582,11 @@ SECTIONS.push(async () => {
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '24. prosince 2026', ru: '24 декабря 2026', th: '24 ธันวาคม 2569', zh: '2026年12月24日' };
+  const DATE = { cs: '25. prosince 2026', ru: '25 декабря 2026', th: '25 ธันวาคม 2569', zh: '2026年12月25日' };
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.6, ${DATE[l]}`, (w['sum.version'] || '').includes('3.6') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.7, ${DATE[l]}`, (w['sum.version'] || '').includes('3.7') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1603,7 +1606,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.6 of December 24, 2026', (en['sum.version'] || '').includes('3.6') && en['sum.version'].includes('December 24, 2026'));
+  check('en: sum.version is 3.7 of December 25, 2026', (en['sum.version'] || '').includes('3.7') && en['sum.version'].includes('December 25, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1754,7 +1757,6 @@ SECTIONS.push(async () => {
     check(`${l}: guide.privacy.step2 names the switch`, (w['guide.privacy.step2'] || '').includes('{{app:privacy.delete.srv}}'), w['guide.privacy.step2']);
   }
 });
-
 // ── §28 b78 (2385036; 2026-12-24): Newborn ends at 18 months — the policy on the baby's month photos (privacy 3.6), the guide's part
 //    "When Newborn ends" with its picture, in five languages
 SECTIONS.push(async () => {
@@ -1763,14 +1765,17 @@ SECTIONS.push(async () => {
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const ph = flat(secOf(pageText('privacy.html'), 'phone')), W = l => JSON.parse(read(`src/i18n/${l}.json`)), A = JSON.parse(read('src/app-words.json'));
   const one = (ph.match(/Photos of your baby, one a month[^.]*\./) || [''])[0];
-  check("#phone: the baby's month photos stay on her phone and in her own locked backup, never Bloom's server, never an AI", /stay on your phone/.test(one) && /your own locked backup if you turn it on/.test(one) && /never/.test(one) && /server/.test(one) && /\bAI\b/.test(one), one);
+  check("#phone: the baby's month photos stay on her phone and in her own locked backup, never an AI", /stay on your phone/.test(one) && /your own locked backup if you turn it on; they never go to an AI/.test(one), one);
+  check("#phone: one goes through Bloom's server only when she shows it in her circle, and locked", / If you show one in your family circle, it goes to the people you chose, locked, through Bloom's server\./.test(ph) && !/never go to Bloom's server/.test(ph));
   check('#phone: the report is made on her phone and goes only where she sends it', /report at the end of Newborn is made on your phone[^.]*only where you save or send it\./.test(ph));
-  const NEVER = { en: ["never go to Bloom's server or to an AI", 'if it is on'], cs: ['nikdy neodcházejí na server Bloom ani do žádné AI', 'pokud je zapnutá'], ru: ['никогда не уходят ни на сервер Bloom, ни в ИИ', 'если она включена'], th: ['ไม่มีวันถูกส่งไปยังเซิร์ฟเวอร์ของ Bloom หรือ AI', 'หากเปิดไว้'], zh: ['绝不会发送到 Bloom 的服务器，也不会发给任何 AI', '如果已开启'] };
+  const NEVER = { en: ['they never go to an AI', 'if it is on', 'If you show one in your family circle', 'locked, through Bloom\'s server'], cs: ['nikdy neodcházejí do žádné AI', 'pokud je zapnutá', 'Když některou ukážeš v rodinném okruhu', 'zamčená přes server Bloom'],
+    ru: ['никогда не уходят в ИИ', 'если она включена', 'Если ты покажешь фото в семейном кругу', 'зашифрованным через сервер Bloom'], th: ['ไม่มีวันถูกส่งไปยัง AI ใด ๆ', 'หากเปิดไว้', 'หากคุณแสดงรูปในวงครอบครัว', 'ผ่านเซิร์ฟเวอร์ของ Bloom โดยถูกล็อกไว้'],
+    zh: ['绝不会发给任何 AI', '如果已开启备份', '如果你在家庭圈子里展示其中一张', '加密后经 Bloom 的服务器'] };
   const KEYS = { 'guide.ends.where': ['nav.today'], 'guide.ends.step1': ['nav.today', 'end.open', 'end.later'], 'guide.ends.step3': ['pdf.t', 'pdf.ap', 'pdf.me'], 'guide.ends.step4': ['end.go.cycle', 'nav.me'],
     'guide.ends.step5': ['nav.me', 'me.chapter.row', 'leave.go', 'leave.stay'], 'guide.ends.step6': ['nav.us', 'mon.add', 'nav.journey', 'first.add'] };
   for (const l of LL) {
     const w = W(l), all = Object.entries(w).filter(([k]) => k.startsWith('guide.ends.')).map(([, v]) => v).join(' ');
-    check(`${l}: sum.ai.photo — the month photos never go to the server or an AI`, NEVER[l].every(x => (w['sum.ai.photo'] || '').includes(x)), w['sum.ai.photo']);
+    check(`${l}: sum.ai.photo — the month photos never go to an AI, and through the server only when she shows one, locked`, NEVER[l].every(x => (w['sum.ai.photo'] || '').includes(x)), w['sum.ai.photo']);
     for (const [k, ks] of Object.entries(KEYS)) check(`${l}: ${k} names ${ks.join(', ')}`, ks.every(x => (w[k] || '').includes(`{{app:${x}}}`) && A[x] && A[x][l]), w[k]);
     check(`${l}: When Newborn ends says 18 months, both where it ends and where she may come back`, (w['guide.ends.for'] || '').includes('18') && (w['guide.ends.step1'] || '').includes('18') && (w['guide.ends.step5'] || '').includes('18'));
     check(`${l}: no price and no points in it (the PDF is free)`, !!all && !/\{\{app:(pts|menu\.pts)/.test(all) && !/\d\s?(\$|€|Kč|₽|฿)/.test(all));
@@ -1798,6 +1803,71 @@ SECTIONS.push(async () => {
     const r = await p.evaluate(() => { const e = document.querySelector('.device-note'); if (!e) return null; const b = e.getBoundingClientRect(), s = getComputedStyle(e.querySelector('p')); return { top: b.top, bottom: b.bottom, right: b.right, h: innerHeight, w: innerWidth, fs: parseFloat(s.fontSize), op: s.opacity, vis: s.visibility }; });
     check(`${f} @${width}: the whole notice is on the first screen, 16 px or larger`, !!r && r.top >= 0 && r.bottom <= r.h && r.right <= r.w + 1 && r.fs >= 16 && r.op === '1' && r.vis === 'visible', JSON.stringify(r));
   });
+});
+
+// ── §30 the family circle: the family link's page, what the policy, the summaries and the terms say of the circle
+SECTIONS.push(async () => {
+  if (!section(30, 'the family circle — policy, summaries, terms (privacy 3.7)')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' '), secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
+  const LL = ['en', 'cs', 'ru', 'th', 'zh'], AWD = JSON.parse(read('src/app-words.json')), W = Object.fromEntries(LL.map(l => [l, JSON.parse(read(`src/i18n/${l}.json`))]));
+  const h = pageText('privacy.html'), sec = id => flat(secOf(h, id)), c = sec('circle');
+  for (const x of ['AES-256', 'up to twelve people', 'within seven days', 'after its # sign', 'We cannot read them', 'AWD:cc.never', 'AWD:cc.ai.row', 'never goes to an AI company', 'within 24 hours'])
+    check(`#circle says: ${x}`, c.includes(x.startsWith('AWD:') ? AWD[x.slice(4)].en : x));
+  check('#circle: no promise that a picture of the screen is impossible, and what was read stays read', /take a picture of their screen/.test(c) && /what somebody has read/.test(c));
+  const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim());
+  const row = x => rows.find(r => r.startsWith(x)) || '';
+  check('#leaves: the locked words of a circle, 30 days at most', /cannot open it/.test(row('What you write and show in a family circle')) && /30 days at most/.test(row('What you write and show in a family circle')));
+  check('#leaves: what the server knows — numbers, sizes, times, the one-way mark; closed by itself after a year', ['random numbers', 'one-way mark', 'how big', 'when it was sent', 'closes by itself', 'for a year'].every(x => row('What the server needs to run a circle').includes(x)));
+  check('#leaves: the address for notices, through Apple, never who or what', /Apple/.test(row("Your phone's address for notices")) && /never who wrote or what/.test(row("Your phone's address for notices")));
+  check('#leaves: a reported message, 90 days, by email through Resend', /90 days/.test(row('One message you report')) && /Resend/.test(row('One message you report')));
+  check("#leaves: somebody's question carries what she shows only if she allows it", /only if the person whose circle it is allows it/.test(row('A question from somebody in a circle')));
+  check('#own-backup, #security, #health-data, #children, #delete, #choices speak of the circle', ['own-backup', 'security', 'health-data', 'children', 'delete', 'choices'].every(id => /circle/.test(sec(id))));
+  check('no "never leaves your phone" about her logs without the circle\u2019s exception', /unless you choose to show a part of it to people in your own family circle/.test(flat(h)));
+  const t = pageText('terms.html'), f = flat(secOf(t, 'family'));
+  for (const x of ['16 or older', 'no place in Bloom for abusive content', 'within 24 hours', AWD['cc.m.report'].en, 'remove a person at any time', 'uses no points']) check(`terms #family: ${x}`, f.includes(x));
+  const TW = { en: 'twelve', cs: 'dvanáct', ru: 'двенадцати', th: 'สิบสอง', zh: '十二' };
+  for (const l of LL) {
+    const w = W[l], p = l === 'en' ? null : flat(pageText(`${l}/privacy.html`));
+    check(`${l}: sum.cc — twelve, AES-256, the AI switch and the never-list by the app's words`, w['sum.cc.p1'].includes(TW[l]) && w['sum.cc.p1'].includes('AES-256') && w['sum.cc.p2'].includes('{{app:cc.ai.row}}') && w['sum.cc.p2'].includes('{{app:cc.never}}'));
+    const FC = { en: 'family circle', cs: 'rodinném okruhu', ru: 'семейном кругу', th: 'วงครอบครัว', zh: '家庭圈子' }; for (const k of ['home.priv.t3', 'faq.data.a', 'sum.short.2']) check(`${l}: ${k} — what leaves her phone names the circle`, w[k].includes(FC[l]), w[k]);
+    check(`${l}: sum.r15–r17 — 30 days, Apple, 90 days`, w['sum.r15.long'].includes('30') && w['sum.r16.who'].includes('Apple') && w['sum.r17.long'].includes('90'));
+    if (p) check(`${l}/privacy.html shows them: the section, the three rows, the choice`, [w['sum.cc.h'], w['sum.r15.what'], w['sum.r16.what'], w['sum.r17.what'], w['sum.short.cc']].every(x => p.includes(x)));
+  }
+  // the page itself, as a file
+  const pg = read('c/index.html'), blk = JSON.parse((pg.match(/<script type="application\/json" id="i18n-family">([\s\S]*?)<\/script>/) || [])[1] || '{}');
+  check('c/index.html: noindex, no canonical, its words in five languages', /name="robots" content="noindex"/.test(pg) && !/rel="canonical"/.test(pg) && JSON.stringify(Object.keys(blk)) === JSON.stringify(LL));
+  check('c/index.html: each language names the app\u2019s own button', LL.every(l => blk[l]['fam.s3'].includes(AWD['cc.fl.b'][l])));
+  check('c/index.html: the medical notice in five languages', LL.every(l => blk[l]['warn.device.t'] === DEVICE[l][0] && blk[l]['warn.device.p'] === DEVICE[l][1]));
+  const g = await get('/c/'); check('GET /c/ → 200, the page', g.status === 200 && g.body.equals(readBuf('c/index.html')));
+});
+SECTIONS.push(async () => {
+  if (!browserSection(31, 'the family link\u2019s page on a phone')) return;
+  const blk = JSON.parse(read('c/index.html').match(/<script type="application\/json" id="i18n-family">([\s\S]*?)<\/script>/)[1]);
+  const link = 'https://bloomdays.family' + FAMILY, secret = FAMILY.split('#')[1];
+  for (const [locale, l] of [['cs-CZ', 'cs'], ['ru-RU', 'ru'], ['th-TH', 'th'], ['zh-CN', 'zh'], ['de-DE', 'en']]) await withPage(FAMILY, { ctx: { locale } }, async page => {
+    const see = await page.evaluate(() => ({ h: [...document.querySelectorAll('h1')].filter(x => x.offsetParent).map(x => x.textContent), li: [...document.querySelectorAll('.fam-steps li')].map(x => x.textContent), lang: document.documentElement.lang, title: document.title }));
+    check(`${locale}: the invitation in ${l}, three steps, the tab's title`, see.h.length === 1 && see.h[0] === blk[l]['fam.title'] && see.li.join('|') === ['fam.s1', 'fam.s2', 'fam.s3'].map(k => blk[l][k]).join('|') && see.lang.startsWith(l) && see.title === blk[l].title, JSON.stringify(see));
+    const note = (await page.textContent('.device-note')).replace(/\s+/g, ' ').trim(); check(`${locale}: the medical notice in ${l} too`, note === DEVICE[l].join(' '), note);
+  });
+  const sent = [], opts = { permissions: ['clipboard-read', 'clipboard-write'], before: async page => { page.on('request', r => sent.push(r.url() + ' ' + JSON.stringify(r.headers()) + ' ' + (r.postData() || '')));
+    await page.route('https://apps.apple.com/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: 'STORE' })); } };
+  await withPage(FAMILY, opts, async page => {
+    await page.click('#family-link [data-copy]'); await page.waitForTimeout(120);
+    check('Copy the link: the whole link, and the button says so', await page.evaluate(() => navigator.clipboard.readText()) === link && (await page.textContent('#family-link [data-copy]')) === blk.en['fam.copied']);
+    check('the secret is nowhere on the page, not in a link and not in Google Play\u2019s address', await page.evaluate(s => !document.documentElement.outerHTML.includes(s), secret.split('.')[2]));
+    await page.evaluate(() => navigator.clipboard.writeText('before')); await page.click('#family-link [data-store="appStore"]'); await page.waitForURL(/apps\.apple\.com/, { timeout: 4000 }).catch(() => {});
+    check('the App Store badge copies the link and goes there', /^https:\/\/apps\.apple\.com\/app\/id6833483759$/.test(page.url()), page.url());
+  });
+  await withPage(FAMILY, { ...opts, before: async page => { await opts.before(page); await page.addInitScript(() => { const n = window.fetch; window.fetch = (...a) => { console.log('FETCH'); return n(...a); }; }); } }, async page => {
+    await page.evaluate(h => { location.hash = h; }, '#cut.short'); await page.waitForTimeout(80);
+    const bad = await page.evaluate(() => [...document.querySelectorAll('h1')].filter(x => x.offsetParent).map(x => x.textContent)); check('a cut link: said so, no steps', bad.length === 1 && bad[0] === blk.en['fam.bad.title'], JSON.stringify(bad));
+    await page.evaluate(h => { location.hash = h; }, FAMILY.split('#')[1]); await page.waitForTimeout(80);
+    check('a whole link tapped after it: the invitation again', await page.isVisible('#family-link') && !(await page.isVisible('#family-bad')));
+  });
+  check('no request of any kind carries a part of the link', sent.length > 3 && !sent.some(x => secret.split('.').some(p => x.includes(p))), sent.find(x => x.includes('BBBBBBBBBBB')));
+  await withPage('/c/', {}, async page => check('without anything after the #: the cut link\u2019s words', await page.isVisible('#family-bad') && !(await page.isVisible('#family-link'))));
+  await withPage(FAMILY, { js: false }, async page => check('without the script: the steps in English, no dead Copy button', await page.isVisible('#family-link .fam-steps') && !(await page.isVisible('#family-link [data-copy]')) && !(await page.isVisible('#family-bad'))));
+  await withPage(FAMILY, {}, async page => check('familyLink reads exactly what the app makes, also with a full stop behind it', await page.evaluate(([h, l]) => { const F = window.BloomSite.familyLink; return F('#' + h) === l && F('#' + h + '.') === l && F('#' + h + 'x') === '' && F('') === '' && F('#' + h.slice(1)) === ''; }, [secret, link])));
 });
 
 module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };

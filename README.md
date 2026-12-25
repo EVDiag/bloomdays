@@ -1,7 +1,7 @@
 # bloomdays.family
 
 The website of Bloom — a companion for every season of becoming a mother. Plain HTML and CSS, served by GitHub Pages
-from this folder (`CNAME`, `.nojekyll`). `/.well-known/assetlinks.json` is Android App Links' file: never change it. `/.well-known/apple-app-site-association` (no extension) is the iPhone's: it hands `https://bloomdays.family/r/CODE` to Bloom (`WVYCZK9F9V.family.bloomdays`); `verify-site.js` §17 checks it.
+from this folder (`CNAME`, `.nojekyll`). `/.well-known/assetlinks.json` is Android App Links' file: never change it. `/.well-known/apple-app-site-association` (no extension) is the iPhone's: it hands `https://bloomdays.family/r/CODE` and `https://bloomdays.family/c/#…` to Bloom (`WVYCZK9F9V.family.bloomdays`); `verify-site.js` §17 checks it.
 
 Check everything before a push: `node verify-site.js` (Node 22; the browser sections run where Playwright is installed,
 and say SKIP elsewhere). The last line is `========== N passed, M failed ==========`.
@@ -41,8 +41,14 @@ The points numbers the site states (2,000 to start, 1,000 each side of an invite
 `guide-walk.js --check` reads `worker/wrangler.toml` and fails when a page says another number, or names a price per call minute,
 answer or portrait (the app always shows the current one). The pictures show the app as her phone does: points on, Bloom's AI allowed.
 
+## The family link (`c/index.html`)
+
+Where a family link lands when Bloom isn't on the phone yet. Written by `build.js` from `src/pages/family-link.html`, in five
+languages at once like the 404 page. The part after the `#` opens somebody's family circle: the page never sends it anywhere, never
+shows it, and copies it only on a tap. Nothing that sends data may ever be added to this page. `verify-site.js` §30 checks it.
+
 ## For search engines
 
-`robots.txt` (allow all, names the sitemap) is a plain file; `sitemap.xml` is written by `build.js` (every page but 404, with its
+`robots.txt` (allow all, names the sitemap) is a plain file; `sitemap.xml` is written by `build.js` (every page but 404 and the family link, with its
 language alternates). Every page carries Safari's app banner (`apple-itunes-app`, Bloom's Apple ID); each Home carries one
 JSON-LD block (`MobileApplication`: free, both stores, no ratings).

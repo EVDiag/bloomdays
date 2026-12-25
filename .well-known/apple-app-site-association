@@ -4,7 +4,8 @@
       {
         "appIDs": ["WVYCZK9F9V.family.bloomdays"],
         "components": [
-          { "/": "/r/*", "comment": "An invite: https://bloomdays.family/r/CODE" }
+          { "/": "/r/*", "comment": "An invite: https://bloomdays.family/r/CODE" },
+          { "/": "/c/*", "comment": "A family link: https://bloomdays.family/c/#..., what follows the # stays on the phone" }
         ]
       }
     ]

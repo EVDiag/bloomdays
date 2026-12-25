@@ -293,6 +293,8 @@ html:lang(th), html:lang(zh-Hans) { line-break: auto; word-break: normal; }
 .path .arr { color: var(--terracotta-deep); margin: 0 .15em; }
 .steps { padding-left: 1.4em; margin: 0; }
 .steps li { margin-bottom: .55em; padding-left: .2em; }
+.fam-steps { display: inline-block; max-width: 30em; margin: 0 auto 1em; text-align: left; }
+.nf .badges + p { margin: 14px 0; }
 .steps em, .path em { font-style: normal; font-weight: 600; }
 .good { margin-top: 1.4em; padding: 4px 18px 14px; border-left: 3px solid var(--terracotta); background: var(--paper); border-radius: 0 14px 14px 0; }
 .good .g-lbl { margin-top: .9em; color: var(--terracotta-deep); }
