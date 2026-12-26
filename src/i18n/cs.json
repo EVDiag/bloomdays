@@ -119,7 +119,7 @@
   "warn.general": "Bloom poskytuje obecné informace, ne lékařské rady, a není antikoncepce.",
   "warn.device.label": "Důležité upozornění",
   "warn.device.t": "Bloom není zdravotnický prostředek.",
-  "warn.device.p": "Žádné onemocnění nediagnostikuje, neléčí, nevyléčí ani mu nepředchází. O lékařskou radu, diagnózu nebo léčbu požádej svého lékaře nebo porodní asistentku. Termíny a plodné dny jsou jen odhad, nikdy antikoncepce.",
+  "warn.device.p": "Žádné onemocnění nediagnostikuje, neléčí, nevyléčí ani mu nepředchází. Je to osobní deník s obecnými informacemi. Nic v něm není míněno jako lékařská rada ani jako rada o výživě, sexuálním a reprodukčním zdraví, těhotenství, mateřství nebo duševním zdraví. Nikdy nenahrazuje odborníka. O radu, diagnózu nebo léčbu požádej svého lékaře nebo porodní asistentku. Termíny a plodné dny jsou jen odhad, nikdy antikoncepce.",
   "warn.askDoctor": "Se vším, co se týká tvého zdraví, se obrať na svou lékařku, lékaře nebo porodní asistentku.",
   "warn.emergency": "V naléhavém případě volej místní číslo tísňového volání.",
   "sup.f.msg": "Tvoje zpráva",

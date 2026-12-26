@@ -119,7 +119,7 @@
   "warn.general": "Bloom is general information, not medical advice, and not birth control.",
   "warn.device.label": "Important notice",
   "warn.device.t": "Bloom is not a medical device.",
-  "warn.device.p": "It does not diagnose, treat, cure, or prevent any medical condition. Ask your doctor or midwife for medical advice, diagnosis or treatment. Dates and fertile days are estimates, never a form of contraception.",
+  "warn.device.p": "It does not diagnose, treat, cure, or prevent any medical condition. It is a personal diary with general information. Nothing in it is meant as medical advice, or as advice on diet, sexual and reproductive health, pregnancy, maternity or mental health. It never replaces a professional. Ask your doctor or midwife for advice, diagnosis or treatment. Dates and fertile days are estimates, never a form of contraception.",
   "warn.askDoctor": "For anything about your health, ask your doctor or midwife.",
   "warn.emergency": "In an emergency, call your local emergency number.",
   "sup.f.msg": "Your message",
