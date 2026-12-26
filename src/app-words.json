@@ -574,11 +574,11 @@
     "zh": "留在你的手机上"
   },
   "ai.r4.s": {
-    "en": "Your photos and Bloom's print of your voice. Bloom's own server passes your words on and keeps none of your questions or calls.",
-    "cs": "Tvoje fotky a otisk tvého hlasu, podle kterého tě Bloom pozná. Server Bloom tvá slova jen předá dál a neukládá žádné tvé otázky ani hovory.",
-    "ru": "Твои фото и отпечаток твоего голоса, по которому Bloom тебя узнаёт. Собственный сервер Bloom только передаёт твои слова дальше и не хранит ни твоих вопросов, ни звонков.",
-    "th": "รูปถ่ายของคุณและลายเสียงของคุณที่ Bloom ใช้จดจำคุณ เซิร์ฟเวอร์ของ Bloom แค่ส่งต่อคำพูดของคุณ และไม่เก็บคำถามหรือการโทรของคุณไว้เลย",
-    "zh": "你的照片和 Bloom 用来认出你的声纹。Bloom 自己的服务器只转发你的话，不保存你的任何问题或通话。"
+    "en": "Your photos and Bloom's print of your voice. Bloom's own server passes your words on and keeps none of your questions or calls. Only what you report to support is kept, for 90 days.",
+    "cs": "Tvoje fotky a otisk tvého hlasu, podle kterého tě Bloom pozná. Server Bloom tvá slova jen předá dál a neukládá žádné tvé otázky ani hovory. Jen to, co nahlásíš podpoře, si nechá 90 dní.",
+    "ru": "Твои фото и отпечаток твоего голоса, по которому Bloom тебя узнаёт. Собственный сервер Bloom только передаёт твои слова дальше и не хранит ни твоих вопросов, ни звонков. Только то, о чём ты сообщишь в поддержку, он хранит 90 дней.",
+    "th": "รูปถ่ายของคุณและลายเสียงของคุณที่ Bloom ใช้จดจำคุณ เซิร์ฟเวอร์ของ Bloom แค่ส่งต่อคำพูดของคุณ และไม่เก็บคำถามหรือการโทรของคุณไว้เลย มีเพียงสิ่งที่คุณรายงานถึงฝ่ายช่วยเหลือเท่านั้นที่เก็บไว้ 90 วัน",
+    "zh": "你的照片和 Bloom 用来认出你的声纹。Bloom 自己的服务器只转发你的话，不保存你的任何问题或通话。只有你举报给客服的内容会保留 90 天。"
   },
   "privacy.ai.title": {
     "en": "Bloom's AI",

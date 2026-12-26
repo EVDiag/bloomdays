@@ -499,7 +499,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.7 at the top (the family circle)', /Last updated: December 25, 2026 · Version 3\.7/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.8 at the top (b82, a report of what the AI made)', /Last updated: December 26, 2026 · Version 3\.8/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -861,7 +861,7 @@ SECTIONS.push(async () => {
       for (const r of RECIPIENTS) check(`${sum}: names ${r}`, t.includes(r));
       const box = between(h, /<div class="card sage applies"[\s\S]*?<\/div>/);
       check(`${sum}: the box links the English policy and the terms`, box.includes('href="/privacy.html"') && box.includes('href="/terms.html"'));
-      check(`${sum}: seventeen rows: the English table's, the circle's five in three, + the support form`, (h.match(/<tr><td/g) || []).length === 17);
+      check(`${sum}: eighteen rows: the English table's, the circle's five in three, the report of the AI, + the support form`, (h.match(/<tr><td/g) || []).length === 18);
       check(`${sum}: Roman Franta and Singapore`, t.includes('Roman Franta') && /Singap|Сингап|สิงคโปร์|新加坡/.test(t));
       for (const id of ['who', 'short', 'leaves', 'choices', 'health-data']) check(`${sum}: #${id}`, h.includes(`id="${id}"`));
     }
@@ -1338,7 +1338,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.7`, flat(h).includes('3.7'));
+    check(`${f}: version 3.8`, flat(h).includes('3.8'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1492,7 +1492,7 @@ SECTIONS.push(async () => {
   check(`#own-backup: ${restore || 'Restore my Bloom'} on a new phone`, !!restore && own.includes(restore));
   check('#own-backup: turning it off, and Delete all my data, delete it', own.includes('Turning the backup off deletes the copy') && own.includes('Delete all my data deletes it too'));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
-  check('#leaves: eighteen rows (the family circle’s five added)', rows.length === 18, String(rows.length));
+  check('#leaves: nineteen rows (the family circle’s five and the report of the AI added)', rows.length === 19, String(rows.length));
   const mem = rows.findIndex(r => r.startsWith('A copy of what Bloom remembers')), hers = mem >= 0 ? rows[mem + 1] || '' : '';
   check("#leaves: her backup's row right after the memory backup's — her own account, never Bloom's server", hers.startsWith('A locked copy of your Bloom') && !!drive && hers.includes(drive) && hers.includes(icloud) && hers.includes("Bloom's server never receives it"), hers);
   const phone = sec('phone'), rm = phone.split(/(?<=\.)\s+/).filter(s => /remove the app/.test(s));
@@ -1574,7 +1574,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 25, 2026 · Version 3.7', /Last updated: December 25, 2026 · Version 3\.7/.test(all));
+  check('privacy: Last updated: December 26, 2026 · Version 3.8', /Last updated: December 26, 2026 · Version 3\.8/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1582,11 +1582,11 @@ SECTIONS.push(async () => {
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '25. prosince 2026', ru: '25 декабря 2026', th: '25 ธันวาคม 2569', zh: '2026年12月25日' };
+  const DATE = { cs: '26. prosince 2026', ru: '26 декабря 2026', th: '26 ธันวาคม 2569', zh: '2026年12月26日' };
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.7, ${DATE[l]}`, (w['sum.version'] || '').includes('3.7') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.8, ${DATE[l]}`, (w['sum.version'] || '').includes('3.8') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1597,7 +1597,7 @@ SECTIONS.push(async () => {
   // review I1 and 8: b74.13 counts calls by IP address (vsip) and by app ID (vsess, beside call:)
   const IPC = { cs: 'hovory', ru: 'звонки', th: 'การโทร', zh: '通话' }, IDC = { cs: 'hovorů', ru: 'звонков', th: 'การโทร', zh: '通话' };
   const ipRow = rows.find(r => r.startsWith('Technical connection data')) || '', idRow = rows.find(r => r.startsWith('How many free answers')) || '';
-  check('#leaves: calls, invite requests, new phone checks, welcome gifts and deletions counted by IP address', ipRow.includes('counts calls, invite requests, new phone checks, welcome gifts and deletions by IP address'), ipRow.slice(-160));
+  check('#leaves: calls, invite requests, new phone checks, welcome gifts, reports and deletions counted by IP address', ipRow.includes('counts calls, invite requests, new phone checks, welcome gifts, reports of what Bloom\'s AI made and deletions by IP address'), ipRow.slice(-160));
   check('#leaves: the counters by app ID include the calls she started today', idRow.includes('calls you have started today'), idRow.slice(0, 160));
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const w = JSON.parse(read(`src/i18n/${l}.json`));
@@ -1606,7 +1606,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.7 of December 25, 2026', (en['sum.version'] || '').includes('3.7') && en['sum.version'].includes('December 25, 2026'));
+  check('en: sum.version is 3.8 of December 26, 2026', (en['sum.version'] || '').includes('3.8') && en['sum.version'].includes('December 26, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1868,6 +1868,31 @@ SECTIONS.push(async () => {
   await withPage('/c/', {}, async page => check('without anything after the #: the cut link\u2019s words', await page.isVisible('#family-bad') && !(await page.isVisible('#family-link'))));
   await withPage(FAMILY, { js: false }, async page => check('without the script: the steps in English, no dead Copy button', await page.isVisible('#family-link .fam-steps') && !(await page.isVisible('#family-link [data-copy]')) && !(await page.isVisible('#family-bad'))));
   await withPage(FAMILY, {}, async page => check('familyLink reads exactly what the app makes, also with a full stop behind it', await page.evaluate(([h, l]) => { const F = window.BloomSite.familyLink; return F('#' + h) === l && F('#' + h + '.') === l && F('#' + h + 'x') === '' && F('') === '' && F('#' + h.slice(1)) === ''; }, [secret, link])));
+});
+
+// ── §32 b82: she can report what Bloom's AI made — kept 90 days on Bloom's server, for support alone (privacy 3.8; Bloom-app worker/src/aireport.js)
+SECTIONS.push(async () => {
+  if (!section(32, "b82 — a report of what Bloom's AI made (privacy 3.8)")) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), h = pageText('privacy.html'), secOf = id => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)), sec = id => flat(secOf(id));
+  const rows = [...secOf('leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1])), row = x => rows.find(r => r.startsWith(x)) || '';
+  const rep = row("Something Bloom's AI wrote or painted that you report");
+  for (const x of ['the question it answered', 'a letter', 'a picture', 'a note of what Bloom remembers', 'the reason you chose', 'the time', 'the language', 'the version of Bloom', 'before you send', 'No AI company gets it', 'We add no name and no app ID', 'stays in them', 'none of your words', '90 days'])
+    check(`#leaves, the report's row: ${x}`, rep.includes(x), rep);
+  check('#leaves: "keeps no copy" has its one exception, said under the table', /<\/table><\/div>\s*<p>Where the table says that Bloom's server keeps no copy, there is one exception: what you report to us yourself/.test(secOf('leaves')));
+  check('#leaves: reports are counted by IP address', /reports of what Bloom's AI made/.test(row('Technical connection data')));
+  check('#labels, #health-data: the report', /something Bloom's AI made that you report/.test(sec('labels')) && /without your app ID/.test(sec('labels')) && /you report to us/.test(sec('health-data')) && /90 days/.test(sec('health-data')));
+  check('#delete: a report stays its 90 days, and why; nothing else', /can't tell that it was yours/.test(sec('delete')) && /90 days are over/.test(sec('delete')) && /Nothing else you logged or said is kept/.test(sec('delete')));
+  const AW = JSON.parse(read('src/app-words.json'));
+  const Q = { en: 'you report an answer to us yourself', cs: 'nahlásíš odpověď', ru: 'сообщишь нам об ответе', th: 'รายงานคำตอบถึงเรา', zh: '举报某条回答' };
+  const IP = { en: "reports of what Bloom's AI made", cs: 'nahlášení toho, co vytvořila AI', ru: 'сообщения о том, что создал ИИ', th: 'การรายงานสิ่งที่ AI', zh: '对 AI 内容的举报' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), p = l === 'en' ? null : flat(pageText(`${l}/privacy.html`));
+    check(`${l}: sum.r18 — four cells, 90 days`, ['what', 'when', 'who', 'long'].every(k => (w[`sum.r18.${k}`] || '').trim()) && w['sum.r18.long'].includes('90'));
+    check(`${l}: the IP counts, the health data and the support answer speak of it`, w['sum.r8.who'].includes(IP[l]) && w['sum.hd.2'].includes('90') && w['faq.ai.a'].includes(Q[l]));
+    check(`${l}: the app's own words about its server say 90 days`, AW['ai.r4.s'][l].includes('90'));
+    if (p) check(`${l}/privacy.html shows the row and the app's words`, [w['sum.r18.what'], w['sum.r18.who'], AW['ai.r4.s'][l]].every(x => x && p.includes(flat(x))));
+    check(`${l} support: the answer`, flat(pageText(l === 'en' ? 'support.html' : `${l}/support.html`)).includes(Q[l]));
+  }
 });
 
 module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };
