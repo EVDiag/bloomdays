@@ -532,11 +532,11 @@
     "zh": "Anthropic · Claude"
   },
   "ai.r1.s": {
-    "en": "Your questions and what you say to log, with what an answer needs: your last three months of logs, your kitchen's lists, each month's totals, what Bloom remembers of you — and a day's logs when you ask about it. A portrait photo too, only to describe it, and a photo you take with Camera, only to read what is on it. And your chats and calls, to write what Bloom remembers. Anthropic keeps the questions and answers of the chat and calls for at least 30 days, for automated safety checks.",
-    "cs": "Tvoje otázky a to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce, seznamy z tvé kuchyně, součty za každý měsíc, co si o tobě Bloom pamatuje — a záznamy dne, když se na něj zeptáš. Také fotka k portrétu, jen aby ji popsal, a fotka z Fotoaparátu, jen aby přečetl, co na ní je. A tvoje rozhovory a hovory, aby napsal, co si o tobě Bloom pamatuje. Otázky a odpovědi z chatu a z hovorů Anthropic uchovává nejméně 30 dní kvůli automatickým bezpečnostním kontrolám.",
-    "ru": "Твои вопросы и то, что ты говоришь для записи, вместе с тем, что нужно для ответа: твои записи за последние три месяца, списки твоей кухни, итоги по месяцам, то, что Bloom помнит о тебе, — и записи дня, когда ты спрашиваешь о нём. И фото для портрета — только чтобы его описать, и фото из «Камеры» — только чтобы прочитать, что на нём. А также твои чаты и звонки — чтобы записать, что Bloom помнит о тебе. Вопросы и ответы из чата и звонков Anthropic хранит не меньше 30 дней — для автоматических проверок безопасности.",
-    "th": "คำถามของคุณและสิ่งที่คุณพูดเพื่อบันทึก พร้อมสิ่งที่คำตอบต้องใช้: บันทึกสามเดือนล่าสุด รายการในครัวของคุณ ยอดรวมรายเดือน สิ่งที่ Bloom จำเกี่ยวกับคุณได้ — และบันทึกของวันที่คุณถามถึง รวมถึงรูปสำหรับภาพเหมือน เพื่อใช้บรรยายรูปเท่านั้น และรูปที่คุณถ่ายด้วย กล้อง เพื่ออ่านว่าในรูปมีอะไรเท่านั้น และบทสนทนากับการโทรของคุณ เพื่อเขียนสิ่งที่ Bloom จำเกี่ยวกับคุณ Anthropic เก็บคำถามและคำตอบในแชตและการโทรไว้อย่างน้อย 30 วัน เพื่อการตรวจสอบความปลอดภัยแบบอัตโนมัติ",
-    "zh": "你的问题和你说出来要记录的内容，以及回答所需的信息：你最近三个月的记录、你厨房的清单、每月汇总、Bloom 对你的记忆——你问到某一天时，还有那天的记录。还有画像用的照片，只用来描述它；以及你用“相机”拍的照片，只用来读出上面有什么。以及你的聊天和通话，用来写下 Bloom 对你的记忆。Anthropic 会把聊天和通话中的提问与回答保留至少 30 天，用于自动安全检查。"
+    "en": "Your questions and what you say to log, with what an answer needs: your last three months of logs, your kitchen's lists, each month's totals, what Bloom remembers of you — and a day's logs when you ask about it. A portrait photo too, only to describe it, and a photo you take with Camera, only to read what is on it. A photo of a supplement's label the same way, and the words of your meals when you tap Read my week. And your chats and calls, to write what Bloom remembers. Anthropic keeps the questions and answers of the chat and calls for at least 30 days, for automated safety checks.",
+    "cs": "Tvoje otázky a to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce, seznamy z tvé kuchyně, součty za každý měsíc, co si o tobě Bloom pamatuje — a záznamy dne, když se na něj zeptáš. Také fotka k portrétu, jen aby ji popsal, a fotka z Fotoaparátu, jen aby přečetl, co na ní je. Stejně tak fotka obalu doplňku stravy a to, co máš u jídel zapsané, když klepneš na Přečíst můj týden. A tvoje rozhovory a hovory, aby napsal, co si o tobě Bloom pamatuje. Otázky a odpovědi z chatu a z hovorů Anthropic uchovává nejméně 30 dní kvůli automatickým bezpečnostním kontrolám.",
+    "ru": "Твои вопросы и то, что ты говоришь для записи, вместе с тем, что нужно для ответа: твои записи за последние три месяца, списки твоей кухни, итоги по месяцам, то, что Bloom помнит о тебе, — и записи дня, когда ты спрашиваешь о нём. И фото для портрета — только чтобы его описать, и фото из «Камеры» — только чтобы прочитать, что на нём. Так же и фото этикетки добавки, и то, что записано о твоей еде, когда ты нажимаешь «Прочитать мою неделю». А также твои чаты и звонки — чтобы записать, что Bloom помнит о тебе. Вопросы и ответы из чата и звонков Anthropic хранит не меньше 30 дней — для автоматических проверок безопасности.",
+    "th": "คำถามของคุณและสิ่งที่คุณพูดเพื่อบันทึก พร้อมสิ่งที่คำตอบต้องใช้: บันทึกสามเดือนล่าสุด รายการในครัวของคุณ ยอดรวมรายเดือน สิ่งที่ Bloom จำเกี่ยวกับคุณได้ — และบันทึกของวันที่คุณถามถึง รวมถึงรูปสำหรับภาพเหมือน เพื่อใช้บรรยายรูปเท่านั้น และรูปที่คุณถ่ายด้วย กล้อง เพื่ออ่านว่าในรูปมีอะไรเท่านั้น รูปฉลากอาหารเสริมก็เช่นกัน และข้อความที่บันทึกไว้ในมื้ออาหารของคุณเมื่อคุณแตะ “อ่านสัปดาห์ของฉัน” และบทสนทนากับการโทรของคุณ เพื่อเขียนสิ่งที่ Bloom จำเกี่ยวกับคุณ Anthropic เก็บคำถามและคำตอบในแชตและการโทรไว้อย่างน้อย 30 วัน เพื่อการตรวจสอบความปลอดภัยแบบอัตโนมัติ",
+    "zh": "你的问题和你说出来要记录的内容，以及回答所需的信息：你最近三个月的记录、你厨房的清单、每月汇总、Bloom 对你的记忆——你问到某一天时，还有那天的记录。还有画像用的照片，只用来描述它；以及你用“相机”拍的照片，只用来读出上面有什么。补充剂标签的照片也一样；还有你点“读取我的一周”时，你餐食里记录的内容。以及你的聊天和通话，用来写下 Bloom 对你的记忆。Anthropic 会把聊天和通话中的提问与回答保留至少 30 天，用于自动安全检查。"
   },
   "ai.r2.h": {
     "en": "OpenAI",
@@ -824,5 +824,26 @@
     "ru": "Скрыть калории",
     "th": "ซ่อนแคลอรี",
     "zh": "隐藏热量"
+  },
+  "nu.wk": {
+    "en": "Read my week",
+    "cs": "Přečíst můj týden",
+    "ru": "Прочитать мою неделю",
+    "th": "อ่านสัปดาห์ของฉัน",
+    "zh": "读取我的一周"
+  },
+  "nu.in.photo": {
+    "en": "Photo of the label",
+    "cs": "Vyfotit etiketu",
+    "ru": "Снять этикетку",
+    "th": "ถ่ายรูปฉลาก",
+    "zh": "拍下标签"
+  },
+  "nu.ask.q": {
+    "en": "What should I eat more of?",
+    "cs": "Čeho bych měla jíst víc?",
+    "ru": "Чего мне есть больше?",
+    "th": "ฉันควรกินอะไรเพิ่ม",
+    "zh": "我应该多吃些什么？"
   }
 }

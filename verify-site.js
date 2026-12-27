@@ -499,7 +499,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.9 at the top (b83, food photos)', /Last updated: December 27, 2026 · Version 3\.9/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.10 at the top (b84, supplements and Read my week)', /Last updated: December 27, 2026 · Version 3\.10/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -840,7 +840,7 @@ SECTIONS.push(async () => {
       check(`${f}: <html lang="${B.HTML_LANG[l]}">`, h.includes(`<html lang="${B.HTML_LANG[l]}">`));
       check(`${f}: og:locale ${B.OG_LOCALE[l]}`, h.includes(`<meta property="og:locale" content="${B.OG_LOCALE[l]}">`));
       for (const w of [...BAN.all, ...BAN[l]]) check(`${f}: no "${w}"`, !hl.includes(w));
-      check(`${f}: no price`, !/[$€£¥฿₽]|\bkč\b|\busd\b|\beur\b|\d+[.,]\d\d\b/i.test(t));
+      check(`${f}: no price`, !/[$€£¥฿₽]|\bkč\b|\busd\b|\beur\b|\d+[.,]\d\d\b/i.test(t.replace(/3\.\d\d(?!\d)/, '')));   // 3.10 is the policy's version
       for (const k of ['foot.warn']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{${k}}}`, l, {}))));
       if (!f.endsWith('privacy.html')) for (const k of ['warn.general']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{${k}}}`, l, {}))));
       if (f.endsWith('index.html')) for (const k of ['warn.askDoctor', 'warn.emergency', 'ask.flow']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{{${k}}}}`, l, {}))));
@@ -1338,7 +1338,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.9`, flat(h).includes('3.9'));
+    check(`${f}: version 3.10`, flat(h).includes('3.10'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1366,7 +1366,7 @@ SECTIONS.push(async () => {
   const P = pageText('privacy.html'), main = flat(between(P, /<main[\s\S]*?<\/main>/)), leaves = flat(secOf(P, 'leaves')), labels = flat(secOf(P, 'labels'));
   check('privacy: no Pro anywhere', !/\bPro\b/.test(main), (main.match(/.{40}\bPro\b.{40}/) || [''])[0]);
   check('privacy: no "allowance" or "credits" (they are points now)', !/allowance|credits/i.test(main));
-  check('#labels: Photos or Videos — the portrait photo and a photo of food, no copy kept', /Photos or Videos — a photo you choose for your portrait, sent once to be described, and a photo of food, a label, a menu or a receipt, sent to be read; Bloom keeps no copy of either/.test(labels));
+  check('#labels: Photos or Videos — the portrait photo and a photo of food, no copy kept', /Photos or Videos — a photo you choose for your portrait, sent once to be described, and a photo of food, a food's or a supplement's label, a menu or a receipt, sent to be read; Bloom keeps no copy of either/.test(labels));
   check('#labels: Product Interaction — the points she spends, with her app ID on Bloom\'s server', /Product Interaction — the points you spend on calls, answers, portraits and food photos, kept with your app ID on Bloom's server/.test(labels));
   check('#labels: Purchase History — the points packs she bought', /Purchase History — the points packs you bought/.test(labels));
   check('#leaves: the points ledger — amounts, kinds, times, no names, nothing she said', /every change to your points/i.test(leaves) && /no names/i.test(leaves) && /nothing you said/.test(leaves) && /call's seconds/.test(leaves));
@@ -1479,7 +1479,7 @@ SECTIONS.push(async () => {
   // (a) the English policy
   const h = pageText('privacy.html'), all = flat(h), sec = id => flat(secOf(h, id));
   const drive = aw('bk.where.drive', 'en'), icloud = aw('bk.where.icloud', 'en'), restore = aw('onb.welcome.restore', 'en');
-  check('privacy: version 3.2 or later (her own backup came with 3.2; the version itself is §23\'s)', /· Version 3\.[2-9]\b/.test(all));
+  check('privacy: version 3.2 or later (her own backup came with 3.2; the version itself is §23\'s)', /· Version 3\.(?:[2-9]|\d\d)\b/.test(all));
   const ids = [...h.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
   check('privacy: #own-backup right after #leaves', ids.includes('own-backup') && ids.indexOf('own-backup') === ids.indexOf('leaves') + 1, ids.join(' '));
   const own = sec('own-backup');
@@ -1535,7 +1535,7 @@ SECTIONS.push(async () => {
     const both = t => !!dr && !!ic && t.includes(dr) && t.includes(ic), w = W(l);
     if (l !== 'en') {
       const f = `${l}/privacy.html`, sh = pageText(f), ssec = id => flat(secOf(sh, id));
-      check(`${f}: the summary of 3.2 or later (the version and date are §23's)`, /3\.[2-9]\b/.test(w['sum.version'] || ''));
+      check(`${f}: the summary of 3.2 or later (the version and date are §23's)`, /3\.(?:[2-9]|\d\d)(?!\d)/.test(w['sum.version'] || ''));
       const sids = [...sh.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
       check(`${f}: her backup's section right after the table`, sids.includes('own-backup') && sids.indexOf('own-backup') === sids.indexOf('leaves') + 1, sids.join(' '));
       const own = ssec('own-backup');
@@ -1574,7 +1574,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 27, 2026 · Version 3.9', /Last updated: December 27, 2026 · Version 3\.9/.test(all));
+  check('privacy: Last updated: December 27, 2026 · Version 3.10', /Last updated: December 27, 2026 · Version 3\.10/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1586,7 +1586,7 @@ SECTIONS.push(async () => {
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.9, ${DATE[l]}`, (w['sum.version'] || '').includes('3.9') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.10, ${DATE[l]}`, (w['sum.version'] || '').includes('3.10') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1606,7 +1606,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.9 of December 27, 2026', (en['sum.version'] || '').includes('3.9') && en['sum.version'].includes('December 27, 2026'));
+  check('en: sum.version is 3.10 of December 27, 2026', (en['sum.version'] || '').includes('3.10') && en['sum.version'].includes('December 27, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1908,7 +1908,7 @@ SECTIONS.push(async () => {
   has('#food', sec('food'), ['smaller', 'without the place and time', 'Everything you can see in the photo goes along', 'the same photo can be sent again', 'keeps neither the photo nor what was read in it', 'for a day', 'in your own backup', 'never a name', 'within 30 days', 'Hide calories', "the photo doesn't go with it"]);
   check('#food says nowhere that a photo goes only once (it can be asked again)', !/\bonce\b/.test(sec('food')) && !/\bonce\b/.test(row('A photo of food')));
   check('#phone, #labels, #purchases, #health-data speak of it', /photo of food/.test(sec('phone')) && /a photo of food/.test(sec('labels')) && /food photos/.test(sec('purchases')) && /what you don't eat/.test(sec('health-data')));
-  check('#ai: the camera is asked for too, and food photos are not read by Opus 5.6', /the food camera, if you have not allowed it yet/.test(sec('ai')) && /not read by Claude Opus 5\.6/.test(sec('ai')));
+  check('#ai: the camera is asked for too, and food photos are not read by Opus 5.6', /the food camera or Read my week ?, if you have not allowed it yet/.test(sec('ai')) && /not read by Claude Opus 5\.6/.test(sec('ai')));
   check('terms: what uses points, and calories are a guess', /food photos and ideas to cook/.test(flat(pageText('terms.html'))) && /calories[^.]*guess/i.test(flat(pageText('terms.html'))) && /allergen/.test(flat(pageText('terms.html'))));
   const AW = JSON.parse(read('src/app-words.json'));
   const KIT = { en: "your kitchen's lists", cs: 'seznamy z tvé kuchyně', ru: 'списки твоей кухни', th: 'รายการในครัว', zh: '你厨房的清单' };
@@ -1919,8 +1919,37 @@ SECTIONS.push(async () => {
     check(`${l}: the app's own sentences are b83's`, AW['ai.r1.s'][l].includes(KIT[l]) && !!(AW['fc.cam'] || {})[l]);
     check(`${l}: a question and the health data name her kitchen's lists`, ['sum.r1.what', 'sum.hd.1', 'sum.fd.p2'].every(k => w[k].includes(KIT[l])), w['sum.hd.1']);
     for (const k of ['sum.short.2', 'home.priv.t3', 'faq.data.a']) check(`${l}: ${k} — a photo leaves for this too`, w[k].includes(LOOK[l]), w[k]);
-    if (p) check(`${l}/privacy.html shows the rows, the section and the app's words`, [w['sum.r19.what'], w['sum.r20.what'], w['sum.fd.h'], w['sum.fd.p1'], w['sum.fd.p2'], AW['ai.r1.s'][l]].every(x => x && p.includes(flat(x))) && pageText(`${l}/privacy.html`).includes('id="food"'));
+    if (p) check(`${l}/privacy.html shows the rows, the section and the app's words`, [w['sum.r19.what'], w['sum.r20.what'].replace(/\{\{app:([^}]+)\}\}/g, (_, x) => (AW[x] || {})[l]), w['sum.fd.h'], w['sum.fd.p1'], w['sum.fd.p2'], AW['ai.r1.s'][l]].every(x => x && p.includes(flat(x))) && pageText(`${l}/privacy.html`).includes('id="food"'));
     check(`${l}: the front page and support say it`, flat(pageText(pre + 'index.html')).includes(LOOK[l]) && flat(pageText(pre + 'support.html')).includes(LOOK[l]));
+  }
+});
+
+// ── §34 b84: a supplement's label and Read my week — what goes out, what stays on the phone (privacy 3.10; Bloom-app worker/src/food.js, www/js/nutri.js, suppl-ui.js, days.js)
+SECTIONS.push(async () => {
+  if (!section(34, "b84 — a supplement's label and Read my week (privacy 3.10)")) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), h = pageText('privacy.html'), secOf = id => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)), sec = id => flat(secOf(id));
+  const rows = [...secOf('leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1])), row = x => rows.find(r => r.startsWith(x)) || '', has = (what, t, L) => { for (const x of L) check(`${what}: ${x}`, t.includes(x), t.slice(0, 400)); };
+  has("#leaves, the photo's row", row('A photo of food'), ["a supplement's label", 'the label of a food supplement', 'the numbers printed on it']);
+  has('#leaves, the cooking row', row('What you ask about cooking'), ['Read my week', '25 meals', 'last seven days', 'the foods and weights', 'without the day and the time', 'with iron']);
+  has('#leaves, points and reports', row('Every change to your points') + row("Something Bloom's AI wrote"), ["your week's meals read", "on a supplement's label", 'in your meals']);
+  has('#food', sec('food'), ['Photo of the label', "a medicine's active substance", 'the photo has still been sent', 'Read my week', '25 at most', 'the foods and weights kept from it', 'not the day, the time, your name or your supplements', 'iron, folate, calcium, protein and fibre', "Bloom's server keeps nothing of it", 'worked out on your phone, without any AI', 'only where you send or print it', 'What should I eat more of?', 'only when you send it', 'their names and the times you ticked them']);
+  check('#food says nowhere that a photo goes only once', !/\bonce\b/.test(sec('food')));
+  check('#phone, #ai, #labels, #purchases, #health-data speak of it', /what is in your supplements/.test(sec('phone')) && /supplement's label/.test(sec('ai')) && /words of your meals/.test(sec('ai')) && /supplement's label/.test(sec('labels')) && /supplement's label/.test(sec('purchases')) && /medicines and supplements you track/.test(sec('health-data')));
+  const T = flat(pageText('terms.html'));
+  has('terms', T, ["a supplement's label", 'iron', 'guess', 'the pack']);
+  const AW = JSON.parse(read('src/app-words.json'));
+  const LAB = { en: "a supplement's label", cs: 'etiket', ru: 'этикетк', th: 'ฉลากอาหารเสริม', zh: '补充剂标签' };
+  const OWN = { en: 'the words of your meals when you tap Read my week', cs: 'to, co máš u jídel zapsané, když klepneš na Přečíst můj týden', ru: 'то, что записано о твоей еде, когда ты нажимаешь «Прочитать мою неделю»', th: 'ข้อความที่บันทึกไว้ในมื้ออาหารของคุณเมื่อคุณแตะ “อ่านสัปดาห์ของฉัน”', zh: '你点“读取我的一周”时，你餐食里记录的内容' };
+  const SUP = { en: 'supplements', cs: 'doplňky', ru: 'добавки', th: 'อาหารเสริม', zh: '补充剂' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), pre = l === 'en' ? '' : l + '/', p = l === 'en' ? null : flat(pageText(`${l}/privacy.html`)), wk = (AW['nu.wk'] || {})[l] || '?';
+    check(`${l}: the app's own sentence is b84's`, AW['ai.r1.s'][l].includes(OWN[l]));
+    for (const k of ['sum.short.2', 'home.priv.t3', 'faq.data.a', 'sum.r19.what', 'sum.fd.p3', 'sum.ai.photo']) check(`${l}: ${k} names a supplement's label`, (w[k] || '').includes(LAB[l]), w[k]);
+    check(`${l}: Read my week stands in its row and in the section, with the seven days and the 25 meals`, ['sum.r20.when', 'sum.fd.p3'].every(k => (w[k] || '').includes('{{app:nu.wk}}')) && /25/.test(w['sum.r20.what']) && /25/.test(w['sum.fd.p3'] || ''));
+    check(`${l}: what stays on the phone, and the question she sends herself`, (w['sum.fd.p4'] || '').includes('{{app:nu.ask.q}}'));
+    check(`${l}: the health data name her supplements`, w['sum.hd.1'].includes(SUP[l]), w['sum.hd.1']);
+    if (p) check(`${l}/privacy.html shows it, in the app's words`, wk !== '?' && ['sum.fd.p3', 'sum.fd.p4', 'sum.r20.when'].every(k => p.includes(flat(w[k].replace(/\{\{app:([^}]+)\}\}/g, (_, x) => (AW[x] || {})[l])))) && p.includes(flat(AW['ai.r1.s'][l])));
+    check(`${l}: the front page and support say it`, [pre + 'index.html', pre + 'support.html'].every(f => flat(pageText(f)).includes(LAB[l])));
   }
 });
 
