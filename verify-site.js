@@ -499,7 +499,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.8 at the top (b82, a report of what the AI made)', /Last updated: December 26, 2026 · Version 3\.8/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.9 at the top (b83, food photos)', /Last updated: December 27, 2026 · Version 3\.9/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -533,7 +533,7 @@ SECTIONS.push(async () => {
   check('#stores: Apple\'s standard EULA linked', main.includes('href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"'));
   check('#law: the laws of Singapore', /governed by the laws of Singapore/.test(sec('law')));
   check('#ai links /privacy.html#ai', main.includes('href="/privacy.html#ai"'));
-  check('Last updated at the top: December 25, 2026 (the family circle)', /Last updated: December 25, 2026/.test(txt));
+  check('Last updated at the top: December 27, 2026 (b83, food photos)', /Last updated: December 27, 2026/.test(txt));
 });
 
 // ── §11 phones: widths, tap targets, contrast, text size, the menu, larger text
@@ -861,7 +861,7 @@ SECTIONS.push(async () => {
       for (const r of RECIPIENTS) check(`${sum}: names ${r}`, t.includes(r));
       const box = between(h, /<div class="card sage applies"[\s\S]*?<\/div>/);
       check(`${sum}: the box links the English policy and the terms`, box.includes('href="/privacy.html"') && box.includes('href="/terms.html"'));
-      check(`${sum}: eighteen rows: the English table's, the circle's five in three, the report of the AI, + the support form`, (h.match(/<tr><td/g) || []).length === 18);
+      check(`${sum}: twenty rows: the English table's, the circle's five in three, the report of the AI, food's two, + the support form`, (h.match(/<tr><td/g) || []).length === 20);
       check(`${sum}: Roman Franta and Singapore`, t.includes('Roman Franta') && /Singap|Сингап|สิงคโปร์|新加坡/.test(t));
       for (const id of ['who', 'short', 'leaves', 'choices', 'health-data']) check(`${sum}: #${id}`, h.includes(`id="${id}"`));
     }
@@ -1338,7 +1338,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.8`, flat(h).includes('3.8'));
+    check(`${f}: version 3.9`, flat(h).includes('3.9'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1366,8 +1366,8 @@ SECTIONS.push(async () => {
   const P = pageText('privacy.html'), main = flat(between(P, /<main[\s\S]*?<\/main>/)), leaves = flat(secOf(P, 'leaves')), labels = flat(secOf(P, 'labels'));
   check('privacy: no Pro anywhere', !/\bPro\b/.test(main), (main.match(/.{40}\bPro\b.{40}/) || [''])[0]);
   check('privacy: no "allowance" or "credits" (they are points now)', !/allowance|credits/i.test(main));
-  check('#labels: Photos or Videos — the portrait photo, sent once to be described, no copy kept', /Photos or Videos — a photo you choose for your portrait, sent once to be described; Bloom keeps no copy/.test(labels));
-  check('#labels: Product Interaction — the points she spends, with her app ID on Bloom\'s server', /Product Interaction — the points you spend on calls, answers and portraits, kept with your app ID on Bloom's server/.test(labels));
+  check('#labels: Photos or Videos — the portrait photo and a photo of food, no copy kept', /Photos or Videos — a photo you choose for your portrait, sent once to be described, and a photo of food, a label, a menu or a receipt, sent to be read; Bloom keeps no copy of either/.test(labels));
+  check('#labels: Product Interaction — the points she spends, with her app ID on Bloom\'s server', /Product Interaction — the points you spend on calls, answers, portraits and food photos, kept with your app ID on Bloom's server/.test(labels));
   check('#labels: Purchase History — the points packs she bought', /Purchase History — the points packs you bought/.test(labels));
   check('#leaves: the points ledger — amounts, kinds, times, no names, nothing she said', /every change to your points/i.test(leaves) && /no names/i.test(leaves) && /nothing you said/.test(leaves) && /call's seconds/.test(leaves));
   check('#leaves: the once-per-phone check (DeviceCheck, Play Integrity, only a fingerprint of the token kept)', /DeviceCheck/.test(leaves) && /Play Integrity/.test(leaves) && /SHA-256/.test(leaves) && /once per phone/.test(leaves));
@@ -1492,7 +1492,7 @@ SECTIONS.push(async () => {
   check(`#own-backup: ${restore || 'Restore my Bloom'} on a new phone`, !!restore && own.includes(restore));
   check('#own-backup: turning it off, and Delete all my data, delete it', own.includes('Turning the backup off deletes the copy') && own.includes('Delete all my data deletes it too'));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
-  check('#leaves: nineteen rows (the family circle’s five and the report of the AI added)', rows.length === 19, String(rows.length));
+  check('#leaves: twenty-one rows (the family circle’s five, the report of the AI and food’s two added)', rows.length === 21, String(rows.length));
   const mem = rows.findIndex(r => r.startsWith('A copy of what Bloom remembers')), hers = mem >= 0 ? rows[mem + 1] || '' : '';
   check("#leaves: her backup's row right after the memory backup's — her own account, never Bloom's server", hers.startsWith('A locked copy of your Bloom') && !!drive && hers.includes(drive) && hers.includes(icloud) && hers.includes("Bloom's server never receives it"), hers);
   const phone = sec('phone'), rm = phone.split(/(?<=\.)\s+/).filter(s => /remove the app/.test(s));
@@ -1574,7 +1574,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 26, 2026 · Version 3.8', /Last updated: December 26, 2026 · Version 3\.8/.test(all));
+  check('privacy: Last updated: December 27, 2026 · Version 3.9', /Last updated: December 27, 2026 · Version 3\.9/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1582,11 +1582,11 @@ SECTIONS.push(async () => {
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '26. prosince 2026', ru: '26 декабря 2026', th: '26 ธันวาคม 2569', zh: '2026年12月26日' };
+  const DATE = { cs: '27. prosince 2026', ru: '27 декабря 2026', th: '27 ธันวาคม 2569', zh: '2026年12月27日' };
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.8, ${DATE[l]}`, (w['sum.version'] || '').includes('3.8') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.9, ${DATE[l]}`, (w['sum.version'] || '').includes('3.9') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1606,7 +1606,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.8 of December 26, 2026', (en['sum.version'] || '').includes('3.8') && en['sum.version'].includes('December 26, 2026'));
+  check('en: sum.version is 3.9 of December 27, 2026', (en['sum.version'] || '').includes('3.9') && en['sum.version'].includes('December 27, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1658,10 +1658,10 @@ SECTIONS.push(async () => {
   const ai = secOf(pageText('privacy.html'), 'ai'), t = flat(ai);
   check('en #ai: Anthropic\'s item says Opus 5.6 is kept at least 30 days, in the words Roman approved', t.includes(WORDS), (t.match(/Anthropic deletes API[^(]*/) || [''])[0]);
   check('en #ai: "within 30 days … longer only where needed" (before Opus 5.6) is gone', !/within 30 days, and keeps them longer/.test(t));
-  // in every language: the model, "at least 30 days", its automated safety systems, checked again on December 22
-  const SAY = { en: ['at least 30 days', 'automated safety systems', 'December 22, 2026', 'within 30 days'], cs: ['nejméně 30 dní', 'automatické bezpečnostní systémy', '22. prosince 2026', 'do 30 dnů'],
-    ru: ['не менее 30 дней', 'автоматические системы безопасности', '22 декабря 2026', 'в течение 30 дней'], th: ['อย่างน้อย 30 วัน', 'ระบบความปลอดภัยอัตโนมัติ', '22 ธันวาคม 2569', 'ภายใน 30 วัน'],
-    zh: ['至少保存 30 天', '自动安全系统', '2026年12月22日', '30 天内'] };
+  // in every language: the model, "at least 30 days", its automated safety systems, checked again on December 27 (b83)
+  const SAY = { en: ['at least 30 days', 'automated safety systems', 'December 27, 2026', 'within 30 days'], cs: ['nejméně 30 dní', 'automatické bezpečnostní systémy', '27. prosince 2026', 'do 30 dnů'],
+    ru: ['не менее 30 дней', 'автоматические системы безопасности', '27 декабря 2026', 'в течение 30 дней'], th: ['อย่างน้อย 30 วัน', 'ระบบความปลอดภัยอัตโนมัติ', '27 ธันวาคม 2569', 'ภายใน 30 วัน'],
+    zh: ['至少保存 30 天', '自动安全系统', '2026年12月27日', '30 天内'] };
   const FIXED = { en: 'on a fixed schedule', cs: 'v pevné lhůtě', ru: 'в установленный срок', th: 'ตามกำหนดเวลาที่แน่นอน', zh: '按固定期限' };
   for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
     const f = l === 'en' ? 'privacy.html' : `${l}/privacy.html`, h = secOf(pageText(f), 'ai'), x = flat(h), w = JSON.parse(read(`src/i18n/${l}.json`))['sum.ai.protect'] || '';
@@ -1892,6 +1892,35 @@ SECTIONS.push(async () => {
     check(`${l}: the app's own words about its server say 90 days`, AW['ai.r4.s'][l].includes('90'));
     if (p) check(`${l}/privacy.html shows the row and the app's words`, [w['sum.r18.what'], w['sum.r18.who'], AW['ai.r4.s'][l]].every(x => x && p.includes(flat(x))));
     check(`${l} support: the answer`, flat(pageText(l === 'en' ? 'support.html' : `${l}/support.html`)).includes(Q[l]));
+  }
+});
+
+// ── §33 b83: the food camera — what a photo of food sends, what is kept and where (privacy 3.9; Bloom-app worker/src/food.js, www/js/foodcam-ui.js)
+SECTIONS.push(async () => {
+  if (!section(33, 'b83 — food photos and her kitchen (privacy 3.9)')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), h = pageText('privacy.html'), secOf = (id, x = h) => between(x, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)), sec = id => flat(secOf(id));
+  const rows = [...secOf('leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1])), row = x => rows.find(r => r.startsWith(x)) || '', has = (what, t, L) => { for (const x of L) check(`${what}: ${x}`, t.includes(x), t.slice(0, 400)); };
+  has("#leaves, a food photo's row", row('A photo of food'), ["a baby's plate", 'your fridge', 'a food label', 'a menu', 'a receipt', 'up to three', 'your language', 'your chapter', "baby's age in months", 'after you have allowed food photos', 'Anthropic', 'keeps no copy of the photo or of what was read in it']);
+  has("#leaves, the cooking row", row('What you ask about cooking'), ["your kitchen's list", "what you don't eat", 'for how many people', "a dish's name", 'the words of a meal', "baby's age in months", 'Anthropic', 'keeps no copy']);
+  check('#leaves: the rows that go to AI companies stand first, six of them, and are counted right', sec('leaves').includes('The first six rows go to AI companies') && rows.slice(1, 7).every(r => /Anthropic|OpenAI/.test(r)) && rows[5].startsWith('A photo of food') && rows[6].startsWith('What you ask about cooking'), rows.slice(1, 8).map(r => r.slice(0, 40)).join(' | '));
+  check("#leaves: a question carries her kitchen's lists and calories, a call the same lists", /your kitchen's lists/.test(row('Your question, or what you say to log')) && /calories/.test(row('Your question, or what you say to log')) && /the same logs, lists and memory/.test(row("Your voice and Bloom's")));
+  has('#leaves, the points row', row('Every change to your points'), ['a photo read', 'short fingerprint', 'Neither the photo nor your words stand in it']);
+  has('#food', sec('food'), ['smaller', 'without the place and time', 'Everything you can see in the photo goes along', 'the same photo can be sent again', 'keeps neither the photo nor what was read in it', 'for a day', 'in your own backup', 'never a name', 'within 30 days', 'Hide calories', "the photo doesn't go with it"]);
+  check('#food says nowhere that a photo goes only once (it can be asked again)', !/\bonce\b/.test(sec('food')) && !/\bonce\b/.test(row('A photo of food')));
+  check('#phone, #labels, #purchases, #health-data speak of it', /photo of food/.test(sec('phone')) && /a photo of food/.test(sec('labels')) && /food photos/.test(sec('purchases')) && /what you don't eat/.test(sec('health-data')));
+  check('#ai: the camera is asked for too, and food photos are not read by Opus 5.6', /the food camera, if you have not allowed it yet/.test(sec('ai')) && /not read by Claude Opus 5\.6/.test(sec('ai')));
+  check('terms: what uses points, and calories are a guess', /food photos and ideas to cook/.test(flat(pageText('terms.html'))) && /calories[^.]*guess/i.test(flat(pageText('terms.html'))) && /allergen/.test(flat(pageText('terms.html'))));
+  const AW = JSON.parse(read('src/app-words.json'));
+  const KIT = { en: "your kitchen's lists", cs: 'seznamy z tvé kuchyně', ru: 'списки твоей кухни', th: 'รายการในครัว', zh: '你厨房的清单' };
+  const LOOK = { en: 'let Bloom look at your food', cs: 'aby se Bloom podívala na jídlo', ru: 'чтобы Bloom посмотрела на твою еду', th: 'ให้ Bloom ดูอาหารของคุณ', zh: '让她看看你的食物' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), pre = l === 'en' ? '' : l + '/', p = l === 'en' ? null : flat(pageText(`${l}/privacy.html`));
+    check(`${l}: both rows have four cells, and the section its words`, ['r19', 'r20'].every(r => ['what', 'when', 'who', 'long'].every(k => (w[`sum.${r}.${k}`] || '').trim())) && ['h', 'p1', 'p2'].every(k => (w[`sum.fd.${k}`] || '').trim()));
+    check(`${l}: the app's own sentences are b83's`, AW['ai.r1.s'][l].includes(KIT[l]) && !!(AW['fc.cam'] || {})[l]);
+    check(`${l}: a question and the health data name her kitchen's lists`, ['sum.r1.what', 'sum.hd.1', 'sum.fd.p2'].every(k => w[k].includes(KIT[l])), w['sum.hd.1']);
+    for (const k of ['sum.short.2', 'home.priv.t3', 'faq.data.a']) check(`${l}: ${k} — a photo leaves for this too`, w[k].includes(LOOK[l]), w[k]);
+    if (p) check(`${l}/privacy.html shows the rows, the section and the app's words`, [w['sum.r19.what'], w['sum.r20.what'], w['sum.fd.h'], w['sum.fd.p1'], w['sum.fd.p2'], AW['ai.r1.s'][l]].every(x => x && p.includes(flat(x))) && pageText(`${l}/privacy.html`).includes('id="food"'));
+    check(`${l}: the front page and support say it`, flat(pageText(pre + 'index.html')).includes(LOOK[l]) && flat(pageText(pre + 'support.html')).includes(LOOK[l]));
   }
 });
 
