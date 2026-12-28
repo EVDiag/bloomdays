@@ -499,7 +499,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.10 at the top (b84, supplements and Read my week)', /Last updated: December 27, 2026 · Version 3\.10/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.11 at the top (b86, weight from a scale)', /Last updated: December 28, 2026 · Version 3\.11/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -508,7 +508,7 @@ SECTIONS.push(async () => {
   check('#leaves: voices recognised by name through Anthropic', /recogni[sz]e/.test(leaves));
   check('#leaves: dictation by Apple\'s or Google\'s speech recognition', /speech recognition/i.test(leaves));
   check('#leaves: counters by IP address to limit abuse', /limit abuse/.test(leaves));
-  check('privacy: no Health Connect (Bloom never read it: no plugin was ever in a build; its page is out since b77)', !/Health Connect/.test(txt));
+  check('privacy: Health Connect stands only in the section on her scale (b86; no build before it reads it)', !/Health Connect/.test(txt.replace(sec('scale'), '')) && /Health Connect/.test(sec('scale')));
   const hd = sec('health-data');
   for (const w of ['sex', 'temperature', 'ovulation test', 'medicines', 'pregnancy loss', 'due date']) check(`#health-data names ${w}`, hd.includes(w));
   check('#backup: facts, past moments and open threads — not the notes', /past moments/.test(sec('backup')) && /never your logs, your chats or the dated conversation notes/.test(sec('backup')) && (sec('backup').match(/notes/g) || []).length === 1);
@@ -840,7 +840,7 @@ SECTIONS.push(async () => {
       check(`${f}: <html lang="${B.HTML_LANG[l]}">`, h.includes(`<html lang="${B.HTML_LANG[l]}">`));
       check(`${f}: og:locale ${B.OG_LOCALE[l]}`, h.includes(`<meta property="og:locale" content="${B.OG_LOCALE[l]}">`));
       for (const w of [...BAN.all, ...BAN[l]]) check(`${f}: no "${w}"`, !hl.includes(w));
-      check(`${f}: no price`, !/[$€£¥฿₽]|\bkč\b|\busd\b|\beur\b|\d+[.,]\d\d\b/i.test(t.replace(/3\.\d\d(?!\d)/, '')));   // 3.10 is the policy's version
+      check(`${f}: no price`, !/[$€£¥฿₽]|\bkč\b|\busd\b|\beur\b|\d+[.,]\d\d\b/i.test(t.replace(/3\.\d\d(?!\d)/, '')));   // 3.11 is the policy's version
       for (const k of ['foot.warn']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{${k}}}`, l, {}))));
       if (!f.endsWith('privacy.html')) for (const k of ['warn.general']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{${k}}}`, l, {}))));
       if (f.endsWith('index.html')) for (const k of ['warn.askDoctor', 'warn.emergency', 'ask.flow']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{{${k}}}}`, l, {}))));
@@ -1338,7 +1338,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.10`, flat(h).includes('3.10'));
+    check(`${f}: version 3.11`, flat(h).includes('3.11'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1496,7 +1496,7 @@ SECTIONS.push(async () => {
   const mem = rows.findIndex(r => r.startsWith('A copy of what Bloom remembers')), hers = mem >= 0 ? rows[mem + 1] || '' : '';
   check("#leaves: her backup's row right after the memory backup's — her own account, never Bloom's server", hers.startsWith('A locked copy of your Bloom') && !!drive && hers.includes(drive) && hers.includes(icloud) && hers.includes("Bloom's server never receives it"), hers);
   const phone = sec('phone'), rm = phone.split(/(?<=\.)\s+/).filter(s => /remove the app/.test(s));
-  check('#phone: with her backup on, a locked copy of it all but the voices also goes to her own Drive or iCloud', !!drive && phone.includes(`a locked copy of all of it except the voices also goes to your own ${drive} or ${icloud}`));
+  check('#phone: with her backup on, a locked copy of it all but the voices also goes to her own Drive or iCloud', !!drive && phone.includes(`a locked copy of all of it except the voices (and, on an iPhone, the weights from your scale) also goes to your own ${drive} or ${icloud}`));
   const sn = phone.split(/(?<=\.)\s+/), iv = sn.findIndex(x => x.startsWith('So are the voices'));
   check('#phone: "So are the voices…" still follows "stored on your phone only" (her backup comes after, without the voices)', iv > 0 && sn[iv - 1].includes('is stored on your phone only'), sn[iv - 1] || 'no "So are the voices"');
   const only = all.split(/(?<=\.)\s+/).filter(x => /(stored|lives|kept|stays) on your phone only|only on your phone/.test(x));
@@ -1547,7 +1547,7 @@ SECTIONS.push(async () => {
       const sshort = ssec('short');
       check(`${f}: the short version names both backups apart`, both(sshort) && MEMBK[l].test(sshort), sshort.slice(0, 200));
       const lis = (secOf(sh, 'choices').match(/<li>/g) || []).length;
-      check(`${f}: your choices — ten, with turning her backup off and the circle`, lis === 10, String(lis));
+      check(`${f}: your choices — eleven, with turning her backup off, the circle and the scale`, lis === 11, String(lis));
       check(`${l}: sum.choices.delete deletes her backup too`, HERS[l].test(w['sum.choices.delete'] || ''));
       for (const k of ['sum.choices.forget', 'sum.choices.write', 'sum.r5.long']) check(`${l}: ${k} names the memory backup`, MEMBK[l].test(w[k] || ''), w[k]);
     }
@@ -1574,7 +1574,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 27, 2026 · Version 3.10', /Last updated: December 27, 2026 · Version 3\.10/.test(all));
+  check('privacy: Last updated: December 28, 2026 · Version 3.11', /Last updated: December 28, 2026 · Version 3\.11/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1582,11 +1582,11 @@ SECTIONS.push(async () => {
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '27. prosince 2026', ru: '27 декабря 2026', th: '27 ธันวาคม 2569', zh: '2026年12月27日' };
+  const DATE = { cs: '28. prosince 2026', ru: '28 декабря 2026', th: '28 ธันวาคม 2569', zh: '2026年12月28日' };
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.10, ${DATE[l]}`, (w['sum.version'] || '').includes('3.10') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.11, ${DATE[l]}`, (w['sum.version'] || '').includes('3.11') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1606,7 +1606,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.10 of December 27, 2026', (en['sum.version'] || '').includes('3.10') && en['sum.version'].includes('December 27, 2026'));
+  check('en: sum.version is 3.11 of December 28, 2026', (en['sum.version'] || '').includes('3.11') && en['sum.version'].includes('December 28, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1950,6 +1950,32 @@ SECTIONS.push(async () => {
     check(`${l}: the health data name her supplements`, w['sum.hd.1'].includes(SUP[l]), w['sum.hd.1']);
     if (p) check(`${l}/privacy.html shows it, in the app's words`, wk !== '?' && ['sum.fd.p3', 'sum.fd.p4', 'sum.r20.when'].every(k => p.includes(flat(w[k].replace(/\{\{app:([^}]+)\}\}/g, (_, x) => (AW[x] || {})[l])))) && p.includes(flat(AW['ai.r1.s'][l])));
     check(`${l}: the front page and support say it`, [pre + 'index.html', pre + 'support.html'].every(f => flat(pageText(f)).includes(LAB[l])));
+  }
+});
+
+// ── §35 b86: her weight from her smart scale — what is read, where it stays, what never has it (privacy 3.11; Bloom-app www/js/scale.js, backup.js, days.js)
+SECTIONS.push(async () => {
+  if (!section(35, 'b86 — her weight from her scale (privacy 3.11)')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), h = pageText('privacy.html'), secOf = id => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)), sec = id => flat(secOf(id));
+  const rows = [...secOf('leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1])), row = x => rows.find(r => r.startsWith(x)) || '', has = (what, t, L) => { for (const x of L) check(`${what}: ${x}`, t.includes(x), t.slice(0, 400)); };
+  has('#scale', sec('scale'), ['only if you connect it', 'Apple Health', 'Health Connect', 'Weight from my scale', 'only your weight', 'the name of the app', 'only while you have Bloom open', 'writes nothing back', 'never go to', "Bloom's server", 'to an AI', 'to your family circle', 'left out of', 'in your own locked backup', "own backup of the whole phone", 'only the numbers you typed', 'Health summary', 'Delete all my data', 'until you delete it']);
+  check('#scale stands after the backup and never says that no backup has them', h.indexOf('id="own-backup"') < h.indexOf('id="scale"') && h.indexOf('id="scale"') < h.indexOf('id="circle"') && !/(no|any) backup at all/.test(sec('scale')));
+  has('#leaves, the question', row('Your question'), ['without the weights that came from your scale']);
+  has('#leaves, the locked copy', row('A locked copy of your Bloom'), ['on an iPhone', 'the weights that came from your scale']);
+  has('#phone', sec('phone'), ['your weight', 'from your scale']);
+  has('#own-backup', sec('own-backup'), ['On an iPhone', 'the weights that came from your scale']);
+  has('#choices', sec('choices'), ['Disconnect your scale', 'Weight from my scale']);
+  has('#health-data', sec('health-data'), ['the weights from your scale stay on your phone']);
+  const AW = JSON.parse(read('src/app-words.json'));
+  const TYPED = { en: 'only the numbers you typed', cs: 'jen čísla, která jsi napsala sama', ru: 'только числа, которые ты ввела сама', th: 'เฉพาะตัวเลขที่คุณพิมพ์เอง', zh: '只有你自己输入的数字' };
+  const SCALE = { en: 'your scale', cs: 'tvojí osobní váhy', ru: 'твоих весов', th: 'เครื่องชั่ง', zh: '体重秤' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), p = l === 'en' ? null : pageText(`${l}/privacy.html`), sc = p && flat(between(p, /<section[^>]*id="scale"[\s\S]*?<\/section>/)), a = k => (AW[k] || {})[l] || '?';
+    check(`${l}: the section names both stores and the switch`, ['{{app:sc.me}}', '{{app:sc.app.ios}}', '{{app:sc.app.android}}'].every(x => (w['sum.sc.p1'] || '').includes(x)));
+    check(`${l}: only the numbers she typed go with a question`, (w['sum.sc.p2'] || '').includes(TYPED[l]));
+    check(`${l}: both backups are told apart`, (w['sum.sc.p2'] || '').includes('{{app:bk.where.icloud}}') && (w['sum.sc.p2'] || '').includes('{{app:bk.where.drive}}'));
+    for (const k of ['sum.r1.what', 'sum.r14.what', 'sum.bk.p2', 'sum.hd.1', 'sum.sc.h', 'sum.choices.sc']) check(`${l}: ${k} speaks of the scale`, (w[k] || '').includes(SCALE[l]), w[k]);
+    if (p) check(`${l}/privacy.html shows it, in the app's words`, ['sc.me', 'sc.app.ios', 'sc.app.android'].every(k => a(k) !== '?' && sc.includes(a(k))) && flat(between(p, /<section[^>]*id="choices"[\s\S]*?<\/section>/)).includes(a('sc.me')), sc);
   }
 });
 

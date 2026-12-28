@@ -845,5 +845,26 @@
     "ru": "Чего мне есть больше?",
     "th": "ฉันควรกินอะไรเพิ่ม",
     "zh": "我应该多吃些什么？"
+  },
+  "sc.me": {
+    "en": "Weight from my scale",
+    "cs": "Hmotnost z mojí osobní váhy",
+    "ru": "Вес с моих весов",
+    "th": "น้ำหนักจากเครื่องชั่งของฉัน",
+    "zh": "来自体重秤的体重"
+  },
+  "sc.app.ios": {
+    "en": "Apple Health",
+    "cs": "Apple Zdraví",
+    "ru": "Apple Здоровье",
+    "th": "แอปสุขภาพของ Apple",
+    "zh": "Apple 健康"
+  },
+  "sc.app.android": {
+    "en": "Health Connect",
+    "cs": "Health Connect",
+    "ru": "Health Connect",
+    "th": "Health Connect",
+    "zh": "Health Connect"
   }
 }
