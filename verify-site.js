@@ -499,7 +499,7 @@ SECTIONS.push(async () => {
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.11 at the top (b86, weight from a scale)', /Last updated: December 28, 2026 · Version 3\.11/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check('Last updated and Version 3.12 at the top (b82, the words of the version for Google Play)', /Last updated: December 29, 2026 · Version 3\.12/.test(between(main, /<section[\s\S]*?<\/section>/)));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -840,7 +840,7 @@ SECTIONS.push(async () => {
       check(`${f}: <html lang="${B.HTML_LANG[l]}">`, h.includes(`<html lang="${B.HTML_LANG[l]}">`));
       check(`${f}: og:locale ${B.OG_LOCALE[l]}`, h.includes(`<meta property="og:locale" content="${B.OG_LOCALE[l]}">`));
       for (const w of [...BAN.all, ...BAN[l]]) check(`${f}: no "${w}"`, !hl.includes(w));
-      check(`${f}: no price`, !/[$€£¥฿₽]|\bkč\b|\busd\b|\beur\b|\d+[.,]\d\d\b/i.test(t.replace(/3\.\d\d(?!\d)/, '')));   // 3.11 is the policy's version
+      check(`${f}: no price`, !/[$€£¥฿₽]|\bkč\b|\busd\b|\beur\b|\d+[.,]\d\d\b/i.test(t.replace(/3\.\d\d(?!\d)/, '')));   // 3.12 is the policy's version
       for (const k of ['foot.warn']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{${k}}}`, l, {}))));
       if (!f.endsWith('privacy.html')) for (const k of ['warn.general']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{${k}}}`, l, {}))));
       if (f.endsWith('index.html')) for (const k of ['warn.askDoctor', 'warn.emergency', 'ask.flow']) check(`${f}: says ${k}`, t.includes(plain(B.expand(`{{{${k}}}}`, l, {}))));
@@ -1338,7 +1338,7 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.11`, flat(h).includes('3.11'));
+    check(`${f}: version 3.12`, flat(h).includes('3.12'));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
@@ -1574,7 +1574,7 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 28, 2026 · Version 3.11', /Last updated: December 28, 2026 · Version 3\.11/.test(all));
+  check('privacy: Last updated: December 29, 2026 · Version 3.12', /Last updated: December 29, 2026 · Version 3\.12/.test(all));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
   const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
@@ -1582,11 +1582,11 @@ SECTIONS.push(async () => {
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '28. prosince 2026', ru: '28 декабря 2026', th: '28 ธันวาคม 2569', zh: '2026年12月28日' };
+  const DATE = { cs: '29. prosince 2026', ru: '29 декабря 2026', th: '29 ธันวาคม 2569', zh: '2026年12月29日' };
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.11, ${DATE[l]}`, (w['sum.version'] || '').includes('3.11') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of 3.12, ${DATE[l]}`, (w['sum.version'] || '').includes('3.12') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1606,7 +1606,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.11 of December 28, 2026', (en['sum.version'] || '').includes('3.11') && en['sum.version'].includes('December 28, 2026'));
+  check('en: sum.version is 3.12 of December 29, 2026', (en['sum.version'] || '').includes('3.12') && en['sum.version'].includes('December 29, 2026'));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1934,7 +1934,7 @@ SECTIONS.push(async () => {
   has('#leaves, points and reports', row('Every change to your points') + row("Something Bloom's AI wrote"), ["your week's meals read", "on a supplement's label", 'in your meals']);
   has('#food', sec('food'), ['Photo of the label', "a medicine's active substance", 'the photo has still been sent', 'Read my week', '25 at most', 'the foods and weights kept from it', 'not the day, the time, your name or your supplements', 'iron, folate, calcium, protein and fibre', "Bloom's server keeps nothing of it", 'worked out on your phone, without any AI', 'only where you send or print it', 'What should I eat more of?', 'only when you send it', 'their names and the times you ticked them']);
   check('#food says nowhere that a photo goes only once', !/\bonce\b/.test(sec('food')));
-  check('#phone, #ai, #labels, #purchases, #health-data speak of it', /what is in your supplements/.test(sec('phone')) && /supplement's label/.test(sec('ai')) && /words of your meals/.test(sec('ai')) && /supplement's label/.test(sec('labels')) && /supplement's label/.test(sec('purchases')) && /medicines and supplements you track/.test(sec('health-data')));
+  check('#phone, #ai, #labels, #purchases, #health-data speak of it', /what is in your supplements/.test(sec('phone')) && /supplement's label/.test(sec('ai')) && /words of your meals/.test(sec('ai')) && /supplement's label/.test(sec('labels')) && /supplement's label/.test(sec('purchases')) && /supplements and daily reminders you keep and, on an iPhone, the medicines you track/.test(sec('health-data')));
   const T = flat(pageText('terms.html'));
   has('terms', T, ["a supplement's label", 'iron', 'guess', 'the pack']);
   const AW = JSON.parse(read('src/app-words.json'));
@@ -1976,6 +1976,24 @@ SECTIONS.push(async () => {
     check(`${l}: both backups are told apart`, (w['sum.sc.p2'] || '').includes('{{app:bk.where.icloud}}') && (w['sum.sc.p2'] || '').includes('{{app:bk.where.drive}}'));
     for (const k of ['sum.r1.what', 'sum.r14.what', 'sum.bk.p2', 'sum.hd.1', 'sum.sc.h', 'sum.choices.sc']) check(`${l}: ${k} speaks of the scale`, (w[k] || '').includes(SCALE[l]), w[k]);
     if (p) check(`${l}/privacy.html shows it, in the app's words`, ['sc.me', 'sc.app.ios', 'sc.app.android'].every(k => a(k) !== '?' && sc.includes(a(k))) && flat(between(p, /<section[^>]*id="choices"[\s\S]*?<\/section>/)).includes(a('sc.me')), sc);
+  }
+});
+
+// ── §36 b82: the version for Google Play — no medicines list, no medical appointment promised there (privacy 3.12; Bloom-app www/js/play.js)
+SECTIONS.push(async () => {
+  if (!section(36, 'b82 — what differs on phones with Google Play (privacy 3.12)')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), h = pageText('privacy.html'), sec = id => flat(between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
+  const NO = { en: 'Bloom on phones with Google Play has no list of medicines', cs: 'Na telefonech s Google Play Bloom seznam léků nemá', ru: 'На телефонах с Google Play в Bloom нет списка лекарств', th: 'Bloom ไม่มีรายการยา', zh: 'Bloom 没有药物清单' };
+  const MINE = { en: 'My summary', cs: 'Moje shrnutí', ru: 'Моя сводка', th: 'สรุปของฉัน', zh: '我的摘要' };
+  const CHECKUP = { en: /check-up/i, cs: /prohlídk/i, ru: /осмотр/i, th: /นัดตรวจ/, zh: /检查要去|产检/ };
+  check('#health-data: no medicines list there, and what an earlier version kept is said', sec('health-data').includes(NO.en) && sec('health-data').includes('stays in that list until you remove it'));
+  check('#food: a medicine\'s month is the iPhone\'s', sec('food').includes('in the versions of Bloom for iPhone that have them'));
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`));
+    check(`${l}: sum.hd.1 says it too`, (w['sum.hd.1'] || '').includes(NO[l]), w['sum.hd.1']);
+    check(`${l}: sum.fd.p4 gives the medicine\'s month to the iPhone`, (w['sum.fd.p4'] || '').includes('iPhone'));
+    for (const k of ['guide.peri.step5', 'guide.privacy.step6']) check(`${l}: ${k} names the summary as both phones do`, (w[k] || '').includes('{{app:menu.summary}}') && w[k].includes(MINE[l]), w[k]);
+    for (const k of ['guide.cycle.step6', 'guide.pregnant.step4']) check(`${l}: ${k} names no check-up`, !!w[k] && !CHECKUP[l].test(w[k]), w[k]);
   }
 });
 
