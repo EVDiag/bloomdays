@@ -42,7 +42,8 @@ const exists = f => fs.existsSync(path.join(ROOT, f));
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const noComments = html => html.replace(/<!--[\s\S]*?-->/g, '');
 // the words of a page, as the word checks read them: without comments and without the search engines' JSON-LD block (§16 reads that)
-const pageText = f => noComments(read(f)).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '');
+const noPick = html => html.replace(/<details class="nav-pick">[\s\S]*?<\/details>/g, '');   // the menu's Android or iPhone (Roman, 2026-12-29; §36 checks it)
+const pageText = f => noPick(noComments(read(f))).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '');
 // visible text, tags removed
 const textOf = html => noComments(html).replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ');
@@ -1084,7 +1085,7 @@ SECTIONS.push(async () => {
     const all = textOf(main);
     check(`${f}: no price`, !/\$|\d\s?(Kč|₽|฿|元)|[€£¥₽฿]\s?\d/.test(all), (all.match(/.{0,30}(\$|Kč|₽|฿|元).{0,30}/) || [''])[0]);
     check(`${f}: no credits`, !GUIDE_CREDITS[l].test(all), (all.match(new RegExp('.{0,30}' + GUIDE_CREDITS[l].source + '.{0,30}', 'i')) || [''])[0]);
-    for (const w of ['android', 'андроид', 'แอนดรอยด์', '安卓', 'coming soon', 'evdiag', 'mama']) check(`${f}: no "${w}"`, !h.toLowerCase().includes(w));
+    for (const w of ['android', 'андроид', 'แอนดรอยด์', '安卓', 'coming soon', 'evdiag', 'mama']) check(`${f}: no "${w}"`, !noPick(h).toLowerCase().includes(w));
   }
   // every app word the guide names was walked in the app (Bloom-app/tools/site/guide-walk.js), where that tool is at hand
   const gw = process.env.GUIDE_WALK || path.join(ROOT, '..', 'Bloom-app', 'tools', 'site', 'guide-walk.js');
@@ -1130,7 +1131,8 @@ SECTIONS.push(async () => {
   check('404.html: the footer links the guide', nf.includes('href="/guide.html"'));
   // the English pages: what 6fdd640 served, plus only the allowed additions
   const { spawnSync } = require('node:child_process');
-  const allowed = html => html.replace(/\n\s*<a class="howto" href="[^"]*">[^<]*<\/a>/g, '')
+  const allowed = html => html.replace(/<details class="nav-pick">[\s\S]*?<\/details>/g, '<a href="/privacy.html">Privacy</a>')   // the menu's Android or iPhone: §36
+    .replace(/\n\s*<a class="howto" href="[^"]*">[^<]*<\/a>/g, '')
     .replace(/\n\s*<p class="get-new">[\s\S]*?<\/p>/g, '').replace(/\n\s*<p class="fine guide-line">[\s\S]*?<\/p>/g, '').replace(/ <a class="faq-guide" href="[^"]*">[^<]*<\/a>/g, '')
     .replace(/ · <a href="\/guide\.html">[^<]*<\/a>/g, '').replace(/<meta name="apple-itunes-app" content="[^"]*">\n/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/g, '')
     .replace(/<aside class="device-note"[^>]*>[\s\S]*?<\/aside>\n/g, '').replace(/,"warn\.device\.[tp]":"(?:[^"\\]|\\.)*"/g, '');   // the notice under the header and its words (b78): §29 checks them
@@ -1169,8 +1171,8 @@ SECTIONS.push(async () => {
   check('sitemap.xml exists', !!sm);
   check('sitemap.xml: the sitemap and xhtml namespaces', sm.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') && sm.trimEnd().endsWith('</urlset>'));
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => ({ loc: (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1], alts: [...m[1].matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(a => a[1] + '=' + a[2]) }));
-  const pages = B.LANGS.flatMap(l => B.pagesFor(l)).filter(f => !f.endsWith('404.html') && f !== 'c/index.html');
-  check('sitemap.xml: 21 addresses, one per page but 404 and the family link', urls.length === 21 && pages.length === 21, `${urls.length} / ${pages.length}`);
+  const pages = B.LANGS.flatMap(l => [...B.pagesFor(l), ...B.androidPagesFor(l)]).filter(f => !f.endsWith('404.html') && f !== 'c/index.html');
+  check('sitemap.xml: 31 addresses, one per page but 404 and the family link', urls.length === 31 && pages.length === 31, `${urls.length} / ${pages.length}`);
   check('sitemap.xml: no 404, no family link', !/404|\/c\//.test(sm));
   for (const f of pages) {
     const h = read(f), canon = (h.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
@@ -1977,6 +1979,58 @@ SECTIONS.push(async () => {
     for (const k of ['sum.r1.what', 'sum.r14.what', 'sum.bk.p2', 'sum.hd.1', 'sum.sc.h', 'sum.choices.sc']) check(`${l}: ${k} speaks of the scale`, (w[k] || '').includes(SCALE[l]), w[k]);
     if (p) check(`${l}/privacy.html shows it, in the app's words`, ['sc.me', 'sc.app.ios', 'sc.app.android'].every(k => a(k) !== '?' && sc.includes(a(k))) && flat(between(p, /<section[^>]*id="choices"[\s\S]*?<\/section>/)).includes(a('sc.me')), sc);
   }
+});
+
+// ── §36 Android's own privacy page and guide (Roman, 2026-12-29: "two separate pages … the link in the store must be purely for andorid"; "we make the
+// android page only, the iOS we leave as it is"): Google Play links to /privacy-android.html and its #delete; the menu lets her pick; an Android phone
+// that opens /privacy.html (as Bloom's own link does) goes on to Android's page. What the pages say of Bloom on Android: Bloom-app www/js/play.js.
+SECTIONS.push(async () => {
+  if (!section(36, "Android's own pages and the menu's choice")) return;
+  const B = require(path.join(ROOT, 'build.js')), flat = h => textOf(h).replace(/\s+/g, ' ').trim(), LL = ['en', 'cs', 'ru', 'th', 'zh'];
+  const OTHER = /iphone|\bios\b|apple|icloud|app store|keychain|klíčen|связк|钥匙串|devicecheck|\[\[|\|\|/i;   // nothing of the other phone, no marker of the builder
+  const GONE = { en: /check-up|health summary|\bsex\b|your medicines|\bpill\b|medication|prescription/i, cs: /prohlídk|zdravotní přehled|\bsex\b|tvoje léky|léky a|pilulk/i, ru: /(?<![а-яё])осмотр|сводка о здоровье|(?<![а-яё])секс(?![а-яё])|лекарства и|приёмы у врача|таблетк/i,
+    th: /นัดตรวจ|สรุปสุขภาพ|ยาและ|ยาคุม/, zh: /检查要去|产检|健康摘要|性生活|药物和|避孕药/ };
+  const SUM = { en: 'My summary', cs: 'Moje shrnutí', ru: 'Моя сводка', th: 'สรุปของฉัน', zh: '我的摘要' };
+  const NAV = { en: ['', 'Privacy'], cs: ['/cs', 'Soukromí'], ru: ['/ru', 'Приватность'], th: ['/th', 'ความเป็นส่วนตัว'], zh: ['/zh', '隐私'] };
+  for (const l of LL) {
+    const [root, word] = NAV[l], own = JSON.parse(read(`src/i18n/android/${l}.json`)), w = JSON.parse(read(`src/i18n/${l}.json`));
+    check(`${l}: Android's words replace words that exist, and differ`, Object.keys(own).every(k => typeof w[k] === 'string' && w[k] !== own[k]), Object.keys(own).filter(k => w[k] === own[k] || !w[k]).join(' '));
+    for (const f of B.androidPagesFor(l)) {
+      const h = read(f), page = f.split('/').pop(), base = f.replace('-android', ''), t = flat(h);
+      check(`${f}: names no iPhone and nothing of Apple's`, !OTHER.test(h.replace(/<link rel="apple-touch-icon"[^>]*>/, '')), (h.replace(/<link rel="apple-touch-icon"[^>]*>/, '').match(new RegExp('.{0,60}(?:' + OTHER.source + ').{0,40}', 'i')) || [''])[0]);
+      check(`${f}: nothing Bloom on Android doesn't have`, !GONE[l].test(t), (t.match(new RegExp('.{0,60}(?:' + GONE[l].source + ').{0,40}', 'i')) || [''])[0]);
+      check(`${f}: says Android in its title and its first heading`, /<title>[^<]*Android[^<]*<\/title>/.test(h) && /<h1>[^<]*Android[^<]*<\/h1>/.test(h));
+      check(`${f}: no app banner of the App Store`, !/apple-itunes-app/.test(h));
+      check(`${f}: canonical and html lang`, h.includes(`<link rel="canonical" href="https://bloomdays.family/${f}">`) && h.includes(`<html lang="${B.HTML_LANG[l]}">`));
+      check(`${f}: the menu has one Privacy, Android's`, h.includes(`<a href="${root}/privacy-android.html"${page === 'privacy-android.html' ? ' aria-current="page"' : ''}>${word}</a>`) && !/nav-pick/.test(h));
+      const ids = [...idsOf(read(base))].sort().join(' ');
+      check(`${f}: every part ${base} has, by the same name`, [...idsOf(h)].sort().join(' ') === ids);
+      for (const r of refsOf(h)) {
+        const u = r.url; if (!u || u.startsWith('mailto:') || isExternal(u)) continue;
+        const [p, frag] = u.split('#'), target = p ? resolveFile(ROOT, p) : path.join(ROOT, f);
+        check(`${f}: ${u} resolves`, !!target && (!frag || !target.endsWith('.html') || idsOf(fs.readFileSync(target, 'utf8')).has(frag)));
+        check(`${f}: ${u} stays with Android's pages`, !/\/(privacy|guide)\.html/.test(u));
+      }
+    }
+    check(`${l}: the guide says My summary as the app does`, flat(read(`${root ? l + '/' : ''}guide-android.html`)).includes(SUM[l]));
+    // the menu's choice, on every other page
+    for (const f of B.pagesFor(l)) {
+      const nav = between(read(f), /<nav id="site-nav"[\s\S]*?<\/nav>/).replace(/ aria-current="page"/g, '');
+      check(`${f}: the menu's ${word} lets her pick Android or iPhone`, nav.includes(`<details class="nav-pick"><summary>${word}</summary><span class="nav-pick-list"><a href="${root}/privacy-android.html">Android</a><a href="${root}/privacy.html?iphone">iPhone</a></span></details>`));
+    }
+  }
+  const h = read('privacy-android.html'), sec = id => flat(between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
+  check('privacy-android.html: Version 3.12 of December 29, 2026', /Last updated: December 29, 2026 · Version 3\.12/.test(flat(h)));
+  for (const x of ['supplements and daily reminders you keep', 'the days you logged intimacy', 'pregnancy loss', 'due date']) check(`privacy-android.html #health-data: ${x}`, sec('health-data').includes(x));
+  for (const x of ['Name', 'User IDs', 'Purchase history', 'Health info', 'Other in-app messages', 'Photos', 'Voice or sound recordings', 'App interactions', 'Other user-generated content', 'Device or other IDs']) check(`privacy-android.html #labels, as in Data safety: ${x}`, sec('labels').includes(x));
+  check('privacy-android.html #delete: the app, the server, 30 days', /Delete all my data/.test(sec('delete')) && /30 days/.test(sec('delete')));
+  check('privacy-android.html: Play Integrity, Block Store, Google Drive, Health Connect', ['Play Integrity', 'Block Store', 'Google Drive', 'Health Connect'].every(x => flat(h).includes(x)));
+  // which phone goes where (js/site.js)
+  const js = read('js/site.js'), fn = new Function(between(js, /function androidPage\([\s\S]*?\n}/) + '; return androidPage;')();
+  const AND = 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36', IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Version/19.0 Mobile Safari/604.1', PC = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0';
+  for (const [p, q, ua, want] of [['/privacy.html', '', AND, '/privacy-android.html'], ['/cs/privacy.html', '', AND, '/cs/privacy-android.html'], ['/zh/guide.html', '', AND, '/zh/guide-android.html'], ['/privacy.html', '?iphone', AND, ''],
+    ['/privacy-android.html', '', AND, ''], ['/index.html', '', AND, ''], ['/c/', '', AND, ''], ['/privacy.html', '', IOS, ''], ['/privacy.html', '', PC, '']]) check(`${p}${q} on ${ua.slice(13, 28)} → ${want || 'stays'}`, fn(p, q, ua) === want, fn(p, q, ua));
+  check('the way on keeps the #part', js.includes('location.replace(to + location.hash)'));
 });
 
 module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };

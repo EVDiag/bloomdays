@@ -24,10 +24,19 @@ const LANDING = ['404.html', 'c/index.html'];
 const TEMPLATE = { 'c/index.html': 'family-link.html' };
 const keyOf = page => (TEMPLATE[page] || page).replace('.html', '');
 const XX_PAGES = ['index.html', 'support.html', 'privacy.html', 'guide.html'];
+// Android has a privacy page and a guide of its own (Roman, 2026-12-29); privacy.html and guide.html are the iPhone's. Both are written from
+// one template: [[the iPhone's words||Android's words]] in src/pages, src/i18n/android/<lang>.json over the language's words, and
+// src/app-words-android.json over the app's own. An Android page links to Android pages only, and names no iPhone.
+const ANDROID_PAGES = ['privacy-android.html', 'guide-android.html'];   // in every language
+const isAndroid = page => page.endsWith('-android.html');
+const baseOf = page => page.replace('-android.html', '.html');
+let android = false;   // the page being written is one of Android's (render and keysUsed set it)
+const pick = tpl => tpl.replace(/\[\[([\s\S]*?)\|\|([\s\S]*?)\]\]/g, (_, iphone, forAndroid) => (android ? forAndroid : iphone));
+const forPage = (page, fn) => { const was = android; android = isAndroid(page); try { return fn(); } finally { android = was; } };
 // the languages the guide is written in
 const GUIDE_LANGS = LANGS;
 // which languages have each page (the switch and hreflang follow this): the English policy and the summaries are different pages
-const SIBLINGS = { 'index.html': LANGS, 'support.html': LANGS, 'guide.html': GUIDE_LANGS };
+const SIBLINGS = { 'index.html': LANGS, 'support.html': LANGS, 'guide.html': GUIDE_LANGS, 'guide-android.html': GUIDE_LANGS };
 const NAV = [['/index.html#chapters', 'nav.chapters', null], ['/index.html#ask', 'nav.ask', null], ['/index.html#family', 'nav.family', null],
   ['/privacy.html', 'nav.privacy', 'privacy.html'], ['/support.html', 'nav.support', 'support.html']];
 const SCRIPTS = { 'support.html': '<script type="module" src="/js/support.js"></script>\n' };
@@ -37,17 +46,23 @@ const PRELOAD = '<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.wof
 const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const hasLang = lang => fs.existsSync(path.join(SRC, 'i18n', lang + '.json'));
 const cache = {};
-function words(lang) { return cache[lang] || (cache[lang] = readJSON(path.join(SRC, 'i18n', lang + '.json'))); }
+function words(lang) {
+  const k = android ? lang + ':android' : lang;
+  return cache[k] || (cache[k] = android ? { ...readJSON(path.join(SRC, 'i18n', lang + '.json')), ...readJSON(path.join(SRC, 'i18n', 'android', lang + '.json')) } : readJSON(path.join(SRC, 'i18n', lang + '.json')));
+}
 let appWordsCache = null;
 function appWords() { return appWordsCache || (appWordsCache = readJSON(path.join(SRC, 'app-words.json'))); }
+let appWordsAndroidCache = null;
+function appWordsAndroid() { return appWordsAndroidCache || (appWordsAndroidCache = readJSON(path.join(SRC, 'app-words-android.json'))); }
 const has = (lang, k) => typeof words(lang)[k] === 'string' && words(lang)[k].trim() !== '';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rootOf = lang => (lang === 'en' ? '' : '/' + lang);
 const outPath = (lang, page) => (lang === 'en' ? page : `${lang}/${page}`);
 function pagesFor(lang) { return (lang === 'en' ? EN_PAGES : XX_PAGES).filter(p => p !== 'guide.html' || GUIDE_LANGS.includes(lang)).map(p => outPath(lang, p)); }
+function androidPagesFor(lang) { return ANDROID_PAGES.map(p => outPath(lang, p)); }
 function split(file) { const m = file.match(/^(cs|ru|th|zh)\/(.+)$/); return m ? [m[1], m[2]] : ['en', file]; }
-function templateOf(lang, page) { return lang !== 'en' && page === 'privacy.html' ? 'summary.html' : TEMPLATE[page] || page; }
+function templateOf(lang, page) { const p = baseOf(page); return lang !== 'en' && p === 'privacy.html' ? 'summary.html' : TEMPLATE[p] || p; }
 const readTemplate = name => fs.readFileSync(path.join(SRC, 'pages', name), 'utf8');
 
 // {{key}} → the language's word, escaped; {{{key}}} → as HTML; {{app:key}} → the app's own word; {{@x}} → a value the writer made;
@@ -61,7 +76,7 @@ function expand(str, lang, ctx, dict, depth = 0, escNested = true) {
     const name = (raw || plain).trim();
     let v;
     if (name.startsWith('app:')) {
-      const k = name.slice(4), e = appWords()[k];
+      const k = name.slice(4), e = (android && appWordsAndroid()[k]) || appWords()[k];
       if (!e || typeof e[lang] !== 'string' || !e[lang]) throw new Error(`missing app word "${k}" for ${lang}`);
       v = e[lang];
     } else if (name.startsWith('@json:')) {
@@ -96,16 +111,18 @@ function keysIn(str, seen = new Set(), lang) {
 }
 function keysUsed(lang, file) {
   const [, page] = split(file);
-  const seen = keysIn(readTemplate('frame.html'), new Set(), lang);
-  keysIn(readTemplate(templateOf(lang, page)), seen, lang);
-  const key = keyOf(page);
-  for (const k of [`page.${key}.title`, `page.${key}.desc`]) seen.add(k);
-  return [...seen];
+  return forPage(page, () => {
+    const seen = keysIn(readTemplate('frame.html'), new Set(), lang);
+    keysIn(pick(readTemplate(templateOf(lang, page))), seen, lang);
+    const key = keyOf(baseOf(page));
+    for (const k of [`page.${key}.title`, `page.${key}.desc`]) seen.add(k);
+    return [...seen];
+  });
 }
 
 function switchFor(lang, page) {
   if (LANDING.includes(page)) return '';
-  const sib = lang === 'en' ? (SIBLINGS[page] || ['en']) : (SIBLINGS[page] || (page === 'privacy.html' ? LANGS.filter(l => l !== 'en') : [lang]));
+  const sib = page === 'privacy-android.html' ? LANGS : lang === 'en' ? (SIBLINGS[page] || ['en']) : (SIBLINGS[page] || (page === 'privacy.html' ? LANGS.filter(l => l !== 'en') : [lang]));
   const a = LANGS.map(l => {
     const target = sib.includes(l) ? '/' + outPath(l, page) : '/' + outPath(l, 'index.html');
     return `<a href="${target}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}"${l === lang ? ' aria-current="true"' : ''}>${SWITCH_TEXT[l]}</a>`;
@@ -118,16 +135,17 @@ const urlOf = (lang, page) => `${SITE}/${page === 'index.html' ? (lang === 'en' 
 // the alternates of a page, as its head lists them (and sitemap.xml): the summaries point to each other only (the English policy
 // is another page); Home, Support and the guide to every language + x-default; the English policy, the terms and 404 to none
 function alternatesOf(lang, page) {
-  if (page === 'privacy.html') return lang === 'en' ? [] : LANGS.filter(l => l !== 'en').map(l => ({ hreflang: HTML_LANG[l], href: `${SITE}/${outPath(l, page)}` }));
+  if (baseOf(page) === 'privacy.html') return lang === 'en' ? [] : LANGS.filter(l => l !== 'en').map(l => ({ hreflang: HTML_LANG[l], href: `${SITE}/${outPath(l, page)}` }));
   const sib = SIBLINGS[page];
   if (!sib) return [];
   return [...sib.map(l => ({ hreflang: HTML_LANG[l], href: urlOf(l, page) })), { hreflang: 'x-default', href: urlOf('en', page) }];
 }
 
-function render(lang, file) {
+function render(lang, file) { const [, p] = split(file); return forPage(p, () => renderPage(lang, file)); }
+function renderPage(lang, file) {
   const [l2, page] = file.includes('/') ? split(file) : [lang, file];
   if (l2 !== lang) throw new Error(`${file} is not a ${lang} page`);
-  const key = keyOf(page);
+  const key = keyOf(baseOf(page));
   const url = `${SITE}/${page === 'index.html' ? (lang === 'en' ? '' : lang + '/') : outPath(lang, page)}`;
   const is404 = page === '404.html', landing = LANDING.includes(page);
   const alternates = alternatesOf(lang, page).map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}">\n`).join('');
@@ -140,7 +158,8 @@ function render(lang, file) {
   ctx['@ogLocale'] = lang === 'en' ? '' : `<meta property="og:locale" content="${OG_LOCALE[lang]}">\n`;
   ctx['@ogUrl'] = landing ? SITE + '/' : url;
   ctx['@preload'] = ['en', 'cs'].includes(lang) ? PRELOAD : '';
-  ctx['@nav'] = NAV.map(([h, k, cur]) => `<a href="${rootOf(lang)}${h}"${cur === page ? ' aria-current="page"' : ''}>${esc(text(lang, k, ctx))}</a>`).join('');
+  ctx['@nav'] = NAV.map(([h, k, cur]) => (cur === 'privacy.html' && !android ? privacyPick(lang, page, ctx) : `<a href="${rootOf(lang)}${h}"${cur === baseOf(page) ? ' aria-current="page"' : ''}>${esc(text(lang, k, ctx))}</a>`)).join('');
+  ctx['@appleApp'] = android ? '' : '<meta name="apple-itunes-app" content="app-id=6833483759">\n';
   ctx['@switch'] = switchFor(lang, page);
   ctx['@scripts'] = SCRIPTS[page] || '';
   ctx['@appStore'] = STORE.appStore;
@@ -149,8 +168,17 @@ function render(lang, file) {
   ctx['@i18n404'] = is404 ? i18nBlock('i18n-404', 'page.404.title', WORDS_404) : '';
   ctx['@i18nFamily'] = page === 'c/index.html' ? i18nBlock('i18n-family', 'page.family-link.title', WORDS_FAMILY) : '';
   ctx['@jsonld'] = page === 'index.html' ? jsonld(lang, url) : '';
-  ctx['@body'] = expand(readTemplate(templateOf(lang, page)).replace(/\n+$/, ''), lang, ctx);
-  return expand(readTemplate('frame.html'), lang, ctx);
+  ctx['@body'] = expand(pick(readTemplate(templateOf(lang, page))).replace(/\n+$/, ''), lang, ctx);
+  const html = expand(readTemplate('frame.html'), lang, ctx);
+  return android ? html.replace(/href="((?:\/[a-z]{2})?\/(?:privacy|guide))\.html/g, 'href="$1-android.html') : html;
+}
+
+// the menu's Privacy: a choice between the two phones' pages. ?iphone keeps an Android phone on the iPhone's page when she picks it (js/site.js)
+const PHONES = { android: 'Android', iphone: 'iPhone' };
+function privacyPick(lang, page, ctx) {
+  const at = p => `${rootOf(lang)}/${p}`;
+  return `<details class="nav-pick"><summary${page === 'privacy.html' ? ' aria-current="page"' : ''}>${esc(text(lang, 'nav.privacy', ctx))}</summary><span class="nav-pick-list">`
+    + `<a href="${at('privacy-android.html')}">${PHONES.android}</a><a href="${at('privacy.html')}?iphone"${page === 'privacy.html' ? ' aria-current="page"' : ''}>${PHONES.iphone}</a></span></details>`;
 }
 
 // the search engines' details of the app, on each Home: free (price 0), both stores, no ratings and no reviews (none exist), nothing of Pro
@@ -165,7 +193,7 @@ function jsonld(lang, url) {
 function sitemap() {
   const x = s => s.replace(/&/g, '&amp;');
   const rows = [];
-  for (const lang of LANGS) for (const f of pagesFor(lang)) {
+  for (const lang of LANGS) for (const f of [...pagesFor(lang), ...androidPagesFor(lang)]) {
     const [, page] = split(f);
     if (LANDING.includes(page)) continue;
     rows.push(`<url><loc>${x(urlOf(lang, page))}</loc>${alternatesOf(lang, page).map(a => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${x(a.href)}"/>`).join('')}</url>`);
@@ -184,7 +212,7 @@ function i18nBlock(id, title, keys) {
 
 function all() {
   const out = [];
-  for (const lang of LANGS) for (const f of pagesFor(lang)) out.push([f, render(lang, f)]);   // every language must have its words
+  for (const lang of LANGS) for (const f of [...pagesFor(lang), ...androidPagesFor(lang)]) out.push([f, render(lang, f)]);   // every language must have its words
   out.push(['sitemap.xml', sitemap()]);
   return out;
 }
@@ -209,10 +237,17 @@ function refreshApp(dir) {
     }
   }
   fs.writeFileSync(path.join(SRC, 'app-words.json'), JSON.stringify(next, null, 2) + '\n');
+  // Android's own words for the same places (the packs' "android" block), where they differ
+  const own = {}, packs = Object.fromEntries(LANGS.map(l => [l, readJSON(path.join(dir, l + '.json')).android || {}]));
+  for (const k of Object.keys(next)) if (LANGS.every(l => typeof packs[l][k] === 'string')) {
+    const v = Object.fromEntries(LANGS.map(l => [l, siteForm(packs[l][k], k)]));
+    if (LANGS.some(l => v[l] !== next[k][l])) own[k] = v;
+  }
+  fs.writeFileSync(path.join(SRC, 'app-words-android.json'), JSON.stringify(own, null, 2) + '\n');
   console.log(`src/app-words.json: ${Object.keys(next).length} words from ${dir}`);
 }
 
-module.exports = { LANGS, HTML_LANG, OG_LOCALE, GUIDE_LANGS, SITE, pagesFor, render, keysUsed, alternatesOf, urlOf, expand, has, hasLang, words, appWords, siteForm, all };
+module.exports = { LANGS, HTML_LANG, OG_LOCALE, GUIDE_LANGS, SITE, pagesFor, androidPagesFor, forPage, render, keysUsed, alternatesOf, urlOf, expand, has, hasLang, words, appWords, appWordsAndroid, siteForm, all };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

@@ -41,6 +41,15 @@ The points numbers the site states (2,000 to start, 1,000 each side of an invite
 `guide-walk.js --check` reads `worker/wrangler.toml` and fails when a page says another number, or names a price per call minute,
 answer or portrait (the app always shows the current one). The pictures show the app as her phone does: points on, Bloom's AI allowed.
 
+## Android's own pages (`privacy-android.html`, `guide-android.html`, and the same in `cs|ru|th|zh/`)
+
+`privacy.html` and `guide.html` are the iPhone's; Android has a page of its own beside each, which names no iPhone and links only to Android's pages.
+Both come from one template: `[[the iPhone's words||Android's words]]` in `src/pages`, `src/i18n/android/<lang>.json` over the language's words, and
+`src/app-words-android.json` over the app's (`build.js --app` refreshes it from the packs' `android` block). The menu's Privacy lets her pick, and an
+Android phone that opens `/privacy.html` or `/guide.html` (Bloom's own link does) goes on to Android's page, with the same `#part` (`js/site.js`,
+`androidPage`); `?iphone` keeps it on the iPhone's. Google Play links to `/privacy-android.html` and `/privacy-android.html#delete`: never rename them.
+`verify-site.js` §36 checks all of it.
+
 ## The family link (`c/index.html`)
 
 Where a family link lands when Bloom isn't on the phone yet. Written by `build.js` from `src/pages/family-link.html`, in five

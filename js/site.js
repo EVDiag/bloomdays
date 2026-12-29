@@ -2,6 +2,14 @@
 'use strict';
 document.documentElement.classList.add('js');
 
+// Bloom on Android opens /privacy.html#ai, and older links go to /privacy.html and /guide.html: an Android phone goes on to Android's page,
+// with the same #part. Picked in the menu as iPhone (?iphone), the page stays.
+function androidPage(pathname, search, ua) {
+  const m = /Android/i.test(ua || '') && !/[?&]iphone\b/.test(search || '') && String(pathname || '').match(/^((?:\/(?:cs|ru|th|zh))?\/(?:privacy|guide))\.html$/);
+  return m ? m[1] + '-android.html' : '';
+}
+{ const to = androidPage(location.pathname, location.search, navigator.userAgent); if (to) location.replace(to + location.hash); }
+
 // The two listing URLs (the pages carry them too, from build.js). The App Store one answers once Apple approves Bloom.
 const STORE = { appStore: 'https://apps.apple.com/app/id6833483759', googlePlay: 'https://play.google.com/store/apps/details?id=family.bloomdays' };
 const PLAY_ID = 'family.bloomdays';
@@ -67,7 +75,9 @@ function initMenu() {
     btn.setAttribute('aria-expanded', String(open));
   });
   nav.addEventListener('click', e => { if (e.target.closest('a')) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); btn.focus(); } });
+  const pick = nav.querySelector('.nav-pick');
+  if (pick) document.addEventListener('click', e => { if (pick.open && !pick.contains(e.target)) pick.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick && pick.open) { pick.open = false; pick.querySelector('summary').focus(); return; } if (e.key === 'Escape' && nav.classList.contains('open')) { close(); btn.focus(); } });
 }
 
 const INVITE_BASE = 'https://bloomdays.family/r/';

@@ -63,6 +63,14 @@ p { margin: 0 0 1em; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-soft); text-decoration: none; font-weight: 500; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--terracotta-deep); }
+/* the menu's Privacy: Android or iPhone (a <details>, so it opens without a script) */
+.nav-pick { position: relative; }
+.nav-pick summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-weight: 500; cursor: pointer; list-style: none; }
+.nav-pick summary::-webkit-details-marker { display: none; }
+.nav-pick summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.nav-pick[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.nav-pick summary:hover, .nav-pick[open] summary, .nav-pick summary[aria-current="page"] { color: var(--terracotta-deep); }
+.nav-pick-list { position: absolute; z-index: 20; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 150px; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 24px rgba(60, 40, 30, .14); }
 .nav-toggle { display: none; }
 html.js .nav-toggle { display: inline-flex; }
 @media (min-width: 821px) { html.js .nav-toggle { display: none; } }
@@ -70,6 +78,8 @@ html.js .nav-toggle { display: inline-flex; }
   html.js .site-nav { display: none; width: 100%; flex-direction: column; padding: 6px 0 10px; }
   html.js .site-nav.open { display: flex; }
   html.js .site-nav a { padding: 0 4px; border-top: 1px solid var(--line); }
+  html.js .nav-pick summary { display: flex; padding: 0 4px; border-top: 1px solid var(--line); }
+  html.js .nav-pick-list { position: static; padding: 0 0 0 18px; background: none; border: 0; box-shadow: none; }
 }
 
 /* ── the painted pill (buttons) ── */
@@ -300,6 +310,7 @@ html:lang(th), html:lang(zh-Hans) { line-break: auto; word-break: normal; }
 .good .g-lbl { margin-top: .9em; color: var(--terracotta-deep); }
 .good p { margin: 0; }
 .guide-sec .phone { max-width: 250px; }
+.guide-text:only-child { grid-column: 1 / -1; }   /* a section without a picture (Android's guide) */
 @media (max-width: 760px) { .guide-split { grid-template-columns: 1fr; } .guide-sec .phone { max-width: 230px; } }
 .howto { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--terracotta-deep); text-decoration: none; }
 .howto:hover, .howto:focus-visible { text-decoration: underline; }

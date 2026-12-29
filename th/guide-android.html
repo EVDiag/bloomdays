@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f9f2e8">
+<title>Bloom บน Android ทำงานอย่างไร — คู่มือ</title>
+<meta name="description" content="ทำความรู้จัก Bloom: แต่ละส่วนของแอปทำอะไรให้คุณ อยู่ตรงไหน และใช้อย่างไร — พร้อมหน้าจอจริงของแอป">
+<link rel="canonical" href="https://bloomdays.family/th/guide-android.html">
+<link rel="alternate" hreflang="en" href="https://bloomdays.family/guide-android.html">
+<link rel="alternate" hreflang="cs" href="https://bloomdays.family/cs/guide-android.html">
+<link rel="alternate" hreflang="ru" href="https://bloomdays.family/ru/guide-android.html">
+<link rel="alternate" hreflang="th" href="https://bloomdays.family/th/guide-android.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://bloomdays.family/zh/guide-android.html">
+<link rel="alternate" hreflang="x-default" href="https://bloomdays.family/guide-android.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloom">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="Bloom บน Android ทำงานอย่างไร — คู่มือ">
+<meta property="og:description" content="ทำความรู้จัก Bloom: แต่ละส่วนของแอปทำอะไรให้คุณ อยู่ตรงไหน และใช้อย่างไร — พร้อมหน้าจอจริงของแอป">
+<meta property="og:url" content="https://bloomdays.family/th/guide-android.html">
+<meta property="og:image" content="https://bloomdays.family/img/og.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/th/index.html"><img src="/img/paint/logo.webp" width="40" height="40" alt=""> <span>Bloom</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">เมนู</button>
+  <nav id="site-nav" class="site-nav" aria-label="หลัก"><a href="/th/index.html#chapters">บท</a><a href="/th/index.html#ask">ถาม Bloom</a><a href="/th/index.html#family">ครอบครัว</a><a href="/th/privacy-android.html">ความเป็นส่วนตัว</a><a href="/th/support.html">ช่วยเหลือ</a></nav>
+  <nav class="lang-switch" aria-label="ภาษา"><a href="/guide-android.html" hreflang="en" lang="en">EN</a><span aria-hidden="true"> · </span><a href="/cs/guide-android.html" hreflang="cs" lang="cs">CS</a><span aria-hidden="true"> · </span><a href="/ru/guide-android.html" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><a href="/th/guide-android.html" hreflang="th" lang="th" aria-current="true">TH</a><span aria-hidden="true"> · </span><a href="/zh/guide-android.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
+</div></header>
+<aside class="device-note" aria-label="ข้อความสำคัญ"><div class="wrap"><p><strong data-t="warn.device.t">Bloom ไม่ใช่เครื่องมือแพทย์</strong> <span data-t="warn.device.p">Bloom ไม่ได้วินิจฉัย รักษา ทำให้หายขาด หรือป้องกันโรคหรือภาวะทางการแพทย์ใด ๆ Bloom เป็นสมุดบันทึกส่วนตัวที่มีข้อมูลทั่วไป ไม่มีส่วนใดมีไว้เพื่อเป็นคำแนะนำทางการแพทย์ หรือคำแนะนำเรื่องอาหาร สุขภาพทางเพศและการเจริญพันธุ์ การตั้งครรภ์ การเป็นแม่ หรือสุขภาพจิต Bloom ไม่สามารถใช้แทนผู้เชี่ยวชาญได้ หากต้องการคำแนะนำ การวินิจฉัย หรือการรักษา โปรดปรึกษาแพทย์หรือพยาบาลผดุงครรภ์ของคุณ วันที่และวันเจริญพันธุ์เป็นเพียงการประมาณ ไม่ใช่วิธีคุมกำเนิด</span></p></div></aside>
+<main id="main">
+<section class="wrap page-head narrow">
+  <h1>Bloom บน Android ทำงานอย่างไร</h1>
+  <p class="lede">แต่ละส่วนของ Bloom ทำอะไรให้คุณ หาได้ที่ไหน และใช้อย่างไร — ด้วยคำและหน้าจอของแอปเอง</p>
+  <nav class="toc" aria-label="ในคู่มือนี้">
+    <ol>
+      <li><a href="#start">ก้าวแรก</a></li>
+      <li><a href="#cycle">รอบเดือน</a></li>
+      <li><a href="#trying">พยายามมีลูก</a></li>
+      <li><a href="#pregnant">ตั้งครรภ์</a></li>
+      <li><a href="#newborn">แรกเกิด</a></li>
+      <li><a href="#ends">เมื่อบทแรกเกิดจบลง</a></li>
+      <li><a href="#peri">วัยหมดประจำเดือน</a></li>
+      <li><a href="#ask">ถาม Bloom</a></li>
+      <li><a href="#family">ครอบครัว</a></li>
+      <li><a href="#privacy">ความเป็นส่วนตัวและข้อมูล</a></li>
+      <li><a href="#points">คะแนนของคุณ</a></li>
+    </ol>
+  </nav>
+</section>
+
+<section class="guide-sec" id="start">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>ก้าวแรก</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>Bloom ปรับตัวตามช่วงที่คุณอยู่ — รอบเดือน การพยายามมีลูก การตั้งครรภ์ ช่วงแรกกับลูกน้อย หรือวัยหมดประจำเดือน เลือกครั้งเดียว แล้วไปต่อเมื่อชีวิตพาไปค่ะ</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>เริ่มต้น</span> <span class="arr" aria-hidden="true">→</span> <span>ฉัน</span> <span class="arr" aria-hidden="true">→</span> <span>บทของคุณ</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li>เปิด Bloom แล้วแตะ <em>เริ่มต้น</em> เลือกบทที่คุณอยู่ แล้วตอบคำถามสั้นๆ ไม่กี่ข้อ สุดท้าย Bloom จะถามก่อนใช้ AI: <em>อนุญาต AI ของ Bloom</em> หรือ <em>ไว้ทีหลัง</em> เปลี่ยนได้ทุกเมื่อค่ะ</li>
+        <li>แถบด้านล่าง: <em>วันนี้</em> คือวันของคุณ <em>เส้นทาง</em> คือสัปดาห์และเดือน <em>พวกเรา</em> คือคนของคุณ <em>ฉัน</em> คือการตั้งค่า</li>
+        <li>ปุ่ม + กลมตรงกลางแถบ (<em>บันทึกบางอย่าง</em>) บันทึกได้ทุกอย่าง ไม่ว่าคุณอยู่หน้าไหน — รวมถึงมื้ออาหารของคุณ (<em>มื้อของคุณ</em>) รูปโทรศัพท์มุมขวาบนเปิด Bloom (<em>ถาม Bloom</em>)</li>
+        <li>ถ้าจะย้ายไปบทอื่น: <em>ฉัน</em> → <em>บทของคุณ</em> แล้วเลือก ทุกอย่างที่คุณบันทึกไว้จะตามไปด้วย</li>
+        <li><em>ฉัน</em> → <em>ภาษา</em> เปลี่ยนภาษาของ Bloom ส่วน <em>การแจ้งเตือน</em> ตั้งการเตือนแบบเบาๆ</li>
+        <li>ถ้าคุณต้องการให้ Bloom เงียบลง — หลังการสูญเสีย หรือด้วยเหตุผลใดก็ตาม — <em>ฉัน</em> → <em>ฉันขอพักก่อน</em> → <em>พักทั้งหมด</em> ไม่มีอะไรถูกลบ และคุณกลับมาได้เมื่อพร้อมค่ะ</li>
+      </ol>
+    </div>
+    <figure class="phone" data-screen="start"><img src="/img/screens/th/start.webp" width="390" height="844" alt="หน้าจอแรกของ Bloom: เลือกบทของคุณ ตั้งแต่ติดตามรอบเดือนจนถึงวัยหมดประจำเดือน" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="guide-sec" id="cycle">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>รอบเดือน</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>รู้ว่าคุณอยู่ตรงไหนของรอบเดือนและอะไรกำลังจะมา Bloom เรียนรู้จังหวะของคุณจากประจำเดือนที่คุณบันทึก แล้วแสดงวันข้างหน้า</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>วันนี้</span> · <span>เส้นทาง</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li>เมื่อประจำเดือนมา แตะ + แล้วเลือก <em>ประจำเดือนเริ่มแล้ว</em> ในวันที่มีประจำเดือน แตะประจำเดือนในหน้า <em>วันนี้</em> แล้วเลือก <em>ปริมาณประจำเดือนวันนี้</em> วันแรกที่ไม่มีเลือดออก แตะ <em>วันนี้ไม่มีเลือดออก</em> — เมื่อวานจะเป็นวันสุดท้าย</li>
+        <li>บันทึกความรู้สึกแบบเดียวกัน: <em>อารมณ์</em> และ <em>อาการ</em></li>
+        <li><em>วันนี้</em> แสดงวันที่ของรอบ ช่วงของรอบ — เช่น <em>ช่วงเจริญพันธุ์</em> — และประจำเดือนครั้งถัดไปน่าจะมาเมื่อไร</li>
+        <li><em>เส้นทาง</em> มีทั้งเดือน แตะวันใดก็ได้เพื่อดู บันทึก หรือเพิ่มนัดหมาย</li>
+        <li>จะแก้วันของประจำเดือน แตะที่ประจำเดือนในหน้า <em>วันนี้</em> (<em>ประจำเดือนของคุณ</em>): <em>วันแรก</em> <em>วันสุดท้าย</em> หรือ <em>ลบประจำเดือนครั้งนี้</em> ส่วนครั้งก่อนๆ: <em>เส้นทาง</em> → วันนั้น → <em>แก้ไขประจำเดือนครั้งนี้</em></li>
+        <li>มีนัดหมาย? + → <em>นัดหมาย</em> แล้วเลือกวัน จะแก้หรือลบภายหลัง: <em>เส้นทาง</em> → วันนั้น → แตะที่นัดหมาย</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="guide-sec" id="trying">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>พยายามมีลูก</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>สัญญาณของคุณ — อุณหภูมิตอนเช้า ผลตรวจไข่ตก มูก — ขยับช่วงเจริญพันธุ์ของคุณ และ Bloom บอกว่าอิงสัญญาณไหนอยู่</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>วันนี้</span> · + </p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li>ทุกเช้า แตะ + → <em>อุณหภูมิ</em> แล้วใส่อุณหภูมิ</li>
+        <li>บันทึก <em>ตรวจไข่ตก</em> และ <em>มูก</em> แบบเดียวกัน — และ <em>ความใกล้ชิด</em> ถ้าต้องการ</li>
+        <li><em>วันนี้</em> แสดงช่วงเจริญพันธุ์ทีละวัน และขยับตามสิ่งที่คุณบันทึก</li>
+        <li>เมื่อตรวจการตั้งครรภ์ ให้บันทึกไว้: + → <em>ตรวจครรภ์</em></li>
+        <li>เมื่อประจำเดือนมา: + → <em>ประจำเดือนเริ่มแล้ว</em> แก้วันได้แบบเดียวกับในส่วน <a href="#cycle">รอบเดือน</a></li>
+      </ol>
+      <div class="good">
+        <h3 class="g-lbl">ควรรู้</h3>
+        <p>ช่วงเจริญพันธุ์เป็นการประมาณ Bloom ไม่ใช่วิธีคุมกำเนิด และไม่ใช่เครื่องมือแพทย์ค่ะ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-sec" id="pregnant">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>ตั้งครรภ์</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>ทีละสัปดาห์: ลูกน้อยเติบโตอย่างไร สัปดาห์นี้มีอะไร นัดหมายของคุณ — และตัวนับลูกดิ้นกับตัวจับเวลามดลูกหดตัวเมื่อถึงเวลา</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>วันนี้</span> · <span>เส้นทาง</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li><em>วันนี้</em> แสดงสัปดาห์ของคุณและการเติบโตของลูกน้อย <em>เส้นทาง</em> ไล่ทีละสัปดาห์</li>
+        <li>จะนับลูกดิ้น แตะ <em>นับการดิ้น</em> ในหน้า <em>วันนี้</em>: <em>นับลูกดิ้น</em> จะเปิดขึ้น</li>
+        <li>ตอนเจ็บครรภ์คลอด + → <em>จับเวลามดลูกหดตัว</em> จับเวลาการหดตัวแต่ละครั้ง</li>
+        <li>เพิ่มนัดหมายด้วย + → <em>นัดหมาย</em> ในวันไหนก็ได้ จะแก้หรือลบ: <em>เส้นทาง</em> → วันนั้น → แตะที่นัดหมาย</li>
+        <li>เมื่อลูกคลอด: <em>ฉัน</em> → <em>ลูกน้อยคลอดแล้ว</em> Bloom จะเปลี่ยนไปสู่ช่วงแรกกับลูกน้อย และทุกอย่างที่คุณบันทึกจะตามไปด้วย</li>
+      </ol>
+      <div class="good">
+        <h3 class="g-lbl">ควรรู้</h3>
+        <p>ถ้าคุณรู้สึกว่าลูกดิ้นน้อยกว่าปกติ หรือดิ้นช้าลงหรือหยุดดิ้น ให้โทรหาพยาบาลผดุงครรภ์หรือห้องคลอดทันที ไม่ว่าจะกี่โมงก็ตาม คุณไม่ได้รบกวนใครเลยค่ะ</p>
+      </div>
+    </div>
+    <figure class="phone" data-screen="today-pregnant"><img src="/img/screens/th/today-pregnant.webp" width="390" height="844" alt="วันนี้ในการตั้งครรภ์: สัปดาห์ ขนาดของลูกน้อย และบันทึกของวันนี้" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="guide-sec" id="newborn">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>แรกเกิด</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>การให้นม การนอน และผ้าอ้อมในแตะเดียว — แม้ตอนตีสาม ปั๊มนมแยกข้าง นมที่คุณมีในตู้เย็นและช่องแช่แข็ง และอาหารเสริมช่วงแรกของลูก</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>วันนี้</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li>เมื่อเริ่มให้นม แตะ <em>ให้นม</em> แล้วเลือก <em>ซ้าย</em> <em>ขวา</em> หรือ <em>ขวดนม</em></li>
+        <li><em>นอน</em> เริ่มจับเวลาการนอน เมื่อลูกตื่น แตะ <em>ตื่นแล้ว</em></li>
+        <li><em>ผ้าอ้อม</em>: <em>เปียก</em> <em>อึ</em> หรือ <em>ทั้งคู่</em></li>
+        <li><em>ปั๊มนม</em> จับเวลาการปั๊มแยกข้าง — <em>ซ้าย</em> <em>ขวา</em> หรือ <em>ทั้งสองข้าง</em> — และจำว่าคุณปั๊มได้เท่าไร ส่วน <em>น้ำนมของคุณ</em> บอกว่ามีนมเท่าไรและอยู่ที่ไหน — <em>ตู้เย็น</em> และ <em>ช่องแช่แข็ง</em></li>
+        <li>ตั้งแต่ราว 6 เดือน <em>อาหารเสริม</em> จะอยู่ใน <em>วันนี้</em> ใต้ปุ่มให้นม การนอน และผ้าอ้อม (ตั้งแต่ 4 เดือน ใช้ + → <em>อาหารเสริม</em>): ลูกกินอะไร เท่าไร และชอบไหม เมื่อลูกได้ชิมอาหารชนิดใหม่เป็นครั้งแรก Bloom จะทำเครื่องหมายให้เอง</li>
+        <li>ตอนกลางคืน: <em>ฉัน</em> → <em>โหมดกลางคืน</em> หรี่ Bloom ลงสำหรับการให้นมมือเดียว</li>
+      </ol>
+    </div>
+    <figure class="phone" data-screen="newborn-now"><img src="/img/screens/th/newborn-now.webp" width="390" height="844" alt="วันนี้กับลูกแรกเกิด: ลูกน้อยกำลังหลับ การให้นม ผ้าอ้อม และการปั๊มนมในแตะเดียว" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="guide-sec" id="ends">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>เมื่อบทแรกเกิดจบลง</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>บทแรกเกิดเปิดอยู่จนลูกอายุครบ 18 เดือน จากนั้น Bloom จะกล่าวขอบคุณ พร้อมรายงานช่วงเวลาที่คุณกับลูกอยู่ด้วยกัน ไว้อ่าน บันทึก พิมพ์ หรือส่งต่อ</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>วันนี้</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li>ในวันที่ลูกอายุครบ 18 เดือน จะมีการ์ดรออยู่ใน <em>วันนี้</em> แตะ <em>เปิดดู</em> เมื่อคุณพร้อม หากแตะ <em>ยังไม่ใช่ตอนนี้</em> การ์ดจะเหลือเป็นแถวเล็ก ๆ และ Bloom จะถามอีกครั้งในหนึ่งสัปดาห์ ไม่มีการแจ้งเตือน</li>
+        <li>เริ่มด้วยคำขอบคุณ แล้วตามด้วยรายงานของสิ่งที่คุณบันทึกไว้: การให้นม การนอน ผ้าอ้อม น้ำหนัก ครั้งแรกต่าง ๆ รูปภาพ และจดหมายของคุณ เดือนที่มีบันทึกไม่ถึงสามวันจะเว้นว่างไว้</li>
+        <li><em>เก็บไว้เป็นที่ระลึก</em> ใกล้ท้ายรายงาน สร้าง PDF ในโทรศัพท์ของคุณ ไว้บันทึก พิมพ์ หรือส่งต่อ ไม่มีค่าใช้จ่าย คุณเลือกได้ว่าจะใส่อะไร: <em>นัดหมาย</em> และ <em>น้ำหนักและความรู้สึกของคุณ</em> จะไม่อยู่ในนั้นจนกว่าคุณจะเปิด และจดหมายที่ผนึกไว้จะยังผนึกอยู่</li>
+        <li><em>เริ่ม “รอบเดือน”</em> พา Bloom ไปที่รอบเดือนของคุณ บันทึกทั้งหมดยังอยู่ และหลังจากนั้นคุณจะพบรายงานได้ใน <em>ฉัน</em></li>
+        <li>หากต้องการออกก่อน: <em>ฉัน</em> → <em>บทของคุณ</em> แล้วเลือกบทอื่น ก่อนลูกครบสิบสองเดือน Bloom จะถามก่อน: <em>ออกจากบทแรกเกิด</em> หรือ <em>อยู่ในบทแรกเกิดต่อ</em> บันทึกทั้งหมดยังอยู่ และคุณกลับมาได้ทุกวันก่อนลูกครบ 18 เดือน</li>
+        <li>ระหว่างทาง เก็บสิ่งที่รายงานจะแสดงไว้: ใน <em>พวกเรา</em> เดือนละหนึ่งรูป (<em>เพิ่มรูปของเดือนนี้</em>) และใน <em>เส้นทาง</em> แตะ <em>เพิ่มครั้งแรก</em> เพื่อเก็บเสียงหัวเราะ ฟันซี่ หรือก้าวแรกของลูก</li>
+      </ol>
+    </div>
+    <figure class="phone" data-screen="newborn-report"><img src="/img/screens/th/newborn-report.webp" width="390" height="844" alt="รายงานตอนจบบทแรกเกิด: ภาพวาดแม่กับลูก คำขอบคุณ และยอดรวมของบันทึก 18 เดือน" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="guide-sec" id="peri">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>วัยหมดประจำเดือน</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>อาการ อาการร้อนวูบวาบ และการเปลี่ยนแปลงของรอบเดือนตามเวลา เพื่อให้คุณเห็นรูปแบบของตัวเอง</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>วันนี้</span> · + </p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li>ทุกครั้งที่ร้อนวูบวาบ แตะ + → <em>ร้อนวูบวาบ</em></li>
+        <li>บันทึกส่วนอื่นของวันแบบเดียวกัน: <em>อาการ</em> และ <em>อารมณ์</em></li>
+        <li>ถ้ายังมีประจำเดือน: + → <em>ประจำเดือนเริ่มแล้ว</em> เมื่อเริ่มมา และในวันแรกที่ไม่มีเลือดออก + → <em>ประจำเดือนของคุณ</em> → <em>วันนี้ไม่มีเลือดออก</em></li>
+        <li><em>เส้นทาง</em> มีทั้งเดือน แตะวันใดก็ได้เพื่อดู บันทึก หรือเพิ่มนัดหมาย</li>
+        <li><em>ฉัน</em> → <em>สรุปของฉัน</em> รวมบันทึกของคุณเองไว้ในที่เดียว เก็บไว้หรือพิมพ์ได้</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="guide-sec" id="ask">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>ถาม Bloom</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>เขียนถึง Bloom หรือโทรคุยกับเธอ เธอตอบด้วยคำง่ายๆ จำสิ่งที่คุณเล่าได้ และบอกเมื่อเรื่องไหนควรไปหาแพทย์หรือพยาบาลผดุงครรภ์</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path">รูปโทรศัพท์มุมขวาบน (<em>ถาม Bloom</em>)</p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li>แตะรูปโทรศัพท์มุมขวาบน พิมพ์คำถามในช่องแล้วแตะรูปเครื่องบินกระดาษทางขวาของช่อง (<em>ส่ง</em>) — หรือแตะคำถามที่ Bloom แนะนำ</li>
+        <li>อยากคุยด้วยเสียง? แตะ <em>โทรหา Bloom</em> แล้วพูดเหมือนคุยกับเพื่อน ใต้ปุ่มนั้น Bloom แสดงว่านาทีละกี่คะแนน เสร็จแล้วแตะ <em>วางสาย</em></li>
+        <li><em>อ่านออกเสียง</em> — Bloom อ่านคำตอบออกเสียงให้ฟัง</li>
+        <li>Bloom จำสิ่งที่คุณเล่า — คนของคุณ วันสำคัญของคุณ — คุณจึงไม่ต้องเริ่มใหม่ทุกครั้ง ถ้าจะล้าง: <em>ฉัน</em> → <em>ความเป็นส่วนตัวและข้อมูล</em> → <em>ลืมทุกอย่างที่ Bloom เรียนรู้</em></li>
+        <li>ระหว่างโทร Bloom เรียนรู้ที่จะแยกเสียง เพื่อทักทายคนของคุณด้วยชื่อ เสียงเหล่านี้อยู่ในโทรศัพท์ของคุณเท่านั้น: <em>ฉัน</em> → <em>ความเป็นส่วนตัวและข้อมูล</em> → <em>เสียงที่ Bloom จำได้</em></li>
+        <li>คำตอบและการโทรใช้ AI ของ Anthropic และ OpenAI ดังนั้น Bloom จะถามก่อน: <em>อนุญาต AI ของ Bloom</em> จะปิดหรือเปิดอีกครั้ง: <em>ฉัน</em> → <em>ความเป็นส่วนตัวและข้อมูล</em> → <em>AI ของ Bloom</em></li>
+      </ol>
+      <div class="good">
+        <h3 class="g-lbl">ควรรู้</h3>
+        <p>คำตอบของ Bloom เป็นข้อมูลทั่วไป ไม่ใช่คำแนะนำทางการแพทย์ เพื่อหาคำตอบ คำถามของคุณจะผ่านเซิร์ฟเวอร์ของ Bloom เองไปยัง Anthropic ส่วนการโทรจะไปจากโทรศัพท์ของคุณถึง OpenAI โดยตรง <a href="/th/privacy-android.html#leaves">อะไรถูกส่ง และเพราะอะไร</a></p>
+      </div>
+    </div>
+    <figure class="phone" data-screen="ask"><img src="/img/screens/th/ask.webp" width="390" height="844" alt="ถาม Bloom ในแอป: ปุ่มโทรหา Bloom และปุ่มอ่านออกเสียง ด้านล่างคือคำตอบของ Bloom เรื่องการดิ้นของลูกน้อย" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="guide-sec" id="family">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>ครอบครัว</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>Bloom เป็นของคุณ และคนของคุณก็มาร่วมได้: วงของคุณ ทายวันคลอด จดหมายถึงลูกน้อย และหนังสือของคุณ</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>พวกเรา</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li><em>พวกเรา</em> แสดงวงของคุณ: คู่ของคุณ และคนที่คุณเพิ่ม</li>
+        <li><em>แบ่งปันข่าวคราว</em> ส่งข่าวสั้นๆ ให้คนที่คุณเลือก — เฉพาะสิ่งที่คุณเลือก และเฉพาะตอนที่คุณส่ง</li>
+        <li>ช่วงตั้งครรภ์ ทายวันคลอด: <em>เพิ่มคำทายแรก</em> (ภายหลังคือ <em>เปิดดูคำทาย</em>) แล้ว <em>แชร์การทาย</em> เพิ่มคำทายวันและน้ำหนักแต่ละคนเมื่อได้รับกลับมา</li>
+        <li>เขียนจดหมายถึงลูกน้อย แล้วปิดผนึกไว้จนถึงวันที่คุณเลือก</li>
+        <li><em>หนังสือของคุณจนถึงตอนนี้</em>: Bloom เขียนหนังสือของคุณไปเรื่อยๆ — สัปดาห์ต่างๆ สิ่งที่คุณบันทึก จดหมาย การทายวันคลอด หนังสืออยู่ในโทรศัพท์ของคุณ</li>
+        <li>ชวนเพื่อน: <em>พวกเรา</em> → ปุ่ม + ท้ายวงของคุณ (<em>ชวนเพื่อน</em>) → <em>แชร์โค้ดของฉัน</em> เพื่อนที่มี Bloom แล้วใส่โค้ดของคุณที่เดียวกัน ใต้ <em>มีโค้ดไหม?</em> แล้วแตะ <em>ใช้โค้ด</em></li>
+      </ol>
+    </div>
+    <figure class="phone" data-screen="us"><img src="/img/screens/th/us.webp" width="390" height="844" alt="หน้า พวกเรา ในแอป: วงของคุณและทายวันคลอดกับคำทายของครอบครัว" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="guide-sec" id="privacy">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>ความเป็นส่วนตัวและข้อมูล</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>วันของคุณอยู่ในโทรศัพท์ ที่นี่คุณเลือกว่าจะใช้ AI ของ Bloom หรือไม่ เก็บข้อมูลสำรองที่ล็อกไว้ใน <em>Google Drive</em> ของคุณเอง นำข้อมูลติดตัวไปหรือลบทิ้ง และเลือกว่า Bloom จะเก็บอะไรไว้</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>ฉัน</span> <span class="arr" aria-hidden="true">→</span> <span>ความเป็นส่วนตัวและข้อมูล</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li><em>AI ของ Bloom</em> คือสวิตช์ของการถาม Bloom การโทร การบันทึกด้วยเสียง และภาพเหมือนของคุณ เมื่อปิด จะไม่มีอะไรถูกส่งไปยังบริษัท AI ใดเลย — ทุกอย่างที่คุณบันทึกด้วยการแตะยังใช้ได้ตามปกติ</li>
+        <li><em>ส่งออกข้อมูลของฉัน</em> บันทึกทุกอย่างที่คุณบันทึกไว้เป็นไฟล์เดียว <em>ลบข้อมูลทั้งหมดของฉัน</em> ลบทั้งหมดออกจากโทรศัพท์เครื่องนี้ รวมทั้งข้อมูลสำรองของคุณหากเปิดอยู่ ในเวอร์ชันใหม่ เปิด <em>ลบสิ่งที่เซิร์ฟเวอร์ของ Bloom เก็บไว้ด้วย</em> ตรงนั้น แล้วคะแนนของคุณจะถูกลบด้วย ย้อนกลับไม่ได้</li>
+        <li><em>สิ่งที่ Bloom จำได้</em> แสดงสิ่งที่ Bloom จำเกี่ยวกับคนใกล้ตัวของคุณ <em>ลืมทุกอย่างที่ Bloom เรียนรู้</em> ล้างทุกอย่างที่เธอเรียนรู้เกี่ยวกับคุณ และ <em>เสียงที่ Bloom จำได้</em> ให้คุณลืมเสียงที่เธอรู้จักได้</li>
+        <li>ข้อมูลสำรองของคุณคือสำเนา Bloom ที่ล็อกไว้ใน <em>Google Drive</em> ของคุณเอง: ในโทรศัพท์เครื่องใหม่ ติดตั้ง Bloom แล้วแตะ <em>กู้คืน Bloom ของฉัน</em> เมื่อคุณปิด สำเนาจะถูกลบ หากการสำรองความทรงจำแบบเดิมบนเซิร์ฟเวอร์ของ Bloom ยังเปิดอยู่ เมื่อปิดแล้วสำเนาของมันก็จะถูกลบเช่นกัน</li>
+        <li><em>ล็อกแอป</em> ตั้ง PIN 4 หลักที่ Bloom จะถามทุกครั้งที่เปิด — เป็นเพียงตัวล็อกบนหน้าจอ ไม่ได้เข้ารหัสข้อมูลของคุณ</li>
+        <li><em>ฉัน</em> → <em>สรุปของฉัน</em> รวมบันทึกของคุณเองไว้ในที่เดียว เก็บไว้หรือพิมพ์ได้</li>
+      </ol>
+      <div class="good">
+        <h3 class="g-lbl">ควรรู้</h3>
+        <p>อะไรออกจากโทรศัพท์ เมื่อไร และเพราะอะไร: <a href="/th/privacy-android.html">สรุปความเป็นส่วนตัว</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-sec" id="points">
+  <div class="wrap guide-split">
+    <div class="guide-text">
+      <h2>คะแนนของคุณ</h2>
+      <h3 class="g-lbl">ช่วยอะไรคุณ</h3>
+      <p>ทุกอย่างที่คุณบันทึกใช้ได้ฟรี รวมถึงคำตอบในแชตสูงสุดวันละสามครั้ง การโทรกับ Bloom คำตอบเพิ่มเติม และภาพเหมือนของคุณใช้คะแนน — และ Bloom แสดงว่าแต่ละอย่างใช้กี่คะแนนก่อนที่คุณจะใช้</p>
+      <h3 class="g-lbl">อยู่ตรงไหน</h3>
+      <p class="path"><span>ฉัน</span> <span class="arr" aria-hidden="true">→</span> <span>คะแนนของคุณ</span></p>
+      <h3 class="g-lbl">ใช้อย่างไร</h3>
+      <ol class="steps">
+        <li><em>ฉัน</em> → <em>คะแนนของคุณ</em> — หรือแตะคะแนนใต้ชื่อของคุณ — แสดงยอดคงเหลือ โทรได้ประมาณกี่นาที <em>เดือนนี้</em> และ <em>ทุกรายการ</em></li>
+        <li>คุณได้ 2,000 คะแนนตอนเริ่มต้น ครั้งเดียวต่อโทรศัพท์ ชวนเพื่อน: <em>พวกเรา</em> → ปุ่ม + ท้ายวงของคุณ (<em>ชวนเพื่อน</em>) → <em>แชร์โค้ดของฉัน</em> เมื่อเพื่อนเข้าร่วมด้วยโค้ดของคุณ คุณทั้งคู่ได้คนละ 1,000 — และ 10% ของทุกแพ็กที่เพื่อนซื้อเป็นของคุณ</li>
+        <li>Bloom แสดงราคาก่อนคุณใช้คะแนน: ใต้ <em>โทรหา Bloom</em> ในหน้า Bloom เหนือช่องพิมพ์เมื่อคำตอบฟรีของวันนี้หมดแล้ว และที่ภาพเหมือนก่อน <em>วาดเลย</em> ถ้าคะแนนไม่พอ Bloom จะบอก และไม่มีการหักคะแนนใดๆ</li>
+        <li>ภาพเหมือนของคุณ: แตะรูปของคุณที่ด้านบนของหน้า <em>ฉัน</em> (<em>รูปของคุณ</em>) → <em>วาดจากรูปถ่าย</em> แล้วเลือกรูปถ่าย</li>
+        <li>ซื้อคะแนนเพิ่มเป็นแพ็กได้ใต้ยอดคงเหลือใน <em>คะแนนของคุณ</em>: หน้าชำระเงินของ Google Play จะเปิดขึ้นและแสดงราคาตามที่คุณอยู่ Bloom ไม่เห็นบัตรของคุณเลย คะแนนไม่มีวันหมดอายุ และไม่มีการสมัครสมาชิก</li>
+        <li>หลังติดตั้งใหม่ คะแนนของคุณจะกลับมาเอง: Bloom เก็บไว้สำหรับโทรศัพท์ของคุณ ถ้าไม่กลับมา <a href="/th/support.html">เขียนถึงเรา</a> พร้อมใบเสร็จจากสโตร์ แล้วเราจะแก้ไขให้ค่ะ</li>
+      </ol>
+    </div>
+    <figure class="phone" data-screen="points"><img src="/img/screens/th/points.webp" width="390" height="844" alt="คะแนนของคุณในแอป: ยอดคงเหลือและโทรได้ประมาณกี่นาที เดือนนี้ และทุกรายการ" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="wrap section narrow" id="guide-end">
+  <p class="fine">Bloom ให้ข้อมูลทั่วไป ไม่ใช่คำแนะนำทางการแพทย์ และไม่ใช่วิธีคุมกำเนิด เรื่องสุขภาพทุกเรื่อง โปรดปรึกษาแพทย์หรือพยาบาลผดุงครรภ์ของคุณ ในกรณีฉุกเฉิน โทรหาหมายเลขฉุกเฉินในพื้นที่ของคุณ</p>
+  <p>ในแอปไม่เหมือนที่เขียนไว้ตรงนี้ หรือยังติดอยู่? <a href="/th/support.html">เขียนถึงเรา</a> — มีคนอ่านทุกข้อความค่ะ</p>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <p class="tagline">Bloom — เพื่อนคู่ใจในทุกช่วงของการเป็นแม่</p>
+  <p><a href="/th/support.html">ช่วยเหลือ</a> · <a href="/th/guide-android.html">คู่มือ</a> · <a href="/th/privacy-android.html">ความเป็นส่วนตัว</a> · <a href="/privacy-android.html">นโยบายความเป็นส่วนตัว (ภาษาอังกฤษ)</a> · <a href="/privacy-android.html#health-data">ข้อมูลสุขภาพผู้บริโภค (ภาษาอังกฤษ)</a> · <a href="/terms.html">ข้อกำหนดการใช้งาน (ภาษาอังกฤษ)</a> · <a href="mailto:support@bloomdays.family">support@bloomdays.family</a></p>
+  <p class="fine">Bloom ให้ข้อมูลทั่วไป ไม่ใช่คำแนะนำทางการแพทย์ Bloom ไม่ใช่เครื่องมือแพทย์และไม่ใช่วิธีคุมกำเนิด</p>
+  <p class="fine">© 2026 Bloom</p>
+</div></footer>
+</body>
+</html>
