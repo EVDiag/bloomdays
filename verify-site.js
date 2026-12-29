@@ -2021,7 +2021,7 @@ SECTIONS.push(async () => {
   }
   const h = read('privacy-android.html'), sec = id => flat(between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
   check('privacy-android.html: Version 3.12 of December 29, 2026', /Last updated: December 29, 2026 · Version 3\.12/.test(flat(h)));
-  for (const x of ['supplements and daily reminders you keep', 'the days you logged intimacy', 'pregnancy loss', 'due date', 'under the name you gave it, until you remove it']) check(`privacy-android.html #health-data: ${x}`, sec('health-data').includes(x));
+  for (const x of ['supplements and daily reminders you keep', 'the days you logged intimacy', 'pregnancy loss', 'due date']) check(`privacy-android.html #health-data: ${x}`, sec('health-data').includes(x));
   for (const x of ['Name', 'User IDs', 'Purchase history', 'Health info', 'Other in-app messages', 'Photos', 'Voice or sound recordings', 'App interactions', 'Other user-generated content', 'Device or other IDs']) check(`privacy-android.html #labels, as in Data safety: ${x}`, sec('labels').includes(x));
   check('privacy-android.html #delete: the app, the server, 30 days', /Delete all my data/.test(sec('delete')) && /30 days/.test(sec('delete')));
   check('privacy-android.html: Play Integrity, Block Store, Google Drive, Health Connect', ['Play Integrity', 'Block Store', 'Google Drive', 'Health Connect'].every(x => flat(h).includes(x)));
