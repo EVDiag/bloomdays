@@ -28,5 +28,16 @@
   "guide.privacy.for": "Your days stay on your phone. Here you decide whether Bloom's AI is used, keep a locked backup in your own <em>{{app:bk.where.drive}}</em>, take your days with you or wipe them, and choose what Bloom keeps.",
   "guide.privacy.step4": "Your backup keeps a locked copy of your Bloom in your own <em>{{app:bk.where.drive}}</em>: on a new phone, install Bloom and tap <em>{{app:onb.welcome.restore}}</em>. Turning it off deletes the copy. If the older memory backup on Bloom's server is still on, turning that off deletes its copy too.",
   "guide.privacy.step6": "<em>{{app:nav.me}}</em> → <em>{{app:menu.summary}}</em> puts your own notes in one place, to keep or print.",
-  "guide.points.step5": "More points come in packs, under your balance in <em>{{app:menu.pts}}</em>: Google Play's own sheet opens and shows the price where you live. Bloom never sees your card. Points never run out, and there is no subscription."
+  "guide.points.step5": "More points come in packs, under your balance in <em>{{app:menu.pts}}</em>: Google Play's own sheet opens and shows the price where you live. Bloom never sees your card. Points never run out, and there is no subscription.",
+  "foot.warn": "Bloom is general information. Bloom is not a medical device.",
+  "warn.general": "Bloom is general information, and its dates are only estimates.",
+  "warn.device.p": "It does not diagnose, treat, cure, or prevent any medical condition. It is a personal diary with general information, and it never replaces a professional. For advice, diagnosis or treatment, please consult a healthcare professional. Dates and fertile days are only estimates, so please don't rely on them to prevent a pregnancy.",
+  "warn.askDoctor": "For anything about your health, please ask a healthcare professional.",
+  "guide.trying.good": "The fertile window is only an estimate, so please don't rely on it to prevent a pregnancy.",
+  "guide.pregnant.good": "If you feel fewer movements than usual, or they slow down or stop, call your maternity unit straight away, any hour. You will not be wasting anyone's time.",
+  "guide.ask.for": "Write to Bloom, or call her and talk. She answers in plain words, remembers what you have told her, and says when something needs a professional.",
+  "guide.ask.good": "Bloom's answers are general information. {{{ask.flow}}}",
+  "sum.contact": "Roman Franta, Bloom · support@bloomdays.family · Bloom is general information and not a medical device.",
+  "sum.fd.p1": "Before a photo is sent, your phone draws it again: smaller, and without the place and time it keeps in a photo. Everything you can see in the photo goes along, so please leave out what you don't want to send, such as a face, or a name on a receipt or a sticker. If no answer comes back, the same photo can be sent again.",
+  "sum.fd.p3": "In the same way Anthropic writes down the numbers printed on a supplement's label; those you confirm stay on your phone. Please photograph only food and supplements: any other photo has still been sent, even when nothing of it is shown or kept. With <em>{{app:nu.wk}}</em> you choose which meals of the last seven days go, 25 at most: their words go to Anthropic without the day, the time, your name or your supplements, and calories, iron, folate, calcium, protein and fibre come back into your meals on your phone."
 }

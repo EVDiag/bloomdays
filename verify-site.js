@@ -1988,8 +1988,8 @@ SECTIONS.push(async () => {
   if (!section(36, "Android's own pages and the menu's choice")) return;
   const B = require(path.join(ROOT, 'build.js')), flat = h => textOf(h).replace(/\s+/g, ' ').trim(), LL = ['en', 'cs', 'ru', 'th', 'zh'];
   const OTHER = /iphone|\bios\b|apple|icloud|app store|keychain|klíčen|связк|钥匙串|devicecheck|\[\[|\|\|/i;   // nothing of the other phone, no marker of the builder
-  const GONE = { en: /check-up|health summary|\bsex\b|your medicines|\bpill\b|medication|prescription/i, cs: /prohlídk|zdravotní přehled|\bsex\b|tvoje léky|léky a|pilulk/i, ru: /(?<![а-яё])осмотр|сводка о здоровье|(?<![а-яё])секс(?![а-яё])|лекарства и|приёмы у врача|таблетк/i,
-    th: /นัดตรวจ|สรุปสุขภาพ|ยาและ|ยาคุม/, zh: /检查要去|产检|健康摘要|性生活|药物和|避孕药/ };
+  const GONE = { en: /check-up|health summary|\bsex\b|your medicines|\bpill\b|medication|prescription|medicine|contracept|birth control|doctor|midwife|pharmac/i, cs: /prohlídk|zdravotní přehled|\bsex\b|tvoje léky|léky a|pilulk|antikoncep|lékař|lékárn|účinná látka|porodní asist/i, ru: /(?<![а-яё])осмотр|сводка о здоровье|(?<![а-яё])секс(?![а-яё])|лекарства и|приёмы у врача|таблетк|контрацеп|врач|акушер|лекарств|аптеч/i,
+    th: /นัดตรวจ|สรุปสุขภาพ|ยาและ|ยาคุม|คุมกำเนิด|แพทย์หรือ|ผดุงครรภ์|ซองยา|ฉลากยา/, zh: /检查要去|产检|健康摘要|性生活|药物|避孕|医生|助产士|药房|药品/ };
   const SUM = { en: 'My summary', cs: 'Moje shrnutí', ru: 'Моя сводка', th: 'สรุปของฉัน', zh: '我的摘要' };
   const NAV = { en: ['', 'Privacy'], cs: ['/cs', 'Soukromí'], ru: ['/ru', 'Приватность'], th: ['/th', 'ความเป็นส่วนตัว'], zh: ['/zh', '隐私'] };
   for (const l of LL) {

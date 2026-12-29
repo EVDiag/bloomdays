@@ -30,5 +30,16 @@
   "guide.privacy.for": "Tvoje dny zůstávají v telefonu. Tady rozhodneš, jestli se používá AI v Bloom, zapneš si zamčenou zálohu ve vlastním účtu (<em>{{app:bk.where.drive}}</em>), vezmeš si své dny s sebou nebo je smažeš a vybereš, co si Bloom ponechá.",
   "guide.privacy.step4": "Tvoje záloha uchová zamčenou kopii tvého Bloom ve tvém vlastním účtu (<em>{{app:bk.where.drive}}</em>): na novém telefonu nainstaluj Bloom a klepni na <em>{{app:onb.welcome.restore}}</em>. Když ji vypneš, kopie se smaže. Pokud máš ještě zapnutou starší zálohu paměti na serveru Bloom, po jejím vypnutí se smaže i její kopie.",
   "guide.privacy.step6": "<em>{{app:nav.me}}</em> → <em>{{app:menu.summary}}</em> dá tvoje vlastní záznamy na jedno místo, k uložení nebo k tisku.",
-  "guide.points.step5": "Další body koupíš v balíčcích pod svým zůstatkem v části <em>{{app:menu.pts}}</em>: otevře se platba přímo v Google Play a ukáže cenu tam, kde žiješ. Bloom tvou kartu nikdy nevidí. Body nepropadají a není tu žádné předplatné."
+  "guide.points.step5": "Další body koupíš v balíčcích pod svým zůstatkem v části <em>{{app:menu.pts}}</em>: otevře se platba přímo v Google Play a ukáže cenu tam, kde žiješ. Bloom tvou kartu nikdy nevidí. Body nepropadají a není tu žádné předplatné.",
+  "foot.warn": "Bloom poskytuje obecné informace. Bloom není zdravotnický prostředek.",
+  "warn.general": "Bloom poskytuje obecné informace a její termíny jsou jen odhad.",
+  "warn.device.p": "Žádné onemocnění nediagnostikuje, neléčí, nevyléčí ani mu nepředchází. Je to osobní deník s obecnými informacemi a nikdy nenahrazuje odborníka. S radou, diagnózou nebo léčbou se prosím obrať na zdravotníka. Termíny a plodné dny jsou jen odhad, proto na ně nespoléhej, když nechceš otěhotnět.",
+  "warn.askDoctor": "Se vším, co se týká tvého zdraví, se prosím obrať na zdravotníka.",
+  "guide.trying.good": "Plodné okno je jen odhad, proto na něj nespoléhej, když nechceš otěhotnět.",
+  "guide.pregnant.good": "Když cítíš méně pohybů než obvykle, nebo se zpomalí či ustanou, zavolej hned do porodnice, v kteroukoli hodinu. Nikoho tím zbytečně neobtěžuješ.",
+  "guide.ask.for": "Napiš Bloom, nebo jí zavolej a mluv. Odpovídá srozumitelně, pamatuje si, co jsi jí řekla, a řekne ti, kdy je potřeba odborník.",
+  "guide.ask.good": "Odpovědi Bloom jsou obecné informace. {{{ask.flow}}}",
+  "sum.contact": "Roman Franta, Bloom · support@bloomdays.family · Bloom poskytuje obecné informace a není zdravotnický prostředek.",
+  "sum.fd.p1": "Než se fotka odešle, telefon ji překreslí: zmenší ji a vynechá místo a čas, které k fotce ukládá. Odešle se ale všechno, co je na fotce vidět, proto na ní prosím nenech nic, co posílat nechceš, třeba obličej nebo jméno na účtence či na nálepce. Když odpověď nepřijde, může se stejná fotka odeslat znovu.",
+  "sum.fd.p3": "Stejně tak Anthropic vypíše čísla vytištěná na etiketě doplňku stravy; ta, která potvrdíš, zůstanou v tvém telefonu. Foť prosím jen jídlo a doplňky stravy: každá jiná fotka se už také odeslala, i když z ní Bloom nic neukáže ani neuloží. Když klepneš na <em>{{app:nu.wk}}</em>, vybereš, která jídla za posledních sedm dní se pošlou, nejvýše 25: jejich slova jdou do Anthropic bez dne, času, tvého jména a tvých doplňků a do tvých jídel v telefonu se vrátí kalorie, železo, foláty, vápník, bílkoviny a vláknina."
 }

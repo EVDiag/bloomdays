@@ -30,5 +30,16 @@
   "guide.privacy.for": "你的日子留在你的手机上。在这里，你可以决定是否使用 Bloom 的 AI，在你自己的<em>{{app:bk.where.drive}}</em>中保留一份加密备份，带走或清除你的日子，并决定 Bloom 保留什么。",
   "guide.privacy.step4": "你的备份会把一份加密的 Bloom 副本保存在你自己的<em>{{app:bk.where.drive}}</em>中：换新手机时，安装 Bloom 后点按<em>{{app:onb.welcome.restore}}</em>。关闭它，副本就会删除。如果 Bloom 服务器上旧的记忆备份还开着，关闭后它的副本也会删除。",
   "guide.privacy.step6": "<em>{{app:nav.me}}</em> → <em>{{app:menu.summary}}</em>把你自己的记录放在一处，可以保存或打印。",
-  "guide.points.step5": "更多积分按包购买，就在<em>{{app:menu.pts}}</em>里余额的下方：会打开 Google Play 自己的付款页面，并显示你所在地的价格。Bloom 从不会看到你的银行卡。积分永不过期，也没有订阅。"
+  "guide.points.step5": "更多积分按包购买，就在<em>{{app:menu.pts}}</em>里余额的下方：会打开 Google Play 自己的付款页面，并显示你所在地的价格。Bloom 从不会看到你的银行卡。积分永不过期，也没有订阅。",
+  "foot.warn": "Bloom 提供的是一般信息。Bloom 不是医疗器械。",
+  "warn.general": "Bloom 提供的是一般信息，其中的日期只是估算。",
+  "warn.device.p": "它不诊断、不治疗、不治愈，也不预防任何疾病。它是一本个人日记，附有一般性信息，绝不能代替专业人士。如需建议、诊断或治疗，请咨询专业医护人员。日期和易孕日只是估算，请不要靠它们来避免怀孕。",
+  "warn.askDoctor": "任何关于你健康的问题，请咨询专业医护人员。",
+  "guide.trying.good": "易孕期只是估算，请不要靠它来避免怀孕。",
+  "guide.pregnant.good": "如果你感觉胎动比平时少，或者变慢、停止，请立刻给产科病房打电话，任何时间都可以。你不会给任何人添麻烦。",
+  "guide.ask.for": "给 Bloom 写信，或者打电话和她聊。她用平实的话回答，记得你告诉过她的事，也会告诉你什么时候需要找专业人士。",
+  "guide.ask.good": "Bloom 的回答是一般信息。{{{ask.flow}}}",
+  "sum.contact": "Roman Franta, Bloom · support@bloomdays.family · Bloom 提供的是一般信息，不是医疗器械。",
+  "sum.fd.p1": "发送之前，你的手机会重新绘制照片：把它缩小，并去掉照片里保存的地点和时间。但照片里看得见的一切都会一起发送，所以请不要拍进你不想发送的内容，比如人脸，或收据或贴纸上的名字。如果没有收到回答，同一张照片可能会再次发送。",
+  "sum.fd.p3": "Anthropic 也以同样的方式抄下补充剂标签上印着的数字；你确认过的数字留在你的手机里。请只拍食物和补充剂：其他照片同样已经发送出去了，即使 Bloom 不显示也不保存其中任何内容。点<em>{{app:nu.wk}}</em>时，由你选择发送最近七天中的哪些餐，最多 25 餐：它们的文字会发给 Anthropic，不带日期、时间、你的名字和你的补充剂；热量、铁、叶酸、钙、蛋白质和膳食纤维会回到你手机上的餐食里。"
 }
