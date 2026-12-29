@@ -32,7 +32,7 @@
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/th/index.html"><img src="/img/paint/logo.webp" width="40" height="40" alt=""> <span>Bloom</span></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">เมนู</button>
-  <nav id="site-nav" class="site-nav" aria-label="หลัก"><a href="/th/index.html#chapters">บท</a><a href="/th/index.html#ask">ถาม Bloom</a><a href="/th/index.html#family">ครอบครัว</a><a href="/th/privacy.html">ความเป็นส่วนตัว</a><a href="/th/support.html">ช่วยเหลือ</a></nav>
+  <nav id="site-nav" class="site-nav" aria-label="หลัก"><a href="/th/index.html#chapters">บท</a><a href="/th/index.html#ask">ถาม Bloom</a><a href="/th/index.html#family">ครอบครัว</a><details class="nav-pick"><summary>ความเป็นส่วนตัว</summary><span class="nav-pick-list"><a href="/th/privacy-android.html">Android</a><a href="/th/privacy.html?iphone">iPhone</a></span></details><a href="/th/support.html">ช่วยเหลือ</a></nav>
   <nav class="lang-switch" aria-label="ภาษา"><a href="/guide.html" hreflang="en" lang="en">EN</a><span aria-hidden="true"> · </span><a href="/cs/guide.html" hreflang="cs" lang="cs">CS</a><span aria-hidden="true"> · </span><a href="/ru/guide.html" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><a href="/th/guide.html" hreflang="th" lang="th" aria-current="true">TH</a><span aria-hidden="true"> · </span><a href="/zh/guide.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
 </div></header>
 <aside class="device-note" aria-label="ข้อความสำคัญ"><div class="wrap"><p><strong data-t="warn.device.t">Bloom ไม่ใช่เครื่องมือแพทย์</strong> <span data-t="warn.device.p">Bloom ไม่ได้วินิจฉัย รักษา ทำให้หายขาด หรือป้องกันโรคหรือภาวะทางการแพทย์ใด ๆ Bloom เป็นสมุดบันทึกส่วนตัวที่มีข้อมูลทั่วไป ไม่มีส่วนใดมีไว้เพื่อเป็นคำแนะนำทางการแพทย์ หรือคำแนะนำเรื่องอาหาร สุขภาพทางเพศและการเจริญพันธุ์ การตั้งครรภ์ การเป็นแม่ หรือสุขภาพจิต Bloom ไม่สามารถใช้แทนผู้เชี่ยวชาญได้ หากต้องการคำแนะนำ การวินิจฉัย หรือการรักษา โปรดปรึกษาแพทย์หรือพยาบาลผดุงครรภ์ของคุณ วันที่และวันเจริญพันธุ์เป็นเพียงการประมาณ ไม่ใช่วิธีคุมกำเนิด</span></p></div></aside>
@@ -94,7 +94,7 @@
         <li><em>วันนี้</em> แสดงวันที่ของรอบ ช่วงของรอบ — เช่น <em>ช่วงเจริญพันธุ์</em> — และประจำเดือนครั้งถัดไปน่าจะมาเมื่อไร</li>
         <li><em>เส้นทาง</em> มีทั้งเดือน แตะวันใดก็ได้เพื่อดู บันทึก หรือเพิ่มนัดหมาย</li>
         <li>จะแก้วันของประจำเดือน แตะที่ประจำเดือนในหน้า <em>วันนี้</em> (<em>ประจำเดือนของคุณ</em>): <em>วันแรก</em> <em>วันสุดท้าย</em> หรือ <em>ลบประจำเดือนครั้งนี้</em> ส่วนครั้งก่อนๆ: <em>เส้นทาง</em> → วันนั้น → <em>แก้ไขประจำเดือนครั้งนี้</em></li>
-        <li>มีนัดหมาย? + → <em>นัดหมาย</em> แล้วเลือกวัน จะแก้หรือลบภายหลัง: <em>เส้นทาง</em> → วันนั้น → แตะที่นัดหมาย</li>
+        <li>มีนัดตรวจ? + → <em>นัดหมาย</em> แล้วเลือกวัน จะแก้หรือลบภายหลัง: <em>เส้นทาง</em> → วันนั้น → แตะที่นัดหมาย</li>
       </ol>
     </div>
     <figure class="phone" data-screen="cycle-today"><img src="/img/screens/th/cycle-today.webp" width="390" height="844" alt="วันนี้ในบทรอบเดือน: วันของรอบ ช่วงของรอบ และสิ่งที่ Bloom คาดว่าจะมาถึง" loading="lazy"></figure>
@@ -209,7 +209,7 @@
         <li>บันทึกส่วนอื่นของวันแบบเดียวกัน: <em>อาการ</em> และ <em>อารมณ์</em></li>
         <li>ถ้ายังมีประจำเดือน: + → <em>ประจำเดือนเริ่มแล้ว</em> เมื่อเริ่มมา และในวันแรกที่ไม่มีเลือดออก + → <em>ประจำเดือนของคุณ</em> → <em>วันนี้ไม่มีเลือดออก</em></li>
         <li><em>เส้นทาง</em> มีทั้งเดือน แตะวันใดก็ได้เพื่อดู บันทึก หรือเพิ่มนัดหมาย</li>
-        <li><em>ฉัน</em> → <em>สรุปสุขภาพ</em> (บนโทรศัพท์ที่มี Google Play ชื่อว่า “สรุปของฉัน”) รวมบันทึกของคุณไว้ในที่เดียว เพื่อเก็บไว้ พิมพ์ หรือให้คนอื่นดู</li>
+        <li><em>ฉัน</em> → <em>สรุปสุขภาพ</em> ทำสรุปส่วนตัวไว้ให้แพทย์ดู</li>
       </ol>
     </div>
     <figure class="phone" data-screen="peri-today"><img src="/img/screens/th/peri-today.webp" width="390" height="844" alt="วันนี้ในวัยหมดประจำเดือน: อาการ อาการร้อนวูบวาบ และอารมณ์ของวันนี้" loading="lazy"></figure>
@@ -279,7 +279,7 @@
         <li><em>สิ่งที่ Bloom จำได้</em> แสดงสิ่งที่ Bloom จำเกี่ยวกับคนใกล้ตัวของคุณ <em>ลืมทุกอย่างที่ Bloom เรียนรู้</em> ล้างทุกอย่างที่เธอเรียนรู้เกี่ยวกับคุณ และ <em>เสียงที่ Bloom จำได้</em> ให้คุณลืมเสียงที่เธอรู้จักได้</li>
         <li>ข้อมูลสำรองของคุณคือสำเนา Bloom ที่ล็อกไว้ใน <em>Google Drive</em> หรือ <em>iCloud</em> ของคุณเอง: ในโทรศัพท์เครื่องใหม่ ติดตั้ง Bloom แล้วแตะ <em>กู้คืน Bloom ของฉัน</em> เมื่อคุณปิด สำเนาจะถูกลบ หากการสำรองความทรงจำแบบเดิมบนเซิร์ฟเวอร์ของ Bloom ยังเปิดอยู่ เมื่อปิดแล้วสำเนาของมันก็จะถูกลบเช่นกัน</li>
         <li><em>ล็อกแอป</em> ตั้ง PIN 4 หลักที่ Bloom จะถามทุกครั้งที่เปิด — เป็นเพียงตัวล็อกบนหน้าจอ ไม่ได้เข้ารหัสข้อมูลของคุณ</li>
-        <li><em>ฉัน</em> → <em>สรุปสุขภาพ</em> (บนโทรศัพท์ที่มี Google Play ชื่อว่า “สรุปของฉัน”) รวมบันทึกของคุณไว้ในที่เดียว เพื่อเก็บไว้ พิมพ์ หรือให้คนอื่นดู</li>
+        <li><em>ฉัน</em> → <em>สรุปสุขภาพ</em> ทำสรุปส่วนตัวไว้ให้แพทย์หรือพยาบาลผดุงครรภ์ดู</li>
       </ol>
       <div class="good">
         <h3 class="g-lbl">ควรรู้</h3>

@@ -30,7 +30,7 @@
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/zh/index.html"><img src="/img/paint/logo.webp" width="40" height="40" alt=""> <span>Bloom</span></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-  <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="/zh/index.html#chapters">篇章</a><a href="/zh/index.html#ask">问问 Bloom</a><a href="/zh/index.html#family">家人</a><a href="/zh/privacy.html" aria-current="page">隐私</a><a href="/zh/support.html">支持</a></nav>
+  <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="/zh/index.html#chapters">篇章</a><a href="/zh/index.html#ask">问问 Bloom</a><a href="/zh/index.html#family">家人</a><details class="nav-pick"><summary aria-current="page">隐私</summary><span class="nav-pick-list"><a href="/zh/privacy-android.html">Android</a><a href="/zh/privacy.html?iphone" aria-current="page">iPhone</a></span></details><a href="/zh/support.html">支持</a></nav>
   <nav class="lang-switch" aria-label="语言"><a href="/index.html" hreflang="en" lang="en">EN</a><span aria-hidden="true"> · </span><a href="/cs/privacy.html" hreflang="cs" lang="cs">CS</a><span aria-hidden="true"> · </span><a href="/ru/privacy.html" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><a href="/th/privacy.html" hreflang="th" lang="th">TH</a><span aria-hidden="true"> · </span><a href="/zh/privacy.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></nav>
 </div></header>
 <aside class="device-note" aria-label="重要提示"><div class="wrap"><p><strong data-t="warn.device.t">Bloom 不是医疗器械。</strong> <span data-t="warn.device.p">它不诊断、不治疗、不治愈，也不预防任何疾病。它是一本个人日记，附有一般性信息。其中任何内容都不作为医疗建议，也不作为饮食、性与生殖健康、怀孕、母婴或心理健康方面的建议。它绝不能代替专业人士。如需建议、诊断或治疗，请咨询你的医生或助产士。日期和易孕日只是估算，绝不能当作避孕方法。</span></p></div></aside>
@@ -38,7 +38,7 @@
 <section class="wrap page-head narrow">
   <h1>隐私摘要</h1>
   <p class="lede">哪些留在你的手机上，哪些会离开、谁会收到，以及你可以做什么。</p>
-  <p class="fine">隐私政策 3.12 版摘要，最后更新于 2026年12月29日。</p>
+  <p class="fine">隐私政策 3.11 版摘要，最后更新于 2026年12月28日。</p>
 </section>
 
 <section class="wrap narrow section-sm summary">
@@ -118,7 +118,7 @@
     <p>发送之前，你的手机会重新绘制照片：把它缩小，并去掉照片里保存的地点和时间。但照片里看得见的一切都会一起发送，所以请不要拍进你不想发送的内容，比如人脸，或收据、药房标签上的名字。如果没有收到回答，同一张照片可能会再次发送。</p>
     <p>Bloom 不保留照片，无论是在它的服务器上还是在你的手机里。食物、热量和你厨房的清单留在你的手机里；如果已开启备份，也在你自己的备份里。你向 Bloom 提问或给她打电话时，你厨房的清单和三餐的热量会和你的记录一起发送；你隐藏的热量不会发送。</p>
     <p>Anthropic 也以同样的方式抄下补充剂标签上印着的数字；你确认过的数字留在你的手机里。如果标签上写的是药物的有效成分，Bloom 不会显示也不会保存其中任何内容，但照片已经发送出去了，所以请不要拍药品的包装。点<em>读取我的一周</em>时，由你选择发送最近七天中的哪些餐，最多 25 餐：它们的文字会发给 Anthropic，不带日期、时间、你的名字和你的补充剂；热量、铁、叶酸、钙、蛋白质和膳食纤维会回到你手机上的餐食里。</p>
-    <p>你一周的合计、与推荐量的比较、补铁的更好时间、你的咖啡因和宝宝一周的饮食，都在你的手机上计算，不用任何 AI。在有这些功能的 iPhone 版 Bloom 里，药物的一个月和给医生或药师的页面也是这样；那一页只会到你发送或打印的地方。你向 Bloom 提问或给她打电话时，你的补充剂里有什么，以及你餐食的铁和其他数字，都不会一起发送。如果你点<em>我应该多吃些什么？</em>，你一周的数字会写进聊天里的一个问题，只有你发送时它才会离开。</p>
+    <p>你一周的合计、与推荐量的比较、补铁的更好时间、你的咖啡因和宝宝一周的饮食，都在你的手机上计算，不用任何 AI。在有这些功能的 Bloom 版本里，药物的一个月和给医生或药师的页面也是这样；那一页只会到你发送或打印的地方。你向 Bloom 提问或给她打电话时，你的补充剂里有什么，以及你餐食的铁和其他数字，都不会一起发送。如果你点<em>我应该多吃些什么？</em>，你一周的数字会写进聊天里的一个问题，只有你发送时它才会离开。</p>
   </section>
 
   <section id="ai">
@@ -154,7 +154,7 @@
 
   <section id="health-data">
     <h2>消费者健康数据</h2>
-    <p>Bloom 处理的健康数据就是上表所描述的：你的篇章、孕周和预产期，你的症状、心情、三餐及其热量、你厨房的清单和你不吃的东西、你自己输入的体重和你最近三个月的其他记录，备孕时的信号和易孕窗口，补充剂和每日提醒、iPhone 上还有药物、预约，妊娠丢失，宝宝的月龄、喂养、辅食、睡眠、尿布和体重，你的用品存量和正在运行的计时器，通话中你的声音，你的问题，以及开启时的记忆备份。在装有 Google Play 的手机上，Bloom 没有药物清单：那里只有补充剂和每日提醒，名字由你自己取。你在较早版本里输入的内容会留在那个清单里，直到你把它移除。来自体重秤的体重留在你的手机里，以及你自己备份或发送的内容里。</p>
+    <p>Bloom 处理的健康数据就是上表所描述的：你的篇章、孕周和预产期，你的症状、心情、三餐及其热量、你厨房的清单和你不吃的东西、你自己输入的体重和你最近三个月的其他记录，备孕时的信号和易孕窗口，药物和补充剂、预约，妊娠丢失，宝宝的月龄、喂养、辅食、睡眠、尿布和体重，你的用品存量和正在运行的计时器，通话中你的声音，你的问题，以及开启时的记忆备份。来自体重秤的体重留在你的手机里，以及你自己备份或发送的内容里。</p>
     <p>这些数据只用于回答、通话、你关于食物的提问和 Bloom 的记忆，只为此与 Anthropic、OpenAI 和 Cloudflare 共享——与 Anthropic 和 OpenAI 共享仅限于Bloom 的 AI开启期间——并且从不出售。Recraft 只拿到一段描述你的文字，用于画像。在家庭圈子里，你打开的内容只会到达你选择的人，并且加密，只有他们能读。你向我们举报 Bloom 的 AI 生成的内容时，只有我们会看，90 天后删除。<a href="/privacy.html#health-data">完整章节（英文）</a></p>
   </section>
 

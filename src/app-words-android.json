@@ -1,0 +1,44 @@
+{
+  "journey.month.hint": {
+    "en": "Tap a day to see it, log it, or add an appointment.",
+    "cs": "Klepni na den: uvidíš ho, můžeš do něj zapisovat nebo přidat termín.",
+    "ru": "Нажми на день, чтобы посмотреть его, сделать запись или добавить встречу.",
+    "th": "แตะวันใดก็ได้เพื่อดู บันทึก หรือเพิ่มนัดหมาย",
+    "zh": "点任意一天：查看、补记，或添加预约。"
+  },
+  "plus.appt": {
+    "en": "Appointment",
+    "cs": "Termín",
+    "ru": "Встреча",
+    "th": "นัดหมาย",
+    "zh": "预约"
+  },
+  "plus.sex": {
+    "en": "Intimacy",
+    "cs": "Intimita",
+    "ru": "Близость",
+    "th": "ความใกล้ชิด",
+    "zh": "同房"
+  },
+  "menu.summary": {
+    "en": "My summary",
+    "cs": "Moje shrnutí",
+    "ru": "Моя сводка",
+    "th": "สรุปของฉัน",
+    "zh": "我的摘要"
+  },
+  "pdf.ap": {
+    "en": "Appointments",
+    "cs": "Termíny",
+    "ru": "Встречи",
+    "th": "นัดหมาย",
+    "zh": "预约"
+  },
+  "cc.never": {
+    "en": "intimacy, test results, your weight, your notes, your supplements, the mood check and your talks with Bloom.",
+    "cs": "intimita, výsledky testů, tvoje váha, poznámky, doplňky, dotazník nálady a tvoje rozhovory s Bloom.",
+    "ru": "интимная близость, результаты тестов, твой вес, заметки, добавки, опросник настроения и твои разговоры с Bloom.",
+    "th": "ความใกล้ชิด ผลตรวจ น้ำหนักของคุณ บันทึก วิตามินเสริม แบบสำรวจอารมณ์ และบทสนทนาของคุณกับ Bloom",
+    "zh": "同房记录、检测结果、你的体重、笔记、营养补充、情绪自评，以及你和 Bloom 的对话。"
+  }
+}
