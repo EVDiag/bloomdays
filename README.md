@@ -41,15 +41,16 @@ The points numbers the site states (2,000 to start, 1,000 each side of an invite
 `guide-walk.js --check` reads `worker/wrangler.toml` and fails when a page says another number, or names a price per call minute,
 answer or portrait (the app always shows the current one). The pictures show the app as her phone does: points on, Bloom's AI allowed.
 
-## Android's own pages (`privacy-android.html`, `guide-android.html`, and the same in `cs|ru|th|zh/`)
+## Android's own pages (`privacy-android.html`, `guide-android.html`, the same in `cs|ru|th|zh/`, and `terms-android.html` in English)
 
-`privacy.html` and `guide.html` are the iPhone's; Android has a page of its own beside each, which names no iPhone and links only to Android's pages.
-Both come from one template: `[[the iPhone's words||Android's words]]` in `src/pages`, `src/i18n/android/<lang>.json` over the language's words, and
+`privacy.html`, `guide.html` and `terms.html` are the iPhone's; Android has a page of its own beside each, which names no iPhone and links only to Android's pages.
+All come from one template: `[[the iPhone's words||Android's words]]` in `src/pages`, `src/i18n/android/<lang>.json` over the language's words, and
 `src/app-words-android.json` over the app's (`build.js --app` refreshes it from the packs' `android` block). The menu's Privacy lets her pick, and an
-Android phone that opens `/privacy.html` or `/guide.html` (Bloom's own link does) goes on to Android's page, with the same `#part` (`js/site.js`,
+Android phone that opens `/privacy.html`, `/guide.html` or `/terms.html` (Bloom's own link does) goes on to Android's page, with the same `#part` (`js/site.js`,
 `androidPage`); `?iphone` keeps it on the iPhone's. Google Play links to `/privacy-android.html` and `/privacy-android.html#delete`: never rename them.
-Android's privacy page speaks in plain words, none that sounds like a doctor's app, and still names every kind of data Bloom on Android has (§36 checks
-both). It has no `#scale`: Bloom on Android has no permission to read a scale yet. That section comes back before a build with `READ_WEIGHT` reaches a phone.
+Android's pages speak in plain words, none that sounds like a doctor's app; the privacy page still names every kind of data Bloom on Android has, the terms
+keep every sentence that protects Bloom, and the guide keeps the app's own button names and whom to call when the baby moves less. The privacy page
+has no `#scale`: Bloom on Android has no permission to read a scale yet. That section comes back before a build with `READ_WEIGHT` reaches a phone.
 `verify-site.js` §36 checks all of it.
 
 ## The family link (`c/index.html`)
