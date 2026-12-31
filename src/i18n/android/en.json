@@ -8,7 +8,7 @@
   "sum.r13.who": "Bloom's server has Google verify it and keeps only a fingerprint of it (SHA-256), so the welcome points are given once per phone",
   "sum.r14.what": "A locked copy of your Bloom — never a voice",
   "sum.r14.who": "Your own {{app:bk.where.drive}}, locked on your phone first; Bloom's server never receives it",
-  "sum.r7.who": "Google takes the payment; RevenueCat tells Bloom which pack you bought, so Bloom adds its points (and 10% of them to the friend who invited you, without your name)",
+  "sum.r7.who": "Google takes the payment; RevenueCat tells Bloom which pack you bought, so Bloom adds its points (and 10% on top to the person who invited you, who sees one sum a month and never your name)",
   "sum.r9.who": "Your phone's own speech recognition (Google's) turns it into text; Bloom sends the text as a question",
   "sum.r9.long": "By Google's terms",
   "sum.bk.p1": "Off until you turn it on, during setup or in {{app:nav.me}} → {{app:menu.privacy}}: a copy of your Bloom in your own {{app:bk.where.drive}}, locked on your phone first (AES-256) with a key that stays only with your phone and its own secure backup. Google and Bloom cannot open it; Bloom's server never receives it.",
