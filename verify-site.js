@@ -288,7 +288,7 @@ async function main() {
 
 // later sections push here (kept below so the file reads in order)
 // the privacy policy that is online: its version and its date, in one place (all pages, also Android's)
-const POLICY = { v: '3.15', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
+const POLICY = { v: '3.16', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
 const TERMS = 'December 31, 2026';   // the terms' date, both versions
 const SECTIONS = [];
 
@@ -2156,6 +2156,10 @@ SECTIONS.push(async () => {
   }
   // b92: what a question and a call also carry from her three months of logs, by name (the iPhone's words || Android's plain ones)
   const LOGS = {"en": ["the results of your pregnancy tests, the movements you counted, the contractions you timed, how you are healing after a birth", "your pregnancy tests, the movements you counted, the times you took when your baby was on the way, how your body is recovering after a birth"], "cs": ["výsledky těhotenských testů, pohyby, které jsi spočítala, kontrakce, které jsi změřila, jak se hojíš po porodu", "tvoje těhotenské testy, pohyby, které jsi spočítala, časy, které sis změřila, když bylo miminko na cestě, jak se tvoje tělo zotavuje po narození miminka"], "ru": ["результаты тестов на беременность, шевеления, которые ты посчитала, схватки, которые ты засекла, как ты восстанавливаешься после родов", "твои тесты на беременность, шевеления, которые ты посчитала, время, которое ты засекла, когда малыш был на подходе, как твоё тело восстанавливается после рождения малыша"], "th": ["ผลตรวจการตั้งครรภ์ การดิ้นที่คุณนับ การบีบตัวของมดลูกที่คุณจับเวลา การฟื้นตัวหลังคลอด", "การทดสอบการตั้งครรภ์ การดิ้นที่คุณนับ เวลาที่คุณจับไว้ตอนลูกน้อยกำลังจะมา การฟื้นตัวของร่างกายหลังลูกน้อยเกิด"], "zh": ["验孕结果、你数过的胎动、你计时的宫缩、产后恢复情况", "你的验孕记录、你数过的胎动、宝宝快来时你记下的时间、宝宝出生后身体的恢复情况"]};
+  for (const a of ['', '-android']) {   // b91: the limit of one line, and a call that lost its connection
+    check(`terms${a}.html: free answers also have a limit for each internet connection`, /a daily limit for everyone together and one for each internet connection; when one of them is reached, Bloom says so/.test(textOf(read(`terms${a}.html`)).replace(/\s+/g, ' ')));
+    check(`privacy${a}.html: calls that lost their connection are counted`, /calls you have started today, how many of them lost their connection/.test(textOf(read(`privacy${a}.html`)).replace(/\s+/g, ' ')));
+  }
   for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
     const pre = l === 'en' ? '' : l + '/', hd = f => flat(between(read(f), /<section[^>]*id="health-data"[\s\S]*?<\/section>/));
     check(`${l}: sum.r8.who — free answers are counted by a daily mark of the IP address (b91)`, JSON.parse(read(`src/i18n/${l}.json`))['sum.r8.who'].includes({"en": "to limit abuse; free answers it counts by a one-way mark made from the IP address, a new one each day", "cs": "aby omezil zneužití; bezplatné odpovědi počítá podle jednosměrné značky vytvořené z IP adresy, každý den nové", "ru": "чтобы ограничить злоупотребления; бесплатные ответы он считает по односторонней метке, созданной из IP-адреса, каждый день новой", "th": "เพื่อจำกัดการใช้ในทางที่ผิด ส่วนคำตอบฟรีจะนับด้วยเครื่องหมายทางเดียวที่สร้างจากที่อยู่ IP ซึ่งเปลี่ยนใหม่ทุกวัน", "zh": "以防滥用；免费回答则按由 IP 地址生成的单向标记统计，该标记每天更换"}[l]));
