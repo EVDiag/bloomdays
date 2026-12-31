@@ -1602,7 +1602,7 @@ SECTIONS.push(async () => {
   // review I1 and 8: b74.13 counts calls by IP address (vsip) and by app ID (vsess, beside call:)
   const IPC = { cs: 'hovory', ru: 'звонки', th: 'การโทร', zh: '通话' }, IDC = { cs: 'hovorů', ru: 'звонков', th: 'การโทร', zh: '通话' };
   const ipRow = rows.find(r => r.startsWith('Technical connection data')) || '', idRow = rows.find(r => r.startsWith('How many free answers')) || '';
-  check('#leaves: calls, invite requests, new phone checks, welcome gifts, reports and deletions counted by IP address', ipRow.includes('counts calls, invite requests, new phone checks, welcome gifts, reports of what Bloom\'s AI made and deletions by IP address'), ipRow.slice(-160));
+  check('#leaves: calls, invite requests, new phone checks, welcome gifts, reports and deletions counted by IP address', ipRow.includes('counts calls, free answers, invite requests, new phone checks, welcome gifts, reports of what Bloom\'s AI made and deletions by IP address'), ipRow.slice(-160));
   check('#leaves: the counters by app ID include the calls she started today', idRow.includes('calls you have started today'), idRow.slice(0, 160));
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const w = JSON.parse(read(`src/i18n/${l}.json`));
@@ -1613,7 +1613,7 @@ SECTIONS.push(async () => {
   const en = JSON.parse(read('src/i18n/en.json'));
   check(`en: sum.version is ${POLICY.v} of ${POLICY.en}`, (en['sum.version'] || '').includes(POLICY.v) && en['sum.version'].includes(POLICY.en));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
-  check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
+  check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, free answers, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
 
 // ── §24 food in the guide (b74.16–b74.18: Your meal in every chapter, Baby food from 4 months; 2026-12-13,
@@ -2157,6 +2157,7 @@ SECTIONS.push(async () => {
   const LOGS = {"en": ["the results of your pregnancy tests, the movements you counted, the contractions you timed, how you are healing after a birth", "your pregnancy tests, the movements you counted, the times you took when your baby was on the way, how your body is recovering after a birth"], "cs": ["výsledky těhotenských testů, pohyby, které jsi spočítala, kontrakce, které jsi změřila, jak se hojíš po porodu", "tvoje těhotenské testy, pohyby, které jsi spočítala, časy, které sis změřila, když bylo miminko na cestě, jak se tvoje tělo zotavuje po narození miminka"], "ru": ["результаты тестов на беременность, шевеления, которые ты посчитала, схватки, которые ты засекла, как ты восстанавливаешься после родов", "твои тесты на беременность, шевеления, которые ты посчитала, время, которое ты засекла, когда малыш был на подходе, как твоё тело восстанавливается после рождения малыша"], "th": ["ผลตรวจการตั้งครรภ์ การดิ้นที่คุณนับ การบีบตัวของมดลูกที่คุณจับเวลา การฟื้นตัวหลังคลอด", "การทดสอบการตั้งครรภ์ การดิ้นที่คุณนับ เวลาที่คุณจับไว้ตอนลูกน้อยกำลังจะมา การฟื้นตัวของร่างกายหลังลูกน้อยเกิด"], "zh": ["验孕结果、你数过的胎动、你计时的宫缩、产后恢复情况", "你的验孕记录、你数过的胎动、宝宝快来时你记下的时间、宝宝出生后身体的恢复情况"]};
   for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
     const pre = l === 'en' ? '' : l + '/', hd = f => flat(between(read(f), /<section[^>]*id="health-data"[\s\S]*?<\/section>/));
+    check(`${l}: sum.r8.who — free answers are counted by IP address too (b91)`, JSON.parse(read(`src/i18n/${l}.json`))['sum.r8.who'].includes({"en": "counts calls, free answers, invite requests", "cs": "počítá hovory, bezplatné odpovědi, požadavky", "ru": "считает звонки, бесплатные ответы, запросы", "th": "ยังนับการโทร คำตอบฟรี คำขอเชิญ", "zh": "统计通话、免费回答、邀请请求"}[l]));
     LOGS[l].forEach((x, i) => check(`${pre}privacy${i ? '-android' : ''}.html #health-data: tests, movements, the times at a birth, healing (b92)`, hd(`${pre}privacy${i ? '-android' : ''}.html`).includes(x), hd(`${pre}privacy${i ? '-android' : ''}.html`).slice(0, 500)));
   }
   for (const f of ['terms.html', 'terms-android.html']) check(`${f} #points: dinners for the week use points`, /food photos, ideas to cook and dinners for the week/.test(flat(between(read(f), /<section[^>]*id="points"[\s\S]*?<\/section>/))));

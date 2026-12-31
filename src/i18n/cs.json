@@ -248,7 +248,7 @@
   "sum.r7.long": "Podle jejich zásad; Bloom tvoji kartu nikdy nevidí",
   "sum.r8.what": "Technické údaje o připojení (tvoje IP adresa, čas, verze Bloom)",
   "sum.r8.when": "S každým požadavkem",
-  "sum.r8.who": "Cloudflare, který provozuje server Bloom, aby ho doručil a chránil; server Bloom také počítá hovory, požadavky na pozvánky, nová ověření telefonů, rodinné odkazy, uvítací dárky, nahlášení toho, co vytvořila AI, a mazání podle IP adresy, aby omezil zneužití",
+  "sum.r8.who": "Cloudflare, který provozuje server Bloom, aby ho doručil a chránil; server Bloom také počítá hovory, bezplatné odpovědi, požadavky na pozvánky, nová ověření telefonů, rodinné odkazy, uvítací dárky, nahlášení toho, co vytvořila AI, a mazání podle IP adresy, aby omezil zneužití",
   "sum.r8.long": "Krátké záznamy Cloudflare; počítadla se pravidelně mažou",
   "sum.r9.what": "Tvoje vyslovená otázka",
   "sum.r9.when": "Když místo psaní klepneš na mikrofon",
