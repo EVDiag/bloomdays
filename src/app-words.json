@@ -254,7 +254,7 @@
   "now.kicks.none": {
     "en": "count kicks",
     "cs": "počítat kopání",
-    "ru": "посчитать толчки",
+    "ru": "посчитать шевеления",
     "th": "นับการดิ้น",
     "zh": "数胎动"
   },
@@ -546,11 +546,11 @@
     "zh": "OpenAI"
   },
   "ai.r2.s": {
-    "en": "During a call with Bloom: your voice, what you both say, and the same logs, lists and memory, so Bloom can answer.",
-    "cs": "Během hovoru s Bloom: tvůj hlas, co si obě řeknete, a stejné záznamy, seznamy a paměť, aby ti Bloom mohla odpovědět.",
-    "ru": "Во время звонка с Bloom: твой голос, всё, что вы обе говорите, и те же записи, списки и память, чтобы Bloom могла ответить.",
-    "th": "ระหว่างโทรคุยกับ Bloom: เสียงของคุณ สิ่งที่ทั้งสองฝ่ายพูด และบันทึก รายการ กับความทรงจำชุดเดียวกัน เพื่อให้ Bloom ตอบได้",
-    "zh": "和 Bloom 通话时：你的声音、你们双方说的话，以及同样的记录、清单和记忆，好让 Bloom 能回答。"
+    "en": "During a call with Bloom: your voice and any other the phone hears, what is said, and the same logs, lists and memory, so Bloom can answer.",
+    "cs": "Během hovoru s Bloom: tvůj hlas a každý další, který telefon slyší, všechno, co se řekne, a stejné záznamy, seznamy a paměť, aby ti Bloom mohla odpovědět.",
+    "ru": "Во время звонка с Bloom: твой голос и любой другой, который слышит телефон, всё, что говорится, и те же записи, списки и память, чтобы Bloom могла ответить.",
+    "th": "ระหว่างโทรคุยกับ Bloom: เสียงของคุณและเสียงอื่นที่โทรศัพท์ได้ยิน สิ่งที่พูดกัน และบันทึก รายการ กับความทรงจำชุดเดียวกัน เพื่อให้ Bloom ตอบได้",
+    "zh": "和 Bloom 通话时：你的声音和手机听到的其他声音、通话中说的话，以及同样的记录、清单和记忆，好让 Bloom 能回答。"
   },
   "ai.r3.h": {
     "en": "Recraft",
@@ -574,11 +574,11 @@
     "zh": "留在你的手机上"
   },
   "ai.r4.s": {
-    "en": "Your other photos and Bloom's print of your voice. Bloom's own server passes your words on and keeps none of your questions or calls. Only what you report to support is kept, for 90 days.",
-    "cs": "Tvoje ostatní fotky a otisk tvého hlasu, podle kterého tě Bloom pozná. Server Bloom tvá slova jen předá dál a neukládá žádné tvé otázky ani hovory. Jen to, co nahlásíš podpoře, si nechá 90 dní.",
-    "ru": "Остальные твои фото и отпечаток твоего голоса, по которому Bloom тебя узнаёт. Собственный сервер Bloom только передаёт твои слова дальше и не хранит ни твоих вопросов, ни звонков. Только то, о чём ты сообщишь в поддержку, он хранит 90 дней.",
-    "th": "รูปถ่ายอื่น ๆ ของคุณและลายเสียงของคุณที่ Bloom ใช้จดจำคุณ เซิร์ฟเวอร์ของ Bloom แค่ส่งต่อคำพูดของคุณ และไม่เก็บคำถามหรือการโทรของคุณไว้เลย มีเพียงสิ่งที่คุณรายงานถึงฝ่ายช่วยเหลือเท่านั้นที่เก็บไว้ 90 วัน",
-    "zh": "你的其他照片和 Bloom 用来认出你的声纹。Bloom 自己的服务器只转发你的话，不保存你的任何问题或通话。只有你举报给客服的内容会保留 90 天。"
+    "en": "Your other photos, Bloom's print of your voice, and the prints of any other voices she knows. Bloom's own server passes your words on and keeps none of your questions or calls. Only what you report to support is kept, for 90 days.",
+    "cs": "Tvoje ostatní fotky, otisk tvého hlasu, podle kterého tě Bloom pozná, a otisky dalších hlasů, které zná. Server Bloom tvá slova jen předá dál a neukládá žádné tvé otázky ani hovory. Jen to, co nahlásíš podpoře, si nechá 90 dní.",
+    "ru": "Остальные твои фото, отпечаток твоего голоса, по которому Bloom тебя узнаёт, и отпечатки других голосов, которые она знает. Собственный сервер Bloom только передаёт твои слова дальше и не хранит ни твоих вопросов, ни звонков. Только то, о чём ты сообщишь в поддержку, он хранит 90 дней.",
+    "th": "รูปถ่ายอื่น ๆ ของคุณ ลายเสียงของคุณที่ Bloom ใช้จดจำคุณ และลายเสียงของคนอื่นที่ Bloom จำได้ เซิร์ฟเวอร์ของ Bloom แค่ส่งต่อคำพูดของคุณ และไม่เก็บคำถามหรือการโทรของคุณไว้เลย มีเพียงสิ่งที่คุณรายงานถึงฝ่ายช่วยเหลือเท่านั้นที่เก็บไว้ 90 วัน",
+    "zh": "你的其他照片、Bloom 用来认出你的声纹，以及她认识的其他声音的声纹。Bloom 自己的服务器只转发你的话，不保存你的任何问题或通话。只有你举报给客服的内容会保留 90 天。"
   },
   "privacy.ai.title": {
     "en": "Bloom's AI",
@@ -690,7 +690,7 @@
     "cs": "Tvoje jídlo",
     "ru": "Твоя еда",
     "th": "มื้อของคุณ",
-    "zh": "你的饮食"
+    "zh": "你的餐食"
   },
   "nb.tile.food": {
     "en": "Baby food",
@@ -767,7 +767,7 @@
     "cs": "Přidat něco poprvé",
     "ru": "Добавить «впервые»",
     "th": "เพิ่มครั้งแรก",
-    "zh": "添加一个“第一次”"
+    "zh": "记录第一次"
   },
   "cc.fl.b": {
     "en": "I have a family link",
