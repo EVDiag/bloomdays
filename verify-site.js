@@ -287,6 +287,8 @@ async function main() {
 }
 
 // later sections push here (kept below so the file reads in order)
+// the privacy policy that is online: its version and its date, in one place (all pages, also Android's)
+const POLICY = { v: '3.14', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
 const SECTIONS = [];
 
 // ── §4 home
@@ -496,11 +498,11 @@ SECTIONS.push(async () => {
   for (const l of ['Name', 'Health', 'Sensitive Info', 'Audio Data', 'Photos or Videos', 'Other User Content', 'User ID', 'Device ID', 'Purchase History', 'Product Interaction']) check(`#labels lists ${l}`, labels.includes(l));
   check('#labels: ten, as App Store Connect and PrivacyInfo.xcprivacy (the family circle: Device ID, the address for notices)', (between(main, /<section[^>]*id="labels"[\s\S]*?<\/section>/).match(/<li>/g) || []).length === 10);
   check('#labels: linked to you, app functionality, not used to track you', /linked to you/i.test(labels) && /app functionality/i.test(labels) && /not used to track you/i.test(labels));
-  check('#backup: off unless she turns it on', /off unless you turn it on/i.test(sec('backup')));
+  check('#backup: off unless she turns it on', /off unless you turned it on/i.test(sec('backup')));
   check('no claim that nothing leaves the phone', !/nothing (ever )?leaves|never leaves your (phone|device)/i.test(txt));
   check('#ai: the providers\' terms with a date', /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/.test(sec('ai')));
   check('#ai: a call goes straight from the phone to OpenAI', /straight from your phone to OpenAI/.test(sec('ai')));
-  check('Last updated and Version 3.11 at the top (b86, weight from a scale)', /Last updated: December 28, 2026 · Version 3\.11/.test(between(main, /<section[\s\S]*?<\/section>/)));
+  check(`Last updated and Version ${POLICY.v} at the top`, between(main, /<section[\s\S]*?<\/section>/).includes(`Last updated: ${POLICY.en} · Version ${POLICY.v}`));
   check('#children: under 16', /under 16/.test(sec('children')));
   check('#health-data names Washington', /Washington/.test(sec('health-data')));
   check('#choices: 30 days', /30 days/.test(sec('choices')));
@@ -1340,12 +1342,12 @@ SECTIONS.push(async () => {
     check(`${f}: #ai names the question's two answers (${AW['ai.allow'][l]} / ${AW['ai.notnow'][l]})`, t.includes(AW['ai.allow'][l]) && t.includes(AW['ai.notnow'][l]));
     for (const [n, u] of Object.entries(SRC)) check(`${f}: #ai cites ${n}`, ai.includes(`href="${u}"`));
     check(`${f}: the date of the check, December 10, 2026`, /December 10, 2026|10\. prosince 2026|10 декабря 2026|10 ธันวาคม 2569|2026年12月10日/.test(t), t.slice(0, 120));
-    check(`${f}: version 3.11`, flat(h).includes('3.11'));
+    check(`${f}: version ${POLICY.v}`, flat(h).includes(POLICY.v));
     check(`${f}: #leaves has the portrait (Recraft)`, flat(secOf(h, 'leaves')).includes('Recraft'));
   }
   const en = flat(secOf(pageText('privacy.html'), 'ai'));
   check('en #ai: the same or equal protection, said once and plainly', (en.match(/same or equal protection/g) || []).length === 1);
-  check('en #ai: while it is off, nothing is sent to any AI company', /while it is off, nothing is sent to any AI company/i.test(en));
+  check('en #ai: while it is off, her phone sends nothing to any AI company, and where her circle stands (b88)', /while it is off, your phone sends nothing to any AI company/i.test(en) && /what you allowed your family circle/i.test(en));
   check('en #ai: the step in setup, the sheet at first use, the switch', /during setup/.test(en) && /before you first use/.test(en) && /switch/.test(en));
   for (const q of ['Anthropic may not train models on Customer Content from Services', 'is not used to train or improve OpenAI models', 'API inputs and outputs are never used for model training',
     'Recraft will not use any Assets created using the API Services to train Recraft AI models', 'deleted within 24 hours', 'within 30 days', 'does not monetize user data'])
@@ -1490,7 +1492,7 @@ SECTIONS.push(async () => {
   check('#own-backup: locked on the phone first (AES-256)', own.includes('AES-256'));
   check("#own-backup: Bloom's server never receives it", own.includes("Bloom's server never receives it"));
   check('#own-backup: Google, Apple and Bloom cannot open it', own.includes('Google, Apple and Bloom cannot open'));
-  check('#own-backup: never holds her voice', own.includes('never holds your voice'));
+  check('#own-backup: never holds a voice, hers or another', own.includes('never holds a voice'));
   check(`#own-backup: ${restore || 'Restore my Bloom'} on a new phone`, !!restore && own.includes(restore));
   check('#own-backup: turning it off, and Delete all my data, delete it', own.includes('Turning the backup off deletes the copy') && own.includes('Delete all my data deletes it too'));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
@@ -1515,7 +1517,7 @@ SECTIONS.push(async () => {
   check('#security: "not encrypted" is said of the memory backup only', secu.includes('but the memory backup is not encrypted') && !/but the backup is not encrypted/.test(secu));
   check("#leaves: the app ID's row keeps the memory backup, by name", rows.some(r => r.startsWith('A random app ID') && r.includes('memory backup')));
   // review I1: the memory backup's row and hers sit one above the other — each says whose backup its "turn off" means
-  check("#leaves: the memory backup's row says turn the memory backup off", (rows[mem] || '').includes('Until you turn the memory backup off'), rows[mem] || '');
+  check("#leaves: the memory backup's row says turn the memory backup off", (rows[mem] || '').includes('until you turn the memory backup off'), rows[mem] || '');
   check("#leaves: her row says turn your backup off — never \"the backup\"", hers.includes('Until you turn your backup off') && !/the backup/.test(hers), hers);
   const ch = sec('choices');
   check('#choices: Forget reaches the memory backup, by name', ch.includes('on your phone and in the memory backup'));
@@ -1576,19 +1578,19 @@ SECTIONS.push(async () => {
   const flat = h => textOf(h).replace(/\s+/g, ' ');
   const secOf = (h, id) => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`));
   const h = pageText('privacy.html'), all = flat(h);
-  check('privacy: Last updated: December 28, 2026 · Version 3.11', /Last updated: December 28, 2026 · Version 3\.11/.test(all));
+  check(`privacy: Last updated: ${POLICY.en} · Version ${POLICY.v}`, all.includes(`Last updated: ${POLICY.en} · Version ${POLICY.v}`));
   const rows = [...secOf(h, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
-  const call = rows.find(r => r.startsWith("Your voice and Bloom's during a call")) || '';
+  const call = rows.find(r => r.startsWith("Your voice, any other voice your phone hears, and Bloom's during a call")) || '';
   const CODE = 'a one-way code made from your app ID', NEVER = 'never the ID itself', CANT = 'OpenAI cannot work out your app ID from it';
   check("#leaves: the call's row gives OpenAI a one-way code made from her app ID — never the ID itself", call.includes(CODE) && call.includes(NEVER) && call.includes(CANT), call.slice(-260));
   const ai = flat(secOf(h, 'ai'));
   check('#ai: a call gives OpenAI the one-way code — never the ID itself', ai.includes(CODE) && ai.includes(NEVER) && ai.includes(CANT));
   check('privacy: the code is said to be for spotting misuse', all.includes('so OpenAI can spot misuse'));
-  const DATE = { cs: '28. prosince 2026', ru: '28 декабря 2026', th: '28 ธันวาคม 2569', zh: '2026年12月28日' };
+  const DATE = POLICY;
   const PH = { cs: ['jednosměrný kód', 'nikdy ne samotné ID'], ru: ['односторонний код', 'никогда не сам ID'], th: ['รหัสทางเดียว', 'ไม่ใช่ตัว ID เอง'], zh: ['单向代码', '绝不是 ID 本身'] };
   for (const l of ['cs', 'ru', 'th', 'zh']) {
     const f = `${l}/privacy.html`, sh = pageText(f), w = JSON.parse(read(`src/i18n/${l}.json`));
-    check(`${f}: the summary of 3.11, ${DATE[l]}`, (w['sum.version'] || '').includes('3.11') && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
+    check(`${f}: the summary of ${POLICY.v}, ${DATE[l]}`, (w['sum.version'] || '').includes(POLICY.v) && (w['sum.version'] || '').includes(DATE[l]) && flat(sh).includes(DATE[l]), w['sum.version']);
     const srows = [...secOf(sh, 'leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1]).trim()).slice(1);
     check(`${f}: the call's row (row 2) names the one-way code and never the ID itself`, PH[l].every(x => (srows[1] || '').includes(x)), (srows[1] || '').slice(-200));
   }
@@ -1608,7 +1610,7 @@ SECTIONS.push(async () => {
     check(`${l}: sum.r6.what — the calls she started today counted too`, (w['sum.r6.what'] || '').includes(IDC[l]), w['sum.r6.what']);
   }
   const en = JSON.parse(read('src/i18n/en.json'));
-  check('en: sum.version is 3.11 of December 28, 2026', (en['sum.version'] || '').includes('3.11') && en['sum.version'].includes('December 28, 2026'));
+  check(`en: sum.version is ${POLICY.v} of ${POLICY.en}`, (en['sum.version'] || '').includes(POLICY.v) && en['sum.version'].includes(POLICY.en));
   check('en: sum.r2.who names the code (the master of the four)', [CODE, NEVER, 'the same code with every call'].every(x => (en['sum.r2.who'] || '').includes(x)));
   check('en: sum.r8.who and sum.r6.what count the calls', (en['sum.r8.who'] || '').includes('counts calls, invite requests') && (en['sum.r6.what'] || '').includes('calls you have started today'));
 });
@@ -1702,7 +1704,7 @@ SECTIONS.push(async () => {
   check('privacy: nothing is "deleted on request" any more', !/on request|unless you ask us to delete/i.test(all), (all.match(/.{40}on request.{20}/i) || [''])[0]);
   check('#choices: a name or an email address cannot find her phone on the server', /cannot find your data by your name or email address/.test(sec('choices')));
   // the memory backup: earlier versions only
-  check('#backup: earlier versions; newer ones no longer offer it; where it is still on, turning it off deletes the copy', /[Ee]arlier versions/.test(sec('backup')) && /no longer offer it/.test(sec('backup')) && /still on/.test(sec('backup')));
+  check('#backup: earlier versions; Bloom no longer does it; where a copy is still there, turning it off deletes it', /earlier versions/.test(sec('backup')) && /no longer does this/.test(sec('backup')) && /still there/.test(sec('backup')) && /delete it yourself: turn Back up Bloom's memory off/.test(sec('backup')));
   // each start calls Bloom's server and RevenueCat (b76 and b77), so "only when you use them" was not true
   check('#leaves: the app ID goes at each start too', /each time Bloom starts/.test(sec('leaves')) && !/only when you use them/.test(sec('leaves')));
   check('#leaves: the version of Bloom goes with a request (v)', /the version of Bloom/.test(sec('leaves')));
@@ -1905,7 +1907,7 @@ SECTIONS.push(async () => {
   has("#leaves, a food photo's row", row('A photo of food'), ["a baby's plate", 'your fridge', 'a food label', 'a menu', 'a receipt', 'up to three', 'your language', 'your chapter', "baby's age in months", 'after you have allowed food photos', 'Anthropic', 'keeps no copy of the photo or of what was read in it']);
   has("#leaves, the cooking row", row('What you ask about cooking'), ["your kitchen's list", "what you don't eat", 'for how many people', "a dish's name", 'the words of a meal', "baby's age in months", 'Anthropic', 'keeps no copy']);
   check('#leaves: the rows that go to AI companies stand first, six of them, and are counted right', sec('leaves').includes('The first six rows go to AI companies') && rows.slice(1, 7).every(r => /Anthropic|OpenAI/.test(r)) && rows[5].startsWith('A photo of food') && rows[6].startsWith('What you ask about cooking'), rows.slice(1, 8).map(r => r.slice(0, 40)).join(' | '));
-  check("#leaves: a question carries her kitchen's lists and calories, a call the same lists", /your kitchen's lists/.test(row('Your question, or what you say to log')) && /calories/.test(row('Your question, or what you say to log')) && /the same logs, lists and memory/.test(row("Your voice and Bloom's")));
+  check("#leaves: a question carries her kitchen's lists and calories, a call the same lists", /your kitchen's lists/.test(row('Your question, or what you say to log')) && /calories/.test(row('Your question, or what you say to log')) && /the same logs, lists and memory/.test(row("Your voice, any other voice your phone hears, and Bloom's")));
   has('#leaves, the points row', row('Every change to your points'), ['a photo read', 'short fingerprint', 'Neither the photo nor your words stand in it']);
   has('#food', sec('food'), ['smaller', 'without the place and time', 'Everything you can see in the photo goes along', 'the same photo can be sent again', 'keeps neither the photo nor what was read in it', 'for a day', 'in your own backup', 'never a name', 'within 30 days', 'Hide calories', "the photo doesn't go with it"]);
   check('#food says nowhere that a photo goes only once (it can be asked again)', !/\bonce\b/.test(sec('food')) && !/\bonce\b/.test(row('A photo of food')));
@@ -2020,7 +2022,7 @@ SECTIONS.push(async () => {
     }
   }
   const h = read('privacy-android.html'), sec = id => flat(between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
-  check('privacy-android.html: Version 3.13 of December 31, 2026', /Last updated: December 31, 2026 · Version 3\.13/.test(flat(h)));
+  check(`privacy-android.html: Version ${POLICY.v} of ${POLICY.en}`, flat(h).includes(`Last updated: ${POLICY.en} · Version ${POLICY.v}`));
   for (const x of ['supplements and daily reminders you keep', 'the days you logged intimacy', 'pregnancy loss', 'due date', 'your week of pregnancy', 'your moods and how your body feels', 'temperature, ovulation tests, fluid', 'fertile days', 'your calendar', 'the weight you typed', 'supplements', "your baby's age, feeds, food, sleep, diapers and weight", 'your baby is on the way', 'consumer health data']) check(`privacy-android.html #health-data: ${x}`, sec('health-data').includes(x));
   for (const x of ['Name', 'User IDs', 'Purchase history', 'Health info', 'Other in-app messages', 'Photos', 'Voice or sound recordings', 'App interactions', 'Other user-generated content', 'Device or other IDs']) check(`privacy-android.html #labels, as in Data safety: ${x}`, sec('labels').includes(x));
   check('privacy-android.html #delete: the app, the server, 30 days', /Delete all my data/.test(sec('delete')) && /30 days/.test(sec('delete')));
@@ -2067,6 +2069,65 @@ SECTIONS.push(async () => {
   for (const [p, q, ua, want] of [['/privacy.html', '', AND, '/privacy-android.html'], ['/cs/privacy.html', '', AND, '/cs/privacy-android.html'], ['/zh/guide.html', '', AND, '/zh/guide-android.html'], ['/terms.html', '', AND, '/terms-android.html'], ['/terms.html', '', IOS, ''], ['/terms-android.html', '', AND, ''], ['/privacy.html', '?iphone', AND, ''],
     ['/privacy-android.html', '', AND, ''], ['/index.html', '', AND, ''], ['/c/', '', AND, ''], ['/privacy.html', '', IOS, ''], ['/privacy.html', '', PC, '']]) check(`${p}${q} on ${ua.slice(13, 28)} → ${want || 'stays'}`, fn(p, q, ua) === want, fn(p, q, ua));
   check('the way on keeps the #part', js.includes('location.replace(to + location.hash)'));
+});
+
+// ── §37 b88: privacy and the lock (privacy 3.14) — whose voices are kept, the iPhone's own backup, her circle while her AI is off, the old memory copy, the PIN.
+// From Bloom-app's b88: www/js/voiceask.js, voices.js, store.js, circle.js, worker/src/door.js, ios StoreFiles.swift. On Android's page too, without the iPhone's lines.
+SECTIONS.push(async () => {
+  if (!section(37, 'b88 — privacy and the lock')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), AW = JSON.parse(read('src/app-words.json'));
+  for (const f of ['privacy.html', 'privacy-android.html']) {
+    const h = read(f), I = f === 'privacy.html', secOf = id => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)), sec = id => flat(secOf(id));
+    const rows = [...secOf('leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1])), row = x => rows.find(r => r.startsWith(x)) || '';
+    const has = (what, t, L) => { for (const x of L) check(`${f} ${what}: ${x}`, t.includes(x), t.slice(0, 500)); }, not = (what, t, re) => check(`${f} ${what}: not ${re}`, !re.test(t), (t.match(re) || [''])[0]);
+    // the voices
+    check(`${f}: The voices Bloom knows, right after What stays on your phone`, /id="phone"[\s\S]*?<\/section>\s*<section id="voices">/.test(h) && /<h2>The voices Bloom knows<\/h2>/.test(h));
+    has('#voices', sec('voices'), ['a voice print: a row of numbers, no recording', 'It stays on your phone', 'not in your backup', 'Newer versions leave it out of Export my data too', 'only if that person agrees', 'when the call is over', 'read three sentences aloud', 'Without a yes, no voice print is kept', 'for adults only', "can recognise as a child's", 'the name and the day', 'without asking', 'asks about each of them once', 'learns nothing new of them until there is a yes', AW['voices.row'].en, AW['privacy.aiforget'].en]);
+    check(`${f} #phone: leads to the voices`, secOf('phone').includes('href="#voices"'));
+    has('#leaves, the call', rows[2] || '', ["Your voice, any other voice your phone hears, and Bloom's during a call"]);
+    has('#leaves, the locked copy', row('A locked copy of your Bloom'), ['never a voice']);
+    has('#ai', sec('ai'), ['no recording of a call is stored by Bloom', AW['ai.r2.s'].en, AW['ai.r4.s'].en]);
+    check(`${f} #ai, the app's words: any other voice the phone hears; the prints of the others`, /any other the phone hears/.test(AW['ai.r2.s'].en) && /any other voices she knows/.test(AW['ai.r4.s'].en));
+    has('#labels', sec('labels'), ['your voice, and any other your phone hears, during a call']);
+    has('#health-data', sec('health-data'), ['your voice, and any other your phone hears, during a call']);
+    has('#children', sec('children'), ['keep no voice print of anybody they can recognise as a child', 'heard by OpenAI like everybody in the room']);
+    has('#choices', sec('choices'), ['and every voice she knows', 'your phone sends nothing to any AI company']);
+    // the circle while her own AI is off
+    has('#circle', sec('circle'), ['also stops while', 'once your phone and theirs have had a connection', 'in an earlier version, switch it off in your circle too', 'Bloom tells you there']);
+    for (const id of ['ai', 'choices']) check(`${f} #${id}: leads to the circle's own switch`, secOf(id).includes('href="#circle"'));
+    not('anywhere', flat(h), /nothing is sent to any AI company|nothing goes to any AI company|your voice is not stored/i);
+    // the old copy of Bloom's memory
+    has('#leaves, the memory copy', row('A copy of what Bloom remembers'), ['is still on', 'no longer keeps what it receives here', 'gives no copy out', 'newer version of Bloom deletes it, by itself']);
+    has('#backup', sec('backup'), ['until December 2026', 'Bloom no longer does this', 'takes no new copy and gives none out, also not to you', 'deletes it the next time it is online and tells you', "Back up Bloom's memory", AW['privacy.aiforget'].en]);
+    // the PIN
+    has('#security', sec('security'), ['cannot see your PIN', 'begin again', 'erases what Bloom keeps on your phone', 'asks for the same PIN', 'does not encrypt']);
+    // the iPhone's own backup and a second iPhone: only where they belong
+    const IP = [["#phone", sec('phone'), "asks your iPhone to leave all of this out of the iPhone's own backup"], ['#phone', sec('phone'), "Bloom's own locked backup"], ['#leaves, the app ID', row('A random app ID'), 'On a second iPhone with the same Apple account, newer versions of Bloom ask first'], ...(I ? [['#scale', sec('scale'), 'newer versions of Bloom ask it to leave them out']] : [])];
+    for (const [w, t, x] of IP) check(`${f} ${w}: ${I ? '' : 'not '}${x}`, t.includes(x) === I, t.slice(0, 300));
+  }
+  const SAY = {   // the call's other voices · the old copy: none kept, none given out · her circle's leave stops too · a voice only after a yes
+    en: ['any other voice your phone hears', 'gives none out', 'your phone sends nothing', 'only if that person agrees'], cs: ['každý další hlas, který telefon slyší', 'žádnou nevydává', 'tvůj telefon nic neposílá', 'jen když s tím souhlasí'],
+    ru: ['любой другой голос, который слышит телефон', 'никому не выдаёт', 'твой телефон ничего не отправляет', 'только если этот человек согласен'], th: ['เสียงอื่นที่โทรศัพท์ได้ยิน', 'ไม่ส่งสำเนาให้ใคร', 'โทรศัพท์ของคุณจะไม่ส่งอะไร', 'เฉพาะเมื่อเจ้าของเสียงยินยอม'], zh: ['手机听到的其他声音', '也不再交给任何人', '你的手机不会向任何 AI 公司发送', '只有对方同意'] };
+  const OUT = { en: 'ask it to leave them out', cs: 'žádají iPhone, aby je vynechal', ru: 'просят iPhone не включать', th: 'ขอให้ iPhone ไม่ใส่', zh: '会请 iPhone 不要' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), own = JSON.parse(read(`src/i18n/android/${l}.json`)), S = SAY[l];
+    for (const [who, g] of [['', k => w[k] || ''], [' (Android)', k => own[k] || w[k] || '']]) {
+      check(`${l}${who}: sum.r2.what`, g('sum.r2.what').includes(S[0]), g('sum.r2.what'));
+      check(`${l}${who}: sum.r4.long`, g('sum.r4.long').includes(S[1]) && g('sum.r4.long').includes('{{app:privacy.aiforget}}'), g('sum.r4.long'));
+      for (const k of ['sum.ai.ask', 'sum.choices.ai', 'guide.privacy.step1']) check(`${l}${who}: ${k}`, g(k).toLowerCase().includes(S[2].toLowerCase()), g(k));
+      check(`${l}${who}: sum.vo.p2`, g('sum.vo.p2').includes(S[3]), g('sum.vo.p2'));
+      check(`${l}${who}: sum.cc.p2 — the leave stops with her own switch`, (g('sum.cc.p2').match(/\{\{app:privacy\.ai\.title\}\}/g) || []).length === 1, g('sum.cc.p2'));
+      check(`${l}${who}: sum.hd.1 — any other voice`, g('sum.hd.1').includes({ en: 'any other your phone hears', cs: 'každý další, který telefon slyší', ru: 'любой другой, который слышит телефон', th: 'เสียงอื่นที่โทรศัพท์ได้ยิน', zh: '手机听到的其他声音' }[l]), g('sum.hd.1'));
+    }
+    check(`${l}: sum.version, both pages`, [w, own].every(x => (x['sum.version'] || w['sum.version']).includes(POLICY.v) && (x['sum.version'] || w['sum.version']).includes(POLICY[l])));
+    check(`${l}: sum.sc.p2 — the iPhone's own backup`, (w['sum.sc.p2'] || '').includes(OUT[l]), w['sum.sc.p2']);
+    if (l === 'en') continue;
+    for (const f of [`${l}/privacy.html`, `${l}/privacy-android.html`]) {
+      const h = read(f), v = flat(between(h, /<section[^>]*id="voices"[\s\S]*?<\/section>/)), ai = flat(between(h, /<section[^>]*id="ai"[\s\S]*?<\/section>/));
+      check(`${f}: #voices, with the app's name for the list`, v.includes(AW['voices.row'][l]) && v.length > 200, v.slice(0, 200));
+      check(`${f}: #ai as the app says it now`, ai.includes(AW['ai.r2.s'][l]) && ai.includes(AW['ai.r4.s'][l]));
+    }
+  }
 });
 
 module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };
