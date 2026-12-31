@@ -159,6 +159,8 @@ function renderPage(lang, file) {
   ctx['@ogUrl'] = landing ? SITE + '/' : url;
   ctx['@preload'] = ['en', 'cs'].includes(lang) ? PRELOAD : '';
   ctx['@nav'] = NAV.map(([h, k, cur]) => (cur === 'privacy.html' && !android ? privacyPick(lang, page, ctx) : `<a href="${rootOf(lang)}${h}"${cur === baseOf(page) ? ' aria-current="page"' : ''}>${esc(text(lang, k, ctx))}</a>`)).join('');
+  // Android's privacy page has the notice in its short form (Roman, 2026-12-31): the long one speaks of diagnosis and treatment
+  ctx['@notice'] = text(lang, page === 'privacy-android.html' ? 'warn.general' : 'warn.device.p', ctx);
   ctx['@appleApp'] = android ? '' : '<meta name="apple-itunes-app" content="app-id=6833483759">\n';
   ctx['@switch'] = switchFor(lang, page);
   ctx['@scripts'] = SCRIPTS[page] || '';

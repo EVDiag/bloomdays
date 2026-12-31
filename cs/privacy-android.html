@@ -34,12 +34,12 @@
   <nav id="site-nav" class="site-nav" aria-label="Hlavní"><a href="/cs/index.html#chapters">Kapitoly</a><a href="/cs/index.html#ask">Zeptej se Bloom</a><a href="/cs/index.html#family">Rodina</a><a href="/cs/privacy-android.html" aria-current="page">Soukromí</a><a href="/cs/support.html">Podpora</a></nav>
   <nav class="lang-switch" aria-label="Jazyk"><a href="/privacy-android.html" hreflang="en" lang="en">EN</a><span aria-hidden="true"> · </span><a href="/cs/privacy-android.html" hreflang="cs" lang="cs" aria-current="true">CS</a><span aria-hidden="true"> · </span><a href="/ru/privacy-android.html" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><a href="/th/privacy-android.html" hreflang="th" lang="th">TH</a><span aria-hidden="true"> · </span><a href="/zh/privacy-android.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
 </div></header>
-<aside class="device-note" aria-label="Důležité upozornění"><div class="wrap"><p><strong data-t="warn.device.t">Bloom není zdravotnický prostředek.</strong> <span data-t="warn.device.p">Žádné onemocnění nediagnostikuje, neléčí, nevyléčí ani mu nepředchází. Je to osobní deník s obecnými informacemi a nikdy nenahrazuje odborníka. S radou, diagnózou nebo léčbou se prosím obrať na zdravotníka. Termíny a plodné dny jsou jen odhad, proto na ně nespoléhej, když nechceš otěhotnět.</span></p></div></aside>
+<aside class="device-note" aria-label="Důležité upozornění"><div class="wrap"><p><strong data-t="warn.device.t">Bloom není zdravotnický prostředek.</strong> <span data-t="warn.device.p">Bloom poskytuje obecné informace a její termíny jsou jen odhad.</span></p></div></aside>
 <main id="main">
 <section class="wrap page-head narrow">
   <h1>Soukromí na Androidu v kostce</h1>
   <p class="lede">Co zůstává v telefonu, co z něj odchází, kdo to dostává a jaké máš možnosti.</p>
-  <p class="fine">Shrnutí verze 3.12 zásad ochrany soukromí, naposledy aktualizováno 29. prosince 2026.</p>
+  <p class="fine">Shrnutí verze 3.13 zásad ochrany soukromí, naposledy aktualizováno 31. prosince 2026.</p>
 </section>
 
 <section class="wrap narrow section-sm summary">
@@ -70,7 +70,7 @@
     <div class="table-wrap"><table class="sum-table">
       <thead><tr><th>Co</th><th>Kdy</th><th>Kdo to dostává</th><th>Jak dlouho se uchovává</th></tr></thead>
       <tbody>
-        <tr><td data-label="Co">Tvoje otázka nebo to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce (bez hmotností z tvojí osobní váhy), seznamy z tvé kuchyně, součty za každý měsíc a co si o tobě Bloom pamatuje; záznamy dne, když se na něj zeptáš; jména, která jsi Bloom řekla</td><td data-label="Kdy">Když se ptáš Bloom nebo zapisuješ hlasem</td><td data-label="Kdo to dostává">Server Bloom ji předá společnosti Anthropic, která napíše odpověď (a někdy kvůli ní hledá na webu)</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá žádnou kopii; podmínky Anthropic jsou v anglických zásadách</td></tr>
+        <tr><td data-label="Co">Tvoje otázka nebo to, co řekneš k zapsání, spolu s tím, co odpověď potřebuje: tvé záznamy za poslední tři měsíce, seznamy z tvé kuchyně, součty za každý měsíc a co si o tobě Bloom pamatuje; záznamy dne, když se na něj zeptáš; jména, která jsi Bloom řekla</td><td data-label="Kdy">Když se ptáš Bloom nebo zapisuješ hlasem</td><td data-label="Kdo to dostává">Server Bloom ji předá společnosti Anthropic, která napíše odpověď (a někdy kvůli ní hledá na webu)</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá žádnou kopii; podmínky Anthropic jsou v anglických zásadách</td></tr>
         <tr><td data-label="Co">Tvůj hlas a hlas Bloom během hovoru a slova z hovoru</td><td data-label="Kdy">Když voláš Bloom</td><td data-label="Kdo to dostává">Server Bloom hovor připraví a předá OpenAI stejné záznamy, seznamy a paměť; samotný hovor jde z tvého telefonu přímo do OpenAI. Každých pár sekund jde to, co právě zaznělo, přes server Bloom ke společnosti Anthropic, aby Bloom měla odpovědi připravené a poznala hlas podle jména. Spolu s hovorem dostane OpenAI od serveru Bloom také jednosměrný kód vytvořený z tvého ID aplikace (nikdy ne samotné ID; při každém hovoru tentýž), aby mohla odhalit zneužití; tvoje ID z něj OpenAI nezjistí</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá žádnou kopii; podmínky OpenAI a Anthropic jsou v anglických zásadách</td></tr>
         <tr><td data-label="Co">Rozhovor, který jsi právě vedla; před hovorem posledních pár zpráv z chatu</td><td data-label="Kdy">Po chatu nebo hovoru; když hovor začíná</td><td data-label="Kdo to dostává">Anthropic z něj napíše krátkou datovanou poznámku pro paměť Bloom, která se vrátí do tvého telefonu, a připraví hovor</td><td data-label="Jak dlouho se uchovává">Poznámka zůstává v tvém telefonu, a pokud je tvoje záloha zapnutá, i v ní</td></tr>
         <tr><td data-label="Co">Fotka, kterou vybereš pro svůj portrét</td><td data-label="Kdy">Když požádáš Bloom, aby namalovala tvůj portrét</td><td data-label="Kdo to dostává">Server Bloom předá fotku společnosti Anthropic, jen aby tě popsala slovy; do Recraftu jdou jen ta slova a Recraft je namaluje — nikdy ne fotka</td><td data-label="Jak dlouho se uchovává">Server Bloom si neukládá kopii fotky, slov ani obrazu; obraz se vrátí do tvého telefonu</td></tr>
@@ -99,17 +99,10 @@
     <p>Obsahuje tvoje záznamy, chat, paměť Bloom, fotky, nastavení, PIN a okruhy, ve kterých jsi, i s jejich chaty a klíči — nikdy tvůj hlas. Když ji vypneš nebo použiješ <em>Smazat všechna moje data</em>, smaže se. Na novém telefonu ji vrátí <em>Obnovit můj Bloom</em>.</p>
   </section>
 
-  <section id="scale">
-    <h2>Hmotnost z tvojí osobní váhy (jen když ji připojíš)</h2>
-    <p>V novějších verzích Bloom, na telefonech, které to nabízejí, si Bloom může brát tvoji hmotnost z chytré osobní váhy: Já → <em>Hmotnost z mojí osobní váhy</em>. Aplikace tvojí osobní váhy uloží každé vážení do Health Connect a Bloom si ho přečte tam: jen hmotnost, její čas a název aplikace, která ji zapsala, a jen když máš Bloom otevřenou. Nic tam nezapisuje a hmotnost, kterou napíšeš sama, nikdy nezmění.</p>
-    <p>Tyhle hmotnosti nikdy nejdou na server Bloom, do AI, do tvého rodinného okruhu ani k nikomu, kdo zobrazuje reklamy nebo prodává data. Když se Bloom zeptáš na svou hmotnost, pošlou se jen čísla, která jsi napsala sama, a to, že další jsou z tvojí osobní váhy. Jsou ve tvé vlastní zamčené záloze (Disk Google), pokud ji zapneš.</p>
-    <p>Jsou i v tom, co si vytvoříš a pošleš sama, třeba <em>Moje shrnutí</em>. Co už máš ve svých dnech, zůstane, dokud to nesmažeš nebo nepoužiješ <em>Smazat všechna moje data</em>; co je v Health Connect, zůstane tam.</p>
-  </section>
-
   <section id="circle">
     <h2>Rodinný okruh (jen když ho založíš nebo do něj vstoupíš)</h2>
     <p>Malá soukromá skupina: ten, kdo ji založí, a nejvýš dvanáct pozvaných lidí. Veřejné okruhy neexistují, nikdo je nemůže vyhledat a dovnitř se nikdo nedostane bez odkazu, který jeden člověk poslal druhému. Zprávy, fotky i všechno, co se ukazuje, se zamkne v telefonu, který to posílá (AES-256), a klíče mají jen telefony v okruhu.</p>
-    <p>Nic se neukazuje, dokud to nezapneš, po jedné věci a pro každou skupinu zvlášť. V okruhu nikdy: intimita, výsledky testů, tvoje váha, poznámky, doplňky, dotazník nálady a tvoje rozhovory s Bloom. Co si lidé v okruhu píšou, nejde nikdy do firmy s AI. Když se někdo z tvého okruhu zeptá Bloom na tebe nebo na miminko, jde s otázkou i to, co mu ukazuješ, jen pokud povolíš <em>Odpovědi Bloom pro ně</em>; je to vypnuté, dokud to nezapneš.</p>
+    <p>Nic se neukazuje, dokud to nezapneš, po jedné věci a pro každou skupinu zvlášť. V okruhu nikdy: intimita, tvoje ovulační a těhotenské testy, tvoje váha, poznámky, doplňky, dotazník nálady a tvoje rozhovory s Bloom. Co si lidé v okruhu píšou, nejde nikdy do firmy s AI. Když se někdo z tvého okruhu zeptá Bloom na tebe nebo na miminko, jde s otázkou i to, co mu ukazuješ, jen pokud povolíš <em>Odpovědi Bloom pro ně</em>; je to vypnuté, dokud to nezapneš.</p>
     <p>Člověka můžeš kdykoli odebrat, můžeš odejít nebo svůj okruh zavřít; zavřený okruh se ze serveru Bloom hned smaže. Okruh číst nemůžeme, a tak vidíme jen zprávu, kterou z něj někdo nahlásí. Celá část je v <a href="/privacy-android.html#circle">anglických zásadách</a> a pravidla okruhu v <a href="/terms.html#family">podmínkách</a> (anglicky).</p>
   </section>
 
@@ -118,7 +111,7 @@
     <p>Než se fotka odešle, telefon ji překreslí: zmenší ji a vynechá místo a čas, které k fotce ukládá. Odešle se ale všechno, co je na fotce vidět, proto na ní prosím nenech nic, co posílat nechceš, třeba obličej nebo jméno na účtence či na nálepce. Když odpověď nepřijde, může se stejná fotka odeslat znovu.</p>
     <p>Bloom si fotku nenechává, ani na svém serveru, ani v tvém telefonu. Potraviny, jejich kalorie a seznamy z tvé kuchyně zůstávají v tvém telefonu a v tvé vlastní záloze, pokud je zapnutá. Když se Bloom na něco zeptáš nebo jí zavoláš, jdou seznamy z tvé kuchyně a kalorie tvých jídel spolu s tvými záznamy; kalorie, které máš skryté, ne.</p>
     <p>Stejně tak Anthropic vypíše čísla vytištěná na etiketě doplňku stravy; ta, která potvrdíš, zůstanou v tvém telefonu. Foť prosím jen jídlo a doplňky stravy: každá jiná fotka se už také odeslala, i když z ní Bloom nic neukáže ani neuloží. Když klepneš na <em>Přečíst můj týden</em>, vybereš, která jídla za posledních sedm dní se pošlou, nejvýše 25: jejich slova jdou do Anthropic bez dne, času, tvého jména a tvých doplňků a do tvých jídel v telefonu se vrátí kalorie, železo, foláty, vápník, bílkoviny a vláknina.</p>
-    <p>Součty tvého týdne, srovnání s tím, co se doporučuje, lepší čas pro železo, tvůj kofein a týden jídla miminka se počítají v tvém telefonu, bez AI. Když se Bloom na něco zeptáš nebo jí zavoláš, neposílá se, co je v tvých doplňcích, ani železo a další čísla tvých jídel. Když klepneš na <em>Čeho bych měla jíst víc?</em>, čísla tvého týdne se napíšou do otázky v chatu a odejdou, až když ji pošleš.</p>
+    <p>Součty tvého týdne, srovnání s tím, co se doporučuje, tvůj kofein a týden jídla miminka se počítají v tvém telefonu, bez AI. Když se Bloom na něco zeptáš nebo jí zavoláš, neposílá se, co je v tvých doplňcích, ani železo a další čísla tvých jídel. Když klepneš na <em>Čeho bych měla jíst víc?</em>, čísla tvého týdne se napíšou do otázky v chatu a odejdou, až když ji pošleš.</p>
   </section>
 
   <section id="ai">
@@ -147,14 +140,13 @@
       <li><em>Smazat všechna moje data</em> vymaže tvůj telefon; tvoje body zůstanou u Bloom pro tvůj telefon, aby se po nové instalaci vrátily — pokud nezapneš ten přepínač.</li>
       <li>Vypnout zálohu paměti, pokud je ještě zapnutá (novější verze ji už nenabízejí), nebo Zeptej se Bloom a hovory vůbec nepoužívat — vše ostatní v Bloom funguje i bez nich.</li>
       <li>Vypnout svou zálohu: kopie ve tvém účtu se smaže.</li>
-      <li>Odpojit údaje z tvojí osobní váhy: Já → <em>Hmotnost z mojí osobní váhy</em>, nebo Bloom vzít přístup v Health Connect.</li>
       <li>Požádat nás, abychom ti ukázali, opravili nebo smazali cokoli uloženého na serveru Bloom (tvoje body, zálohu paměti nebo pozvánky): napiš na <a href="mailto:support@bloomdays.family">support@bloomdays.family</a>. Odpovíme do 30 dnů. Server zná tvůj telefon jen podle náhodného ID aplikace, takže tvoje data podle jména ani e-mailu nenajdeme; pokud sis koupila balíček bodů, může pomoct účtenka z obchodu.</li>
     </ul>
   </section>
 
   <section id="health-data">
     <h2>Zdravotní údaje spotřebitelů</h2>
-    <p>Zdravotní údaje, se kterými Bloom pracuje, jsou ty z tabulky: tvoje kapitola, týden těhotenství a termín porodu, příznaky, nálady, jídla a jejich kalorie, seznamy z tvé kuchyně a co nejíš, hmotnost, kterou jsi napsala, a další tvé záznamy za poslední tři měsíce, při snažení tvoje znaky a plodné okno, doplňky stravy a denní připomínky, termíny, ztráta těhotenství, věk miminka, jeho krmení, jídlo, spánek, plenky a váha, tvoje zásoby a časovače, které právě běží, tvůj hlas při hovoru, tvoje otázky a záloha paměti, pokud je zapnutá. Hmotnosti z tvojí osobní váhy zůstávají v telefonu a v tom, co si sama zálohuješ nebo pošleš.</p>
+    <p>Údaje o zdraví, se kterými Bloom pracuje, jsou ty z tabulky: tvoje kapitola, týden těhotenství a den, kdy se má miminko narodit, tvoje nálada a jak se cítí tvoje tělo, jídla a jejich kalorie, seznamy z tvé kuchyně a co nejíš, hmotnost, kterou jsi napsala, a další tvé záznamy za poslední tři měsíce, při snažení o miminko znaky tvého cyklu a plodné dny, doplňky stravy a denní připomínky, co máš v kalendáři, ztráta těhotenství, věk miminka, jeho krmení, jídlo, spánek, plenky a váha, tvoje zásoby a časovače, které právě běží, tvůj hlas při hovoru, tvoje otázky a záloha paměti, pokud je zapnutá.</p>
     <p>Používají se jen pro odpovědi, hovory, tvoje otázky o jídle a paměť Bloom, sdílejí se jen s Anthropic, OpenAI a Cloudflare, aby to fungovalo — s Anthropic a OpenAI jen tehdy, když je AI v Bloom zapnutá — a nikdy se neprodávají. Recraft dostane jen psaný popis tebe, k portrétu. V rodinném okruhu jde to, co zapneš, jen lidem, které vybereš, zamčené tak, že to přečtou jen oni. Když nám nahlásíš něco, co vytvořila AI v Bloom, čteme to jen my a po 90 dnech se to smaže. <a href="/privacy-android.html#health-data">Celá část (anglicky)</a></p>
   </section>
 
@@ -164,7 +156,7 @@
     <p>Bloom je určena dospělým a není pro nikoho mladšího 16 let. To platí i pro každého v rodinném okruhu.</p>
   </section>
 
-  <p class="fine">Roman Franta, Bloom · support@bloomdays.family · Bloom poskytuje obecné informace a není zdravotnický prostředek.</p>
+  <p class="fine">Roman Franta, Bloom · support@bloomdays.family</p>
 </section>
 </main>
 <footer class="site-foot"><div class="wrap">
