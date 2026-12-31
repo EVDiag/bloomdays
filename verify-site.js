@@ -288,7 +288,8 @@ async function main() {
 
 // later sections push here (kept below so the file reads in order)
 // the privacy policy that is online: its version and its date, in one place (all pages, also Android's)
-const POLICY = { v: '3.14', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
+const POLICY = { v: '3.15', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
+const TERMS = 'December 31, 2026';   // the terms' date, both versions
 const SECTIONS = [];
 
 // ── §4 home
@@ -536,7 +537,7 @@ SECTIONS.push(async () => {
   check('#stores: Apple\'s standard EULA linked', main.includes('href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"'));
   check('#law: the laws of Singapore', /governed by the laws of Singapore/.test(sec('law')));
   check('#ai links /privacy.html#ai', main.includes('href="/privacy.html#ai"'));
-  check('Last updated at the top: December 27, 2026 (b83, food photos)', /Last updated: December 27, 2026/.test(txt));
+  check(`Last updated at the top: ${TERMS} (b89, dinners for the week)`, txt.includes(`Last updated: ${TERMS}`));
 });
 
 // ── §11 phones: widths, tap targets, contrast, text size, the menu, larger text
@@ -1370,7 +1371,7 @@ SECTIONS.push(async () => {
   const P = pageText('privacy.html'), main = flat(between(P, /<main[\s\S]*?<\/main>/)), leaves = flat(secOf(P, 'leaves')), labels = flat(secOf(P, 'labels'));
   check('privacy: no Pro anywhere', !/\bPro\b/.test(main), (main.match(/.{40}\bPro\b.{40}/) || [''])[0]);
   check('privacy: no "allowance" or "credits" (they are points now)', !/allowance|credits/i.test(main));
-  check('#labels: Photos or Videos — the portrait photo and a photo of food, no copy kept', /Photos or Videos — a photo you choose for your portrait, sent once to be described, and a photo of food, a food's or a supplement's label, a menu or a receipt, sent to be read; Bloom keeps no copy of either/.test(labels));
+  check('#labels: Photos or Videos — the portrait photo and a photo of food, no copy kept', /Photos or Videos — a photo you choose for your portrait, sent once to be described, and a photo of food, a food's or a supplement's label, a menu, a receipt or a recipe, sent to be read; Bloom keeps no copy of either/.test(labels));
   check('#labels: Product Interaction — the points she spends, with her app ID on Bloom\'s server', /Product Interaction — the points you spend on calls, answers, portraits and food photos, kept with your app ID on Bloom's server/.test(labels));
   check('#labels: Purchase History — the points packs she bought', /Purchase History — the points packs you bought/.test(labels));
   check('#leaves: the points ledger — amounts, kinds, times, no names, nothing she said', /every change to your points/i.test(leaves) && /no names/i.test(leaves) && /nothing you said/.test(leaves) && /call's seconds/.test(leaves));
@@ -1913,7 +1914,7 @@ SECTIONS.push(async () => {
   check('#food says nowhere that a photo goes only once (it can be asked again)', !/\bonce\b/.test(sec('food')) && !/\bonce\b/.test(row('A photo of food')));
   check('#phone, #labels, #purchases, #health-data speak of it', /photo of food/.test(sec('phone')) && /a photo of food/.test(sec('labels')) && /food photos/.test(sec('purchases')) && /what you don't eat/.test(sec('health-data')));
   check('#ai: the camera is asked for too, and food photos are not read by Opus 5.6', /the food camera or Read my week ?, if you have not allowed it yet/.test(sec('ai')) && /not read by Claude Opus 5\.6/.test(sec('ai')));
-  check('terms: what uses points, and calories are a guess', /food photos and ideas to cook/.test(flat(pageText('terms.html'))) && /calories[^.]*guess/i.test(flat(pageText('terms.html'))) && /allergen/.test(flat(pageText('terms.html'))));
+  check('terms: what uses points, and calories are a guess', /food photos, ideas to cook and dinners for the week/.test(flat(pageText('terms.html'))) && /calories[^.]*guess/i.test(flat(pageText('terms.html'))) && /allergen/.test(flat(pageText('terms.html'))));
   const AW = JSON.parse(read('src/app-words.json'));
   const KIT = { en: "your kitchen's lists", cs: 'seznamy z tvé kuchyně', ru: 'списки твоей кухни', th: 'รายการในครัว', zh: '你厨房的清单' };
   const LOOK = { en: 'let Bloom look at your food', cs: 'aby se Bloom podívala na jídlo', ru: 'чтобы Bloom посмотрела на твою еду', th: 'ให้ Bloom ดูอาหารของคุณ', zh: '让她看看你的食物' };
@@ -2056,7 +2057,7 @@ SECTIONS.push(async () => {
   check('terms-android.html exists, in English only', exists('terms-android.html') && B.androidPagesFor('en').includes('terms-android.html') && !B.androidPagesFor('cs').some(f => /terms/.test(f)));
   if (exists('terms-android.html')) {
     const T = read('terms-android.html'), ts = id => flat(between(T, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))), I = read('terms.html'), is = id => flat(between(I, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
-    check('terms-android.html: Last updated: December 31, 2026', /Last updated: December 31, 2026/.test(flat(T)));
+    check(`terms-android.html: Last updated: ${TERMS}`, flat(T).includes(`Last updated: ${TERMS}`));
     for (const x of ['Bloom is not a medical device.', 'general information', "not a professional's advice", 'never replaces a professional', 'only estimates', 'must not be used to prevent a pregnancy', 'cannot catch everything', 'contact a professional', 'call your local emergency number']) check(`terms-android.html #what: ${x}`, ts('what').includes(x));
     for (const x of ['AI can be wrong', 'Check what matters with a professional', 'never put off getting help because of an answer', 'is a guess', "an allergen can't be seen in a photo", 'check its numbers against the pack', 'not made for you', 'before you start, stop or change a supplement or anything else you take']) check(`terms-android.html #ai: ${x}`, ts('ai').includes(x));
     for (const id of ['use', 'yours', 'liability', 'law', 'changes', 'contact', 'family']) check(`terms-android.html #${id}: word for word the iPhone's`, ts(id) === is(id) && ts(id).length > 40);
@@ -2126,6 +2127,42 @@ SECTIONS.push(async () => {
       const h = read(f), v = flat(between(h, /<section[^>]*id="voices"[\s\S]*?<\/section>/)), ai = flat(between(h, /<section[^>]*id="ai"[\s\S]*?<\/section>/));
       check(`${f}: #voices, with the app's name for the list`, v.includes(AW['voices.row'][l]) && v.length > 200, v.slice(0, 200));
       check(`${f}: #ai as the app says it now`, ai.includes(AW['ai.r2.s'][l]) && ai.includes(AW['ai.r4.s'][l]));
+    }
+  }
+});
+
+// ── §38 b89: the kitchen's second part (privacy 3.15) — recipes, dinners for the week, the freezer, a label read for a small child, the evening reminder.
+// From Bloom-app's b89: worker/src/food.js, www/js/kitchen.js, week.js, recipes.js, photos-ui.js. On Android's page too.
+SECTIONS.push(async () => {
+  if (!section(38, "b89 — the kitchen's second part")) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim();
+  for (const f of ['privacy.html', 'privacy-android.html']) {
+    const h = read(f), secOf = id => between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)), sec = id => flat(secOf(id));
+    const rows = [...secOf('leaves').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => flat(m[1])), row = x => rows.find(r => r.startsWith(x)) || '';
+    const has = (what, t, L) => { for (const x of L) check(`${f} ${what}: ${x}`, t.includes(x), t.slice(0, 600)); };
+    has('the short version', sec('top'), ["look at your food, a recipe or a supplement's label"]);
+    has('#phone', sec('phone'), ["your recipes and the week's dinners"]);
+    has('#leaves, the question', rows[1] || '', ["your kitchen's lists, with the day each thing came in and what is in your freezer"]);
+    has('#leaves, the photo', row('A photo of food'), ['of a recipe', 'your fridge, freezer, cupboard or shelves', 'a menu, a receipt or a recipe (up to three photos', 'freezer or cupboard, which of the two', 'food label, that a small child is at home']);
+    has('#leaves, the cooking row', row('What you ask about cooking'), ['with their amounts', 'what should be used first', 'dinners for the week or dishes for the freezer', 'how many', 'the names of dishes you have planned or were shown', 'for dinners for the week']);
+    has('#own-backup', sec('own-backup'), ["your kitchen's lists, your recipes and the week's dinners"]);
+    has('#food', sec('food'), ['your fridge, freezer or cupboard, a food label, a menu, a receipt or a recipe', 'no name, no age and not how many', "the date on its pack and the evening a dinner is planned for don't go along", 'A photo of a recipe goes', 'nothing of your kitchen', 'your recipes, the dinners of the week', 'what is in your freezer', 'what a label said is in a food you gave your child', 'What should be used first',
+      'what a food label means for your child', 'evening reminder', 'off until you turn it on', 'makes it itself and sends nothing', 'up to three foods', 'lock screen', "Your recipes and the week's dinners don't"]);
+    has('#ai', sec('ai'), ['in a photo of food or of a recipe', "A photo of food, of a recipe or of a supplement's label goes to Anthropic only to be read"]);
+    has('#purchases', sec('purchases'), ['food photos, ideas to cook and dinners for the week']);
+    has('#labels', sec('labels'), ['a menu, a receipt or a recipe']);
+    has('#health-data', sec('health-data'), ['that a small child is at home when you have a food label read']);
+  }
+  for (const f of ['terms.html', 'terms-android.html']) check(`${f} #points: dinners for the week use points`, /food photos, ideas to cook and dinners for the week/.test(flat(between(read(f), /<section[^>]*id="points"[\s\S]*?<\/section>/))));
+  // recipe · freezer · a small child at home · dinners for the week · dishes shown or planned · recipes stay on the phone
+  const SAY = { en: { rec: 'recipe', frz: 'freezer', kid: 'a small child is at home', din: 'dinners for the week', not: 'planned or were shown' }, cs: { rec: 'recept', frz: 'mrazá', kid: 'je doma malé dítě', din: 'večeře na týden', not: 'naplánovaná nebo která ti Bloom ukázala' },
+    ru: { rec: 'рецепт', frz: 'морозил', kid: 'дома есть маленький ребёнок', din: 'ужины на неделю', not: 'запланировала или которые тебе показала Bloom' }, th: { rec: 'สูตรอาหาร', frz: 'ช่องแช่แข็ง', kid: 'ที่บ้านมีเด็กเล็ก', din: 'มื้อเย็นประจำสัปดาห์', not: 'วางแผนไว้หรือที่ Bloom เคยแสดง' },
+    zh: { rec: '食谱', frz: '冷冻', kid: '家里有小孩', din: '一周晚餐', not: '已经安排或 Bloom 给你看过' } };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), own = JSON.parse(read(`src/i18n/android/${l}.json`)), S = SAY[l];
+    for (const [who, g] of [['', k => w[k] || ''], [' (Android)', k => own[k] || w[k] || '']]) {
+      for (const [k, X] of [['home.priv.t3', ['rec']], ['faq.data.a', ['rec']], ['sum.short.2', ['rec']], ['sum.ai.photo', ['rec']], ['sum.r19.what', ['rec', 'frz', 'kid']], ['sum.r20.what', ['not']], ['sum.r20.when', ['din', 'frz']], ['sum.fd.p2', ['rec', 'frz']], ['sum.bk.p2', ['rec']], ['sum.hd.1', ['kid']]])
+        for (const x of X) check(`${l}${who}: ${k} — ${S[x]}`, g(k).toLowerCase().includes(S[x].toLowerCase()), g(k));
     }
   }
 });
