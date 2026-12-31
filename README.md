@@ -48,6 +48,8 @@ Both come from one template: `[[the iPhone's words||Android's words]]` in `src/p
 `src/app-words-android.json` over the app's (`build.js --app` refreshes it from the packs' `android` block). The menu's Privacy lets her pick, and an
 Android phone that opens `/privacy.html` or `/guide.html` (Bloom's own link does) goes on to Android's page, with the same `#part` (`js/site.js`,
 `androidPage`); `?iphone` keeps it on the iPhone's. Google Play links to `/privacy-android.html` and `/privacy-android.html#delete`: never rename them.
+Android's privacy page speaks in plain words, none that sounds like a doctor's app, and still names every kind of data Bloom on Android has (§36 checks
+both). It has no `#scale`: Bloom on Android has no permission to read a scale yet. That section comes back before a build with `READ_WEIGHT` reaches a phone.
 `verify-site.js` §36 checks all of it.
 
 ## The family link (`c/index.html`)

@@ -973,7 +973,7 @@ SECTIONS.push(async () => {
     await withPage(url, { width: 360 }, async p => {
       await p.click('.nav-toggle');
       const shown = await p.locator('#site-nav a').evaluateAll(as => as.filter(a => a.getBoundingClientRect().height > 0).length);
-      check(`${f}: the menu opens with five links at 360`, shown === 5 && (await p.getAttribute('.nav-toggle', 'aria-expanded')) === 'true', String(shown));
+      check(`${f}: the menu opens with its four links and Privacy's two (Android, iPhone) at 360`, shown === 6 && (await p.getAttribute('.nav-toggle', 'aria-expanded')) === 'true', String(shown));
       await p.keyboard.press('Escape');
       check(`${f}: Escape closes the menu`, (await p.getAttribute('.nav-toggle', 'aria-expanded')) === 'false');
     });
@@ -2004,7 +2004,7 @@ SECTIONS.push(async () => {
       check(`${f}: canonical and html lang`, h.includes(`<link rel="canonical" href="https://bloomdays.family/${f}">`) && h.includes(`<html lang="${B.HTML_LANG[l]}">`));
       check(`${f}: the menu has one Privacy, Android's`, h.includes(`<a href="${root}/privacy-android.html"${page === 'privacy-android.html' ? ' aria-current="page"' : ''}>${word}</a>`) && !/nav-pick/.test(h));
       const ids = [...idsOf(read(base))].sort().join(' ');
-      check(`${f}: every part ${base} has, by the same name`, [...idsOf(h)].sort().join(' ') === ids);
+      check(`${f}: every part ${base} has, by the same name (but #scale: Bloom on Android reads no scale)`, [...idsOf(h)].sort().join(' ') === ids.replace(page === 'privacy-android.html' ? / ?\bscale\b/ : /$^/, ''));
       for (const r of refsOf(h)) {
         const u = r.url; if (!u || u.startsWith('mailto:') || isExternal(u)) continue;
         const [p, frag] = u.split('#'), target = p ? resolveFile(ROOT, p) : path.join(ROOT, f);
@@ -2020,11 +2020,23 @@ SECTIONS.push(async () => {
     }
   }
   const h = read('privacy-android.html'), sec = id => flat(between(h, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
-  check('privacy-android.html: Version 3.12 of December 29, 2026', /Last updated: December 29, 2026 · Version 3\.12/.test(flat(h)));
-  for (const x of ['supplements and daily reminders you keep', 'the days you logged intimacy', 'pregnancy loss', 'due date']) check(`privacy-android.html #health-data: ${x}`, sec('health-data').includes(x));
+  check('privacy-android.html: Version 3.13 of December 31, 2026', /Last updated: December 31, 2026 · Version 3\.13/.test(flat(h)));
+  for (const x of ['supplements and daily reminders you keep', 'the days you logged intimacy', 'pregnancy loss', 'due date', 'your week of pregnancy', 'your moods and how your body feels', 'temperature, ovulation tests, fluid', 'fertile days', 'your calendar', 'the weight you typed', 'supplements', "your baby's age, feeds, food, sleep, diapers and weight", 'your baby is on the way', 'consumer health data']) check(`privacy-android.html #health-data: ${x}`, sec('health-data').includes(x));
   for (const x of ['Name', 'User IDs', 'Purchase history', 'Health info', 'Other in-app messages', 'Photos', 'Voice or sound recordings', 'App interactions', 'Other user-generated content', 'Device or other IDs']) check(`privacy-android.html #labels, as in Data safety: ${x}`, sec('labels').includes(x));
   check('privacy-android.html #delete: the app, the server, 30 days', /Delete all my data/.test(sec('delete')) && /30 days/.test(sec('delete')));
-  check('privacy-android.html: Play Integrity, Block Store, Google Drive, Health Connect', ['Play Integrity', 'Block Store', 'Google Drive', 'Health Connect'].every(x => flat(h).includes(x)));
+  check('privacy-android.html: Play Integrity, Block Store, Google Drive', ['Play Integrity', 'Block Store', 'Google Drive'].every(x => flat(h).includes(x)));
+  // Android's privacy page in plain words (Roman, 2026-12-31): none that sounds like a doctor's app, and still every kind of data Bloom on Android has
+  const PLAIN = { en: /diagnos|\btreat|\bcure\b|healthcare|symptom|appointment|test results|contraction|patient|\bdose|Health Connect|your scale/i, cs: /diagn|léčb|neléčí|zdravotník|příznak|výsledky testů|kontrakc|(?<!její )termíny?(?![a-zá-ž])|Health Connect|osobní váh/i,
+    ru: /диагн|лечени|не лечит|специалист|симптом|результаты тестов|схватк|встречи|Health Connect|твоих весов/i, th: /วินิจฉัย|การรักษา|บุคลากร|อาการ|ผลตรวจ|นัดหมาย|Health Connect|เครื่องชั่ง/, zh: /诊断|治疗|医护|症状|检测结果|预约|宫缩|Health Connect|体重秤/ };
+  const KEEP = { cs: ['těhotenství', 'hmotnost', 'plodné dny', 'v kalendáři', 'ztráta těhotenství', 'časovače', 'Zdravotní údaje spotřebitelů'], ru: ['беременности', 'вес', 'фертильные дни', 'в календаре', 'потеря беременности', 'таймеры', 'Данные о здоровье'],
+    th: ['การตั้งครรภ์', 'น้ำหนัก', 'วันเจริญพันธุ์', 'ปฏิทิน', 'การสูญเสียการตั้งครรภ์', 'ตัวจับเวลา', 'ข้อมูลสุขภาพ'], zh: ['孕周', '体重', '易孕日', '日历', '妊娠丢失', '计时器', '健康数据'] };
+  const DEV = { en: 'Bloom is not a medical device.', cs: 'Bloom není zdravotnický prostředek.', ru: 'Bloom — не медицинское изделие.', th: 'Bloom ไม่ใช่เครื่องมือแพทย์', zh: 'Bloom 不是医疗器械。' };
+  for (const l of LL) {
+    const f = `${l === 'en' ? '' : l + '/'}privacy-android.html`, x = flat(read(f)), m = x.match(new RegExp('.{0,60}(?:' + PLAIN[l].source + ').{0,40}', 'i'));
+    check(`${f}: plain words only`, !m, m && m[0]);
+    check(`${f}: still says that Bloom is not a medical device`, x.includes(DEV[l]));
+    if (KEEP[l]) { const d = flat(between(read(f), /<section[^>]*id="health-data"[\s\S]*?<\/section>/)); for (const k of KEEP[l]) check(`${f} #health-data: ${k}`, d.includes(k), d.slice(0, 300)); }
+  }
   // which phone goes where (js/site.js)
   const js = read('js/site.js'), fn = new Function(between(js, /function androidPage\([\s\S]*?\n}/) + '; return androidPage;')();
   const AND = 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36', IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Version/19.0 Mobile Safari/604.1', PC = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0';
