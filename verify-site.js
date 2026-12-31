@@ -288,8 +288,8 @@ async function main() {
 
 // later sections push here (kept below so the file reads in order)
 // the privacy policy that is online: its version and its date, in one place (all pages, also Android's)
-const POLICY = { v: '3.17', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
-const TERMS = 'December 31, 2026';   // the terms' date, both versions
+const POLICY = { v: '3.18', en: 'January 1, 2027', cs: '1. ledna 2027', ru: '1 января 2027', th: '1 มกราคม 2570', zh: '2027年1月1日' };
+const TERMS = 'January 1, 2027';   // the terms' date, both versions
 const SECTIONS = [];
 
 // ── §4 home
@@ -1850,7 +1850,7 @@ SECTIONS.push(async () => {
   const blk = JSON.parse(read('c/index.html').match(/<script type="application\/json" id="i18n-family">([\s\S]*?)<\/script>/)[1]);
   const link = 'https://bloomdays.family' + FAMILY, secret = FAMILY.split('#')[1];
   for (const [locale, l] of [['cs-CZ', 'cs'], ['ru-RU', 'ru'], ['th-TH', 'th'], ['zh-CN', 'zh'], ['de-DE', 'en']]) await withPage(FAMILY, { ctx: { locale } }, async page => {
-    const see = await page.evaluate(() => ({ h: [...document.querySelectorAll('h1')].filter(x => x.offsetParent).map(x => x.textContent), li: [...document.querySelectorAll('.fam-steps li')].map(x => x.textContent), lang: document.documentElement.lang, title: document.title }));
+    const see = await page.evaluate(() => ({ h: [...document.querySelectorAll('h1')].filter(x => x.offsetParent).map(x => x.textContent), li: [...document.querySelectorAll('.fam-steps li')].filter(x => x.offsetParent).map(x => x.textContent), lang: document.documentElement.lang, title: document.title }));
     check(`${locale}: the invitation in ${l}, three steps, the tab's title`, see.h.length === 1 && see.h[0] === blk[l]['fam.title'] && see.li.join('|') === ['fam.s1', 'fam.s2', 'fam.s3'].map(k => blk[l][k]).join('|') && see.lang.startsWith(l) && see.title === blk[l].title, JSON.stringify(see));
     const note = (await page.textContent('.device-note')).replace(/\s+/g, ' ').trim(); check(`${locale}: the medical notice in ${l} too`, note === DEVICE[l].join(' '), note);
   });
@@ -2202,6 +2202,66 @@ SECTIONS.push(async () => {
       if (!/home/.test(k)) check(`${l}: ${k} — 10%`, v.includes(PCT[l]), v);
     }
   }
+});
+
+// ── §40 b94: Bloom for the people close to her — more switches, what goes along, their kitchen (privacy 3.18; Bloom-app www/js/circle-share.js, worker/src/circle.js, kin.js, food.js)
+SECTIONS.push(async () => {
+  if (!section(40, 'b94 — Bloom for partner, family and friends')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), part = (f, id) => flat(between(read(f), new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
+  const has = (what, t, L) => { for (const x of L) check(`${what}: ${x}`, t.includes(x), t.slice(0, 500)); };
+  const AW = JSON.parse(read('src/app-words.json')), LL = ['en', 'cs', 'ru', 'th', 'zh'];
+  check('app-words: the never-list names her meals', AW['cc.never'].en.includes('your meals and calories') && AW['cc.never'].en.includes('the medicines you keep in Bloom'));
+  for (const a of ['', '-android']) {
+    const p = `privacy${a}.html`, q = `terms${a}.html`, c = part(p, 'circle'), lv = part(p, 'leaves');
+    has(`${p} #circle, what she can show`, c, ['never to friends', 'the last 30 days of your baby', 'every entry of those 30 days with its time', 'not the side and not your notes', 'the foods your baby has tried', 'your shopping list', 'To a partner only', 'the fertile days of your last cycles', 'your meals and calories']);
+    has(`${p} #circle, the shopping list`, c, ["It can't recognise everything", 'tap the lock on a line', 'a new line waits up to a minute']);
+    has(`${p} #circle, a late period`, c, ['tells nobody that a period is late', 'can count for themselves']);
+    has(`${p} #circle, what goes along`, c, ["how far your phone's clock is from UTC", 'roughly which time zone']);
+    has(`${p} #circle, their question to Bloom`, c, ['the entries of today and yesterday', 'your shopping list too, if they see it', 'somebody at the table is pregnant or has a new baby, and whether that baby is breastfed', 'no name, no week and no date']);
+    has(`${p} #circle, not delivered and a new phone`, c, ['within 30 days', 'how many messages and from when', 'nothing of what was written', 'the same app ID', 'The server knows no names']);
+    has(`${p} #circle, asking for a link`, c, ['ask you for a link', 'Bloom sends nothing itself', 'Nobody comes in by asking', '14 days']);
+    has(`${p} #circle, a phone for somebody else's circle`, c, ['without a chapter of your own', 'Your lists stay on your phone']);
+    has(`${p} #leaves`, lv, ['could not reach a phone within 30 days', 'which two entries have the same app ID', "only for somebody else's circle", 'whether somebody at the table is pregnant or has a new baby']);
+    has(`${p} #food`, part(p, 'food'), ['unless you send them yourself or show your shopping list in your family circle']);
+    has(`${p} #health-data`, part(p, 'health-data'), ['somebody at the table is pregnant or has a new baby']);
+    has(`${q} #points`, part(q, 'points'), ['without a chapter of its own has no free answers']);
+    has(`${q} #family`, part(q, 'family'), ['uses their own points, never yours']);
+    check(`${q} #family: their free answers aren't promised any more`, !/their own free answers and points/.test(part(q, 'family')));
+  }
+  const NUM = /30/, UTC = /UTC/, CLOSE = { en: 'without a chapter of your own', cs: 'bez vlastní kapitoly', ru: 'без своей главы', th: 'ไม่มีบทของตัวเอง', zh: '没有自己的阶段' };
+  for (const l of LL) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), x = w['sum.cc.p4'] || '';
+    check(`${l}: sum.cc.p4 — 30 days, the clock, the switch by the app's words, Anthropic`, NUM.test(x) && UTC.test(x) && x.includes('{{app:cc.ai.row}}') && /Anthropic/.test(x), x);
+    check(`${l}: sum.r16.what — a message that never arrived`, /30/.test(w['sum.r16.what']), w['sum.r16.what']);
+    check(`${l}: faq.free.a — no free answers without a chapter`, w['faq.free.a'].includes(CLOSE[l]), w['faq.free.a']);
+    if (l !== 'en') for (const f of [`${l}/privacy.html`, `${l}/privacy-android.html`]) check(`${f} shows it`, part(f, 'circle').includes('UTC') && part(f, 'circle').includes(AW['cc.ai.row'][l]));
+  }
+});
+// The question for a link (b94): https://bloomdays.family/c/#ask.<name>.<P|F|R>. The samples are the app's own (ccAskLink, ccReadAsk in www/js/circle-crypt.js)
+SECTIONS.push(async () => {
+  if (!browserSection(41, 'b94 — the question for a link, on a phone')) return;
+  const blk = JSON.parse(read('c/index.html').match(/<script type="application\/json" id="i18n-family">([\s\S]*?)<\/script>/)[1]), A = 'ask.Tom%C3%A1%C5%A1%20O%27Neil%2DDvo%C5%99%C3%A1k%20%28d%C4%9Bda%29%201%2E.F', B0 = 'https://bloomdays.family/c/#';
+  const see = page => page.evaluate(() => ({ h: [...document.querySelectorAll('h1')].filter(x => x.offsetParent).map(x => x.textContent), li: [...document.querySelectorAll('main .fam-steps li')].filter(x => x.offsetParent).map(x => x.textContent), lang: document.documentElement.lang, title: document.title }));
+  const ASK = ['fam.ask.s1', 'fam.ask.s2', 'fam.ask.s3'];
+  for (const [locale, l] of [['cs-CZ', 'cs'], ['ru-RU', 'ru'], ['th-TH', 'th'], ['zh-CN', 'zh'], ['de-DE', 'en']]) await withPage('/c/#' + A, { ctx: { locale } }, async page => {
+    const s = await see(page);
+    check(`${locale}: the question in ${l}, its own three steps, the tab's title`, !!blk[l]['fam.ask.title'] && s.h.length === 1 && s.h[0] === blk[l]['fam.ask.title'] && s.li.join('|') === ASK.map(k => blk[l][k]).join('|') && s.lang.startsWith(l) && s.title === blk[l]['fam.ask.title'] + ' — Bloom', JSON.stringify(s));
+  });
+  const sent = [], opts = { permissions: ['clipboard-read', 'clipboard-write'], before: async page => { page.on('request', r => sent.push(r.url() + ' ' + JSON.stringify(r.headers()) + ' ' + (r.postData() || ''))); } };
+  await withPage('/c/#' + A, opts, async page => {
+    check('the name is nowhere on the page', await page.evaluate(() => !/Tom|Dvo/.test(document.documentElement.outerHTML)));
+    await page.click('#family-ask [data-copy]', { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(120);
+    check('Copy the link: the same question, whole, and the button says so', await page.evaluate(() => navigator.clipboard.readText()) === B0 + A && (await page.textContent('#family-ask [data-copy]')) === blk.en['fam.copied']);
+    await page.evaluate(h => { location.hash = h; }, FAMILY.split('#')[1]); await page.waitForTimeout(80);
+    check('an invitation tapped after it: the invitation, and only that', (await see(page)).h.join('|') === blk.en['fam.title']);
+    await page.evaluate(h => { location.hash = h; }, 'ask.Roman'); await page.waitForTimeout(80);
+    check('a cut question: said so', (await see(page)).h.join('|') === blk.en['fam.bad.title']);
+  });
+  check('no request of any kind carries the name', sent.length > 3 && !sent.some(x => /Tom|Dvo|ask\./.test(x)), sent.find(x => /Tom|Dvo|ask\./.test(x)));
+  await withPage(FAMILY, {}, async page => {
+    const r = await page.evaluate(L => L.map(h => { const f = window.BloomSite.askLink; return f ? f('#' + h) : null; }), ['ask.Roman.P', 'ask.%E0%B8%AA%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%A2.R', 'ask.%E5%B0%8F%E6%98%8E%20%F0%9F%91%B6.F', 'ask.Roman.P.', 'ask.Roman.P&x', 'ask.Roman.X', 'ask.Roman', 'ask..P', 'ask.%20.P', 'ask.%ZZ.P', 'ask.Ro-man.P', 'ask.Roman.Px', 'ask.%E2%80%8B.F', '']);
+    check('askLink takes exactly what the app takes', JSON.stringify(r) === JSON.stringify([B0 + 'ask.Roman.P', B0 + 'ask.%E0%B8%AA%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%A2.R', B0 + 'ask.%E5%B0%8F%E6%98%8E%20%F0%9F%91%B6.F', B0 + 'ask.Roman.P', B0 + 'ask.Roman.P', '', '', '', '', '', '', '', '', '']), JSON.stringify(r));
+  });
 });
 
 module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };

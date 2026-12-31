@@ -144,15 +144,31 @@ function familyLink(hash) {
   const m = String(hash || '').match(/^#([A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{11}\.[A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/);
   return m ? FAMILY_BASE + m[1] : '';
 }
+// The question for a link (b94): https://bloomdays.family/c/#ask.<name>.<P|F|R>, made by the app too (ccAskLink). It is taken exactly as the app
+// takes it (ccReadAsk). The name is not shown: whoever makes a link could write anything there, and it would stand on Bloom's own page.
+function askLink(hash) {
+  const m = String(hash || '').match(/^#(ask\.([A-Za-z0-9%]{1,700})\.[PFR])(?![A-Za-z0-9_%-])/);
+  if (!m) return '';
+  let n = ''; try { n = decodeURIComponent(m[2]); } catch { return ''; }
+  return n.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\s]/g, '') ? FAMILY_BASE + m[1] : '';
+}
 function initFamily() {
-  const box = document.getElementById('family-link'), bad = document.getElementById('family-bad');
-  if (!box || !bad) return;
+  const box = document.getElementById('family-link'), ask = document.getElementById('family-ask'), bad = document.getElementById('family-bad');
+  if (!box || !ask || !bad) return;
   const W = landingWords('i18n-family');
   if (!W) return;
-  const copy = box.querySelector('[data-copy]');
-  const show = () => { const ok = !!familyLink(location.hash); box.hidden = !ok; bad.hidden = ok; copy.hidden = !ok; copy.textContent = W['fam.copy']; document.title = ok ? W.title : W['fam.bad.title'] + ' — Bloom'; };
+  const copies = [[box, familyLink], [ask, askLink]].map(([el, read]) => {
+    const b = el.querySelector('[data-copy]');
+    b.addEventListener('click', () => copyText(read(location.hash)).then(() => { b.textContent = W['fam.copied']; }, () => { b.textContent = W['fam.copyFail']; }));
+    return b;
+  });
+  const show = () => {
+    const ok = !!familyLink(location.hash), q = !ok && !!askLink(location.hash);
+    box.hidden = !ok; ask.hidden = !q; bad.hidden = ok || q;
+    for (const b of copies) { b.hidden = false; b.textContent = W['fam.copy']; }
+    document.title = ok ? W.title : W[q ? 'fam.ask.title' : 'fam.bad.title'] + ' — Bloom';
+  };
   copyOnStore(box, () => familyLink(location.hash));
-  copy.addEventListener('click', () => copyText(familyLink(location.hash)).then(() => { copy.textContent = W['fam.copied']; }, () => { copy.textContent = W['fam.copyFail']; }));
   addEventListener('hashchange', show);   // another link tapped while this page is open
   show();
 }
@@ -166,7 +182,7 @@ function initSwitch() {
   }));
 }
 
-window.BloomSite = { pickLang, inviteCode, familyLink };
+window.BloomSite = { pickLang, inviteCode, familyLink, askLink };
 initBadges();
 initMenu();
 initSwitch();

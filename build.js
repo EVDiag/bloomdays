@@ -205,7 +205,7 @@ function sitemap() {
 
 // the not-found and invite words of every language, for js/site.js to choose from on the phone
 const WORDS_404 = ['nf.title', 'nf.lede', 'nf.home', 'nf.haveApp', 'inv.title', 'inv.lede', 'inv.copy', 'inv.copied', 'inv.copyFail', 'inv.steps', 'inv.docTitle', 'warn.device.t', 'warn.device.p'];
-const WORDS_FAMILY = ['fam.title', 'fam.lede', 'fam.s1', 'fam.s2', 'fam.s3', 'fam.copy', 'fam.copied', 'fam.copyFail', 'fam.note', 'fam.bad.title', 'fam.bad.lede', 'warn.device.t', 'warn.device.p'];
+const WORDS_FAMILY = ['fam.title', 'fam.lede', 'fam.s1', 'fam.s2', 'fam.s3', 'fam.copy', 'fam.copied', 'fam.copyFail', 'fam.note', 'fam.ask.title', 'fam.ask.lede', 'fam.ask.s1', 'fam.ask.s2', 'fam.ask.s3', 'fam.ask.get', 'fam.ask.note', 'fam.bad.title', 'fam.bad.lede', 'warn.device.t', 'warn.device.p'];
 function i18nBlock(id, title, keys) {
   const o = {};
   for (const l of LANGS) { o[l] = { title: text(l, title) }; for (const k of keys) o[l][k] = text(l, k); }

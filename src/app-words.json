@@ -798,11 +798,11 @@
     "zh": "永远不会进入圈子："
   },
   "cc.never": {
-    "en": "sex, test results, your weight, your notes, your medicines, the mood check and your talks with Bloom.",
-    "cs": "sex, výsledky testů, tvoje váha, poznámky, léky, dotazník nálady a tvoje rozhovory s Bloom.",
-    "ru": "секс, результаты тестов, твой вес, заметки, лекарства, опросник настроения и твои разговоры с Bloom.",
-    "th": "เรื่องเพศ ผลตรวจ น้ำหนักของคุณ บันทึก ยา แบบสำรวจอารมณ์ และบทสนทนาของคุณกับ Bloom",
-    "zh": "性生活、检测结果、你的体重、笔记、用药、情绪自评，以及你和 Bloom 的对话。"
+    "en": "sex, test results, your weight, your notes, the medicines you keep in Bloom, the mood check, your meals and calories, and your talks with Bloom.",
+    "cs": "sex, výsledky testů, tvoje váha, poznámky, léky vedené v Bloom, dotazník nálady, tvoje jídla a kalorie a tvoje rozhovory s Bloom.",
+    "ru": "секс, результаты тестов, твой вес, заметки, лекарства, записанные в Bloom, опросник настроения, твоя еда и калории и твои разговоры с Bloom.",
+    "th": "เรื่องเพศ ผลตรวจ น้ำหนักของคุณ บันทึก ยาที่บันทึกใน Bloom แบบสำรวจอารมณ์ มื้ออาหารและแคลอรีของคุณ และบทสนทนาของคุณกับ Bloom",
+    "zh": "性生活、检测结果、你的体重、笔记、记在 Bloom 里的用药、情绪自评、你的饮食和热量，以及你和 Bloom 的对话。"
   },
   "fc.cam": {
     "en": "Camera",
