@@ -86,11 +86,11 @@
         <tr><td data-label="内容">你举报的那一条消息：其中的文字或照片，以及写它的人和你的编号</td><td data-label="何时">仅当你在那条消息上点按“向 Bloom 举报”</td><td data-label="谁会收到">Bloom 的服务器和我们：其中的文字会通过 Resend 发送的邮件到达我们</td><td data-label="保存多久">在 Bloom 的服务器上保存 90 天；邮件保存到事情处理完为止</td></tr>
         <tr><td data-label="内容">你举报的、由 Bloom 的 AI 写出或画出的内容：一条回答和它所回答的问题、一封信、一张图、从食物或食谱的照片或补充剂标签中读出的内容（不含照片）、对你的餐食得出的内容，或 Bloom 记忆里的一条笔记。同时附上你选择的原因、时间、语言和 Bloom 的版本</td><td data-label="何时">仅当你自己举报时（较新版本的 Bloom）</td><td data-label="谁会收到">Bloom 的服务器和我们：我们直接在那里查看。没有任何 AI 公司会收到，我们也不会附上名字或应用 ID</td><td data-label="保存多久">在 Bloom 的服务器上保存 90 天，然后删除</td></tr>
         <tr><td data-label="内容">在你手机上生成的随机应用 ID（没有姓名，没有邮箱）；手机还会把它保存在 Google Block Store 里，这样重装后积分会回来</td><td data-label="何时">随上述请求一起发送，以及 Bloom 每次启动时（用于你的积分和购买）</td><td data-label="谁会收到">Bloom 的服务器；RevenueCat</td><td data-label="保存多久">与你的积分、邀请和记忆备份一起保存，直到你删除 Bloom 服务器上保存的内容</td></tr>
-        <tr><td data-label="内容">积分的每一笔变动：类型、数量、变动后的余额、时间、购买或通话的参考编号、通话秒数及其给 Bloom 带来的成本；食物照片、画像或关于食物的提问还有它的随机编号和一段简短的指纹码，其中既没有照片，也没有你的话（没有名字，没有你说过的话）</td><td data-label="何时">你获得、购买或使用积分时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">直到你删除 Bloom 服务器上保存的内容；之后，商店的购买和退款记录会保留在一个单向标记下，不再带你的应用 ID</td></tr>
+        <tr><td data-label="内容">积分的每一笔变动：类型、数量、变动后的余额、时间、购买或通话的参考编号、通话秒数及其给 Bloom 带来的成本；食物照片或提问还有它的随机编号和一段简短的指纹码，其中既没有照片，也没有你的话（没有名字，没有你说过的话）</td><td data-label="何时">你获得、购买或使用积分时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">直到你删除 Bloom 服务器上保存的内容；之后，商店的购买和退款记录会保留在一个单向标记下，不再带你的应用 ID</td></tr>
         <tr><td data-label="内容">检查你的手机是否为真正装有 Google Play 的手机：来自 Google（Play Integrity）的令牌</td><td data-label="何时">Bloom 第一次启动时，以及你使用 Bloom 期间（大约每小时一次，以及在任何要用积分的操作之前），直到检查通过</td><td data-label="谁会收到">Bloom 的服务器请 Google 验证它，只保留它的指纹（SHA-256），这样每部手机只能领一次欢迎积分</td><td data-label="保存多久">直到你删除 Bloom 服务器上保存的内容；之后，令牌的指纹会保留在同一个单向标记下，这样欢迎积分只发放一次</td></tr>
         <tr><td data-label="内容">你今天已用的免费回答次数、发起的通话次数、发送的食物照片和提问的次数，以及邀请码（没有名字）</td><td data-label="何时">你提问、通话、发送食物照片、邀请或使用邀请码时</td><td data-label="谁会收到">Bloom 的服务器</td><td data-label="保存多久">当天的计数：约两天，删除后也是如此。邀请码：直到你删除 Bloom 服务器上保存的内容；之后，谁邀请了谁会保留在单向标记下</td></tr>
         <tr><td data-label="内容">你购买的积分包，以及购买时间</td><td data-label="何时">你购买积分时</td><td data-label="谁会收到">由 Google 收款；RevenueCat 告诉 Bloom 你买了哪一包，Bloom 就加上相应积分（并把其中 10% 给邀请你的朋友，不含你的名字）</td><td data-label="保存多久">按照它们的政策；Bloom 从不会看到你的银行卡</td></tr>
-        <tr><td data-label="内容">技术连接数据（你的 IP 地址、时间、Bloom 的版本）</td><td data-label="何时">随任何请求</td><td data-label="谁会收到">Cloudflare 运行 Bloom 的服务器，用于传送和保护它；Bloom 的服务器还会按 IP 地址统计通话、邀请请求、新的手机检查、家庭链接、欢迎礼物、对 AI 内容的举报和删除操作，以防滥用；免费回答则按由 IP 地址生成的单向标记统计，该标记每天更换</td><td data-label="保存多久">Cloudflare 的短期日志；计数会定期清除</td></tr>
+        <tr><td data-label="内容">技术连接数据（你的 IP 地址、时间、Bloom 的版本）</td><td data-label="何时">随任何请求</td><td data-label="谁会收到">Cloudflare 运行 Bloom 的服务器，用于传送和保护它；Bloom 的服务器还会按 IP 地址统计通话、邀请请求、新的手机检查、家庭链接、欢迎礼物、对 AI 内容的举报和删除操作，以防滥用</td><td data-label="保存多久">Cloudflare 的短期日志；计数会定期清除</td></tr>
         <tr><td data-label="内容">你说出的问题</td><td data-label="何时">如果你点按麦克风而不是打字</td><td data-label="谁会收到">你手机自带的语音识别（Google 的）把它转成文字；Bloom 再把文字作为问题发送</td><td data-label="保存多久">按照 Google 的条款</td></tr>
         <tr><td data-label="内容">你的电子邮箱和消息</td><td data-label="何时">你写信给我们或发送支持表单时</td><td data-label="谁会收到">我们；表单消息经过 Bloom 在 Cloudflare 上的小型发送服务，由 Resend 投递</td><td data-label="保存多久">Bloom 只为回复你而保存；Resend 保存投递记录</td></tr>
       </tbody>
@@ -150,7 +150,7 @@
 
   <section id="health-data">
     <h2>消费者健康数据</h2>
-    <p>Bloom 处理的健康数据就是上表所描述的：你的篇章、孕周和宝宝预计出生的日子，你的心情和身体感受、三餐及其热量、你厨房的清单和你不吃的东西、你让 Bloom 读食品标签时家里有小孩这一点、你自己输入的体重和你最近三个月的其他记录，备孕时的周期信号和易孕日，补充剂和每日提醒、日历里的安排，妊娠丢失，你的验孕记录、你数过的胎动、宝宝快来时你记下的时间、宝宝出生后身体的恢复情况，宝宝的月龄、喂养、辅食、睡眠、尿布和体重，你的用品存量和正在运行的计时器，通话中你的声音和手机听到的其他声音，你的问题，以及开启时的记忆备份。</p>
+    <p>Bloom 处理的健康数据就是上表所描述的：你的篇章、孕周和宝宝预计出生的日子，你的心情和身体感受、三餐及其热量、你厨房的清单和你不吃的东西、你让 Bloom 读食品标签时家里有小孩这一点、你自己输入的体重和你最近三个月的其他记录，备孕时的周期信号和易孕日，补充剂和每日提醒、日历里的安排，妊娠丢失，宝宝的月龄、喂养、辅食、睡眠、尿布和体重，你的用品存量和正在运行的计时器，通话中你的声音和手机听到的其他声音，你的问题，以及开启时的记忆备份。</p>
     <p>这些数据只用于回答、通话、你关于食物的提问和 Bloom 的记忆，只为此与 Anthropic、OpenAI 和 Cloudflare 共享——与 Anthropic 和 OpenAI 共享仅限于Bloom 的 AI开启期间——并且从不出售。Recraft 只拿到一段描述你的文字，用于画像。在家庭圈子里，你打开的内容只会到达你选择的人，并且加密，只有他们能读。你向我们举报 Bloom 的 AI 生成的内容时，只有我们会看，90 天后删除。<a href="/privacy-android.html#health-data">完整章节（英文）</a></p>
   </section>
 
