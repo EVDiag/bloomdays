@@ -288,7 +288,7 @@ async function main() {
 
 // later sections push here (kept below so the file reads in order)
 // the privacy policy that is online: its version and its date, in one place (all pages, also Android's)
-const POLICY = { v: '3.16', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
+const POLICY = { v: '3.17', en: 'December 31, 2026', cs: '31. prosince 2026', ru: '31 декабря 2026', th: '31 ธันวาคม 2569', zh: '2026年12月31日' };
 const TERMS = 'December 31, 2026';   // the terms' date, both versions
 const SECTIONS = [];
 
@@ -2175,6 +2175,31 @@ SECTIONS.push(async () => {
     for (const [who, g] of [['', k => w[k] || ''], [' (Android)', k => own[k] || w[k] || '']]) {
       for (const [k, X] of [['home.priv.t3', ['rec']], ['faq.data.a', ['rec']], ['sum.short.2', ['rec']], ['sum.ai.photo', ['rec']], ['sum.r19.what', ['rec', 'frz', 'kid']], ['sum.r20.what', ['not']], ['sum.r20.when', ['din', 'frz']], ['sum.fd.p2', ['rec', 'frz']], ['sum.bk.p2', ['rec']], ['sum.hd.1', ['kid']]])
         for (const x of X) check(`${l}${who}: ${k} — ${S[x]}`, g(k).toLowerCase().includes(S[x].toLowerCase()), g(k));
+    }
+  }
+});
+
+// ── §39 b93: the tenth of an invite — one sum a month, nobody's name, the first invite counts (privacy 3.17; Bloom-app worker/src/points.js, the page "From your invites")
+SECTIONS.push(async () => {
+  if (!section(39, 'b93 — the 10% from invites')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').trim(), part = (f, id) => flat(between(read(f), new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
+  const has = (what, t, L) => { for (const x of L) check(`${what}: ${x}`, t.includes(x), t.slice(0, 500)); };
+  for (const a of ['', '-android']) {
+    const p = `privacy${a}.html`, q = `terms${a}.html`, pur = part(p, 'purchases');
+    has(`${p} #purchases`, pur, ['10% of the points of every pack you buy, on top', 'you get every point of your pack and pay nothing more', 'one sum a month for everybody they invited together', 'never a name, and no single purchase', 'If you are the only one they invited, or they watch their points often, they can still guess', 'what the invite brings; the server keeps nothing of that']);
+    check(`${p}: no line for each purchase any more`, !/A friend you invited bought points/.test(pur));
+    has(`${p} #leaves`, part(p, 'leaves'), ["with a code you use, also how long ago it reached your phone, which the server uses once and doesn't keep"]);
+    has(`${q} #points`, part(q, 'points'), ['a thank-you, not money', 'Only the first invitation of a phone counts', 'if two people invite each other, only one of them gets the 10%', 'pays nothing more', 'If a purchase is refunded, the points that came from it are taken back too, as far as they are left', 'every pack that person buys']);
+  }
+  // whoever is invited may be a husband or a friend: no "she" for them
+  const SHE = { en: /\bshe\b/i, cs: /kamarádk/i, ru: /подруг|она/i, th: /เธอ(?!์)/, zh: /她/ };
+  const PCT = { en: '10%', cs: '10\u00a0%', ru: '10\u00a0%', th: '10%', zh: '10%' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), own = JSON.parse(read(`src/i18n/android/${l}.json`));
+    check(`${l}: sum.r6.what — the age of the code, from any link, isn't kept`, w['sum.r6.what'].includes({ en: 'how long ago it reached your phone', cs: 'před jakou dobou přišel do tvého telefonu', ru: 'как давно он попал на твой телефон', th: 'รหัสมาถึงโทรศัพท์ของคุณนานเท่าใดแล้ว', zh: '邀请码到你手机上多久了' }[l]), w['sum.r6.what']);
+    for (const [k, v] of [['faq.free.a', w['faq.free.a']], ['guide.points.step2', w['guide.points.step2']], ['sum.r7.who', w['sum.r7.who']], ['sum.r7.who (Android)', own['sum.r7.who']], ['home.points.p', w['home.points.p']]]) {
+      check(`${l}: ${k} — nobody is taken for a woman`, !SHE[l].test(v), v);
+      if (!/home/.test(k)) check(`${l}: ${k} — 10%`, v.includes(PCT[l]), v);
     }
   }
 });

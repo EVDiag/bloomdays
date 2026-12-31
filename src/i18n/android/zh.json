@@ -8,7 +8,7 @@
   "sum.r13.who": "Bloom 的服务器请 Google 验证它，只保留它的指纹（SHA-256），这样每部手机只能领一次欢迎积分",
   "sum.r14.what": "一份加密的 Bloom 副本——不含任何人的声音",
   "sum.r14.who": "你自己的 {{app:bk.where.drive}}，先在手机上加密；Bloom 的服务器从不接收",
-  "sum.r7.who": "由 Google 收款；RevenueCat 告诉 Bloom 你买了哪一包，Bloom 就加上相应积分（并把其中 10% 给邀请你的朋友，不含你的名字）",
+  "sum.r7.who": "由 Google 收款；RevenueCat 告诉 Bloom 你买了哪一包，Bloom 就加上相应积分（并另外给邀请你的人 10%，对方每月只看到一个总数，看不到你的名字）",
   "sum.r9.who": "你手机自带的语音识别（Google 的）把它转成文字；Bloom 再把文字作为问题发送",
   "sum.r9.long": "按照 Google 的条款",
   "sum.bk.p1": "在你开启之前一直关闭；可在初次设置时或在{{app:nav.me}} → {{app:menu.privacy}}中开启：一份 Bloom 副本，保存在你自己的 {{app:bk.where.drive}}中，离开手机前先在手机上加密（AES-256），密钥只留在你的手机及其安全备份中。Google 和 Bloom 都无法打开它；Bloom 的服务器从不接收它。",

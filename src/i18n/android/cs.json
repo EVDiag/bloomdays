@@ -8,7 +8,7 @@
   "sum.r13.who": "Server Bloom ho nechá ověřit u Googlu a uchová si z něj jen otisk (SHA-256), aby se uvítací body daly jen jednou na telefon",
   "sum.r14.what": "Zamčená kopie tvého Bloom — nikdy žádný hlas",
   "sum.r14.who": "Tvůj vlastní účet ({{app:bk.where.drive}}); kopie je zamčená už v telefonu a server Bloom ji nikdy nedostane",
-  "sum.r7.who": "Platbu přijímá Google; RevenueCat řekne Bloom, který balíček jsi koupila, aby přidala jeho body (a 10 % z nich kamarádce, která tě pozvala, bez tvého jména)",
+  "sum.r7.who": "Platbu přijímá Google; RevenueCat řekne Bloom, který balíček jsi koupila, aby přidala jeho body (a 10 % navíc tomu, kdo tě pozval; uvidí jeden součet za měsíc, nikdy tvoje jméno)",
   "sum.r9.who": "Rozpoznávání řeči ve tvém telefonu (od Google) ji převede na text; Bloom pošle text jako otázku",
   "sum.r9.long": "Podle podmínek Google",
   "sum.bk.p1": "Je vypnutá, dokud ji nezapneš — při úvodním nastavení nebo v {{app:nav.me}} → {{app:menu.privacy}}: kopie tvého Bloom ve tvém vlastním účtu ({{app:bk.where.drive}}), nejdřív zamčená v telefonu (AES-256) klíčem, který zůstává jen u tvého telefonu a v jeho zabezpečené záloze. Google ani Bloom ji nedokážou otevřít; server Bloom ji nikdy nedostane.",
