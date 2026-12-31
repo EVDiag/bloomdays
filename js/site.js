@@ -5,7 +5,7 @@ document.documentElement.classList.add('js');
 // Bloom on Android opens /privacy.html#ai, and older links go to /privacy.html and /guide.html: an Android phone goes on to Android's page,
 // with the same #part. Picked in the menu as iPhone (?iphone), the page stays.
 function androidPage(pathname, search, ua) {
-  const m = /Android/i.test(ua || '') && !/[?&]iphone\b/.test(search || '') && String(pathname || '').match(/^((?:\/(?:cs|ru|th|zh))?\/(?:privacy|guide))\.html$/);
+  const m = /Android/i.test(ua || '') && !/[?&]iphone\b/.test(search || '') && String(pathname || '').match(/^((?:\/(?:cs|ru|th|zh))?\/(?:privacy|guide|terms))\.html$/);
   return m ? m[1] + '-android.html' : '';
 }
 { const to = androidPage(location.pathname, location.search, navigator.userAgent); if (to) location.replace(to + location.hash); }

@@ -24,10 +24,10 @@ const LANDING = ['404.html', 'c/index.html'];
 const TEMPLATE = { 'c/index.html': 'family-link.html' };
 const keyOf = page => (TEMPLATE[page] || page).replace('.html', '');
 const XX_PAGES = ['index.html', 'support.html', 'privacy.html', 'guide.html'];
-// Android has a privacy page and a guide of its own (Roman, 2026-12-29); privacy.html and guide.html are the iPhone's. Both are written from
+// Android has a privacy page and a guide of its own (Roman, 2026-12-29), and terms (2026-12-31); privacy.html, guide.html and terms.html are the iPhone's. All are written from
 // one template: [[the iPhone's words||Android's words]] in src/pages, src/i18n/android/<lang>.json over the language's words, and
 // src/app-words-android.json over the app's own. An Android page links to Android pages only, and names no iPhone.
-const ANDROID_PAGES = ['privacy-android.html', 'guide-android.html'];   // in every language
+const ANDROID_PAGES = ['privacy-android.html', 'guide-android.html'];   // in every language; the terms are in English only (androidPagesFor)
 const isAndroid = page => page.endsWith('-android.html');
 const baseOf = page => page.replace('-android.html', '.html');
 let android = false;   // the page being written is one of Android's (render and keysUsed set it)
@@ -60,7 +60,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const rootOf = lang => (lang === 'en' ? '' : '/' + lang);
 const outPath = (lang, page) => (lang === 'en' ? page : `${lang}/${page}`);
 function pagesFor(lang) { return (lang === 'en' ? EN_PAGES : XX_PAGES).filter(p => p !== 'guide.html' || GUIDE_LANGS.includes(lang)).map(p => outPath(lang, p)); }
-function androidPagesFor(lang) { return ANDROID_PAGES.map(p => outPath(lang, p)); }
+function androidPagesFor(lang) { return [...ANDROID_PAGES, ...(lang === 'en' ? ['terms-android.html'] : [])].map(p => outPath(lang, p)); }
 function split(file) { const m = file.match(/^(cs|ru|th|zh)\/(.+)$/); return m ? [m[1], m[2]] : ['en', file]; }
 function templateOf(lang, page) { const p = baseOf(page); return lang !== 'en' && p === 'privacy.html' ? 'summary.html' : TEMPLATE[p] || p; }
 const readTemplate = name => fs.readFileSync(path.join(SRC, 'pages', name), 'utf8');
@@ -159,8 +159,8 @@ function renderPage(lang, file) {
   ctx['@ogUrl'] = landing ? SITE + '/' : url;
   ctx['@preload'] = ['en', 'cs'].includes(lang) ? PRELOAD : '';
   ctx['@nav'] = NAV.map(([h, k, cur]) => (cur === 'privacy.html' && !android ? privacyPick(lang, page, ctx) : `<a href="${rootOf(lang)}${h}"${cur === baseOf(page) ? ' aria-current="page"' : ''}>${esc(text(lang, k, ctx))}</a>`)).join('');
-  // Android's privacy page has the notice in its short form (Roman, 2026-12-31): the long one speaks of diagnosis and treatment
-  ctx['@notice'] = text(lang, page === 'privacy-android.html' ? 'warn.general' : 'warn.device.p', ctx);
+  // Android's pages have the notice in its short form (Roman, 2026-12-31): the long one speaks of diagnosis and treatment
+  ctx['@notice'] = text(lang, android ? 'warn.general' : 'warn.device.p', ctx);
   ctx['@appleApp'] = android ? '' : '<meta name="apple-itunes-app" content="app-id=6833483759">\n';
   ctx['@switch'] = switchFor(lang, page);
   ctx['@scripts'] = SCRIPTS[page] || '';
@@ -172,7 +172,7 @@ function renderPage(lang, file) {
   ctx['@jsonld'] = page === 'index.html' ? jsonld(lang, url) : '';
   ctx['@body'] = expand(pick(readTemplate(templateOf(lang, page))).replace(/\n+$/, ''), lang, ctx);
   const html = expand(readTemplate('frame.html'), lang, ctx);
-  return android ? html.replace(/href="((?:\/[a-z]{2})?\/(?:privacy|guide))\.html/g, 'href="$1-android.html') : html;
+  return android ? html.replace(/href="((?:\/[a-z]{2})?\/(?:privacy|guide|terms))\.html/g, 'href="$1-android.html') : html;
 }
 
 // the menu's Privacy: a choice between the two phones' pages. ?iphone keeps an Android phone on the iPhone's page when she picks it (js/site.js)

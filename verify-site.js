@@ -1172,7 +1172,7 @@ SECTIONS.push(async () => {
   check('sitemap.xml: the sitemap and xhtml namespaces', sm.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') && sm.trimEnd().endsWith('</urlset>'));
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => ({ loc: (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1], alts: [...m[1].matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(a => a[1] + '=' + a[2]) }));
   const pages = B.LANGS.flatMap(l => [...B.pagesFor(l), ...B.androidPagesFor(l)]).filter(f => !f.endsWith('404.html') && f !== 'c/index.html');
-  check('sitemap.xml: 31 addresses, one per page but 404 and the family link', urls.length === 31 && pages.length === 31, `${urls.length} / ${pages.length}`);
+  check('sitemap.xml: 32 addresses, one per page but 404 and the family link', urls.length === 32 && pages.length === 32, `${urls.length} / ${pages.length}`);
   check('sitemap.xml: no 404, no family link', !/404|\/c\//.test(sm));
   for (const f of pages) {
     const h = read(f), canon = (h.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
@@ -2009,7 +2009,7 @@ SECTIONS.push(async () => {
         const u = r.url; if (!u || u.startsWith('mailto:') || isExternal(u)) continue;
         const [p, frag] = u.split('#'), target = p ? resolveFile(ROOT, p) : path.join(ROOT, f);
         check(`${f}: ${u} resolves`, !!target && (!frag || !target.endsWith('.html') || idsOf(fs.readFileSync(target, 'utf8')).has(frag)));
-        check(`${f}: ${u} stays with Android's pages`, !/\/(privacy|guide)\.html/.test(u));
+        check(`${f}: ${u} stays with Android's pages`, !/\/(privacy|guide|terms)\.html/.test(u));
       }
     }
     check(`${l}: the guide says My summary as the app does`, flat(read(`${root ? l + '/' : ''}guide-android.html`)).includes(SUM[l]));
@@ -2031,16 +2031,40 @@ SECTIONS.push(async () => {
   const KEEP = { cs: ['těhotenství', 'hmotnost', 'plodné dny', 'v kalendáři', 'ztráta těhotenství', 'časovače', 'Zdravotní údaje spotřebitelů'], ru: ['беременности', 'вес', 'фертильные дни', 'в календаре', 'потеря беременности', 'таймеры', 'Данные о здоровье'],
     th: ['การตั้งครรภ์', 'น้ำหนัก', 'วันเจริญพันธุ์', 'ปฏิทิน', 'การสูญเสียการตั้งครรภ์', 'ตัวจับเวลา', 'ข้อมูลสุขภาพ'], zh: ['孕周', '体重', '易孕日', '日历', '妊娠丢失', '计时器', '健康数据'] };
   const DEV = { en: 'Bloom is not a medical device.', cs: 'Bloom není zdravotnický prostředek.', ru: 'Bloom — не медицинское изделие.', th: 'Bloom ไม่ใช่เครื่องมือแพทย์', zh: 'Bloom 不是医疗器械。' };
+  // the guide and the terms too (Roman, 2026-12-31: "Yes, reword it also"). The guide names the app's own buttons (*Symptoms*, *Appointment*,
+  // *Contraction timer*): those stand in <em> and are left out here. MORE: what the policy has to name as data, and the guide needn't
+  const MORE = { en: /\blabou?r\b|hot flush|ovulation test|\bfluid\b|medical (?!device)/i, cs: /při porodu|návaly horka|ovulační test|hlen/i, ru: /в родах|тесты на овуляцию|выделения/i, th: /เจ็บครรภ์|ผลตรวจไข่ตก|มูก/, zh: /临产|排卵试纸|分泌物/ };
+  const first = (x, re) => (x.match(new RegExp('.{0,60}(?:' + re.source + ').{0,40}', 'i')) || [''])[0];
   for (const l of LL) {
-    const f = `${l === 'en' ? '' : l + '/'}privacy-android.html`, x = flat(read(f)), m = x.match(new RegExp('.{0,60}(?:' + PLAIN[l].source + ').{0,40}', 'i'));
-    check(`${f}: plain words only`, !m, m && m[0]);
-    check(`${f}: still says that Bloom is not a medical device`, x.includes(DEV[l]));
+    for (const f of B.androidPagesFor(l)) {
+      const h = read(f), policy = f.endsWith('privacy-android.html'), x = flat(policy ? h : h.replace(/<em>[\s\S]*?<\/em>/g, ' ')), m = first(x, PLAIN[l]) || (policy ? '' : first(x, MORE[l]));
+      check(`${f}: plain words only`, !m, m);
+      check(`${f}: still says that Bloom is not a medical device`, flat(h).includes(DEV[l]));
+    }
+    // the pictures the guide has on Android: none whose words speak of symptoms, tests or a maternity unit
+    const pics = [...read(`${l === 'en' ? '' : l + '/'}guide-android.html`).matchAll(/data-screen="([^"]+)"/g)].map(m => m[1]).join(' ');
+    check(`${l}: the Android guide's pictures`, pics === 'newborn-now newborn-report us points', pics);
+    const f = `${l === 'en' ? '' : l + '/'}privacy-android.html`;
     if (KEEP[l]) { const d = flat(between(read(f), /<section[^>]*id="health-data"[\s\S]*?<\/section>/)); for (const k of KEEP[l]) check(`${f} #health-data: ${k}`, d.includes(k), d.slice(0, 300)); }
+  }
+  // the guide keeps its one sentence of safety, in every language
+  const CALL = { en: 'call your maternity unit straight away', cs: 'zavolej hned do porodnice', ru: 'сразу звони в роддом', th: 'ให้โทรหาห้องคลอดทันที', zh: '请立刻给产科病房打电话' };
+  for (const l of LL) check(`${l}: the Android guide says whom to call when the baby moves less`, flat(read(`${l === 'en' ? '' : l + '/'}guide-android.html`)).includes(CALL[l]));
+  // Android's terms: the iPhone's agreement in plain words, and everything that protects Roman still in it
+  check('terms-android.html exists, in English only', exists('terms-android.html') && B.androidPagesFor('en').includes('terms-android.html') && !B.androidPagesFor('cs').some(f => /terms/.test(f)));
+  if (exists('terms-android.html')) {
+    const T = read('terms-android.html'), ts = id => flat(between(T, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))), I = read('terms.html'), is = id => flat(between(I, new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
+    check('terms-android.html: Last updated: December 31, 2026', /Last updated: December 31, 2026/.test(flat(T)));
+    for (const x of ['Bloom is not a medical device.', 'general information', "not a professional's advice", 'never replaces a professional', 'only estimates', 'must not be used to prevent a pregnancy', 'cannot catch everything', 'contact a professional', 'call your local emergency number']) check(`terms-android.html #what: ${x}`, ts('what').includes(x));
+    for (const x of ['AI can be wrong', 'Check what matters with a professional', 'never put off getting help because of an answer', 'is a guess', "an allergen can't be seen in a photo", 'check its numbers against the pack', 'not made for you', 'before you start, stop or change a supplement or anything else you take']) check(`terms-android.html #ai: ${x}`, ts('ai').includes(x));
+    for (const id of ['use', 'yours', 'liability', 'law', 'changes', 'contact', 'family']) check(`terms-android.html #${id}: word for word the iPhone's`, ts(id) === is(id) && ts(id).length > 40);
+    check('terms-android.html #stores: Google Play\'s terms', /Google Play's Terms of Service also apply/.test(ts('stores')));
+    check('terms-android.html #points: Google Play\'s refunds', T.includes('href="https://support.google.com/googleplay/answer/2479637"') && /There are no subscriptions\./.test(ts('points')));
   }
   // which phone goes where (js/site.js)
   const js = read('js/site.js'), fn = new Function(between(js, /function androidPage\([\s\S]*?\n}/) + '; return androidPage;')();
   const AND = 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36', IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Version/19.0 Mobile Safari/604.1', PC = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0';
-  for (const [p, q, ua, want] of [['/privacy.html', '', AND, '/privacy-android.html'], ['/cs/privacy.html', '', AND, '/cs/privacy-android.html'], ['/zh/guide.html', '', AND, '/zh/guide-android.html'], ['/privacy.html', '?iphone', AND, ''],
+  for (const [p, q, ua, want] of [['/privacy.html', '', AND, '/privacy-android.html'], ['/cs/privacy.html', '', AND, '/cs/privacy-android.html'], ['/zh/guide.html', '', AND, '/zh/guide-android.html'], ['/terms.html', '', AND, '/terms-android.html'], ['/terms.html', '', IOS, ''], ['/terms-android.html', '', AND, ''], ['/privacy.html', '?iphone', AND, ''],
     ['/privacy-android.html', '', AND, ''], ['/index.html', '', AND, ''], ['/c/', '', AND, ''], ['/privacy.html', '', IOS, ''], ['/privacy.html', '', PC, '']]) check(`${p}${q} on ${ua.slice(13, 28)} → ${want || 'stays'}`, fn(p, q, ua) === want, fn(p, q, ua));
   check('the way on keeps the #part', js.includes('location.replace(to + location.hash)'));
 });
