@@ -804,6 +804,13 @@
     "th": "เรื่องเพศ ผลตรวจ น้ำหนักของคุณ บันทึก ยาที่บันทึกใน Bloom แบบสำรวจอารมณ์ มื้ออาหารและแคลอรีของคุณ และบทสนทนาของคุณกับ Bloom",
     "zh": "性生活、检测结果、你的体重、笔记、记在 Bloom 里的用药、情绪自评、你的饮食和热量，以及你和 Bloom 的对话。"
   },
+  "cc.g.B": {
+    "en": "Bloom to Bloom",
+    "cs": "Z Bloom do Bloom",
+    "ru": "Из Bloom в Bloom",
+    "th": "Bloom ถึง Bloom",
+    "zh": "Bloom 互看"
+  },
   "fc.cam": {
     "en": "Camera",
     "cs": "Fotoaparát",

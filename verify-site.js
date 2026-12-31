@@ -288,7 +288,7 @@ async function main() {
 
 // later sections push here (kept below so the file reads in order)
 // the privacy policy that is online: its version and its date, in one place (all pages, also Android's)
-const POLICY = { v: '3.18', en: 'January 1, 2027', cs: '1. ledna 2027', ru: '1 января 2027', th: '1 มกราคม 2570', zh: '2027年1月1日' };
+const POLICY = { v: '3.19', en: 'January 1, 2027', cs: '1. ledna 2027', ru: '1 января 2027', th: '1 มกราคม 2570', zh: '2027年1月1日' };
 const TERMS = 'January 1, 2027';   // the terms' date, both versions
 const SECTIONS = [];
 
@@ -2213,7 +2213,7 @@ SECTIONS.push(async () => {
   check('app-words: the never-list names her meals', AW['cc.never'].en.includes('your meals and calories') && AW['cc.never'].en.includes('the medicines you keep in Bloom'));
   for (const a of ['', '-android']) {
     const p = `privacy${a}.html`, q = `terms${a}.html`, c = part(p, 'circle'), lv = part(p, 'leaves');
-    has(`${p} #circle, what she can show`, c, ['never to friends', 'the last 30 days of your baby', 'every entry of those 30 days with its time', 'not the side and not your notes', 'the foods your baby has tried', 'your shopping list', 'To a partner only', 'the fertile days of your last cycles', 'your meals and calories']);
+    has(`${p} #circle, what she can show`, c, ['never to friends', 'the last 30 days of your baby', 'every entry of those 30 days with its time', 'not the side and not your notes', 'the foods your baby has tried', 'your shopping list', 'the fertile days of your last cycles', 'your meals and calories']);
     has(`${p} #circle, the shopping list`, c, ["It can't recognise everything", 'tap the lock on a line', 'a new line waits up to a minute']);
     has(`${p} #circle, a late period`, c, ['tells nobody that a period is late', 'can count for themselves']);
     has(`${p} #circle, what goes along`, c, ["how far your phone's clock is from UTC", 'roughly which time zone']);
@@ -2262,6 +2262,58 @@ SECTIONS.push(async () => {
     const r = await page.evaluate(L => L.map(h => { const f = window.BloomSite.askLink; return f ? f('#' + h) : null; }), ['ask.Roman.P', 'ask.%E0%B8%AA%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%A2.R', 'ask.%E5%B0%8F%E6%98%8E%20%F0%9F%91%B6.F', 'ask.Roman.P.', 'ask.Roman.P&x', 'ask.Roman.X', 'ask.Roman', 'ask..P', 'ask.%20.P', 'ask.%ZZ.P', 'ask.Ro-man.P', 'ask.Roman.Px', 'ask.%E2%80%8B.F', '']);
     check('askLink takes exactly what the app takes', JSON.stringify(r) === JSON.stringify([B0 + 'ask.Roman.P', B0 + 'ask.%E0%B8%AA%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%A2.R', B0 + 'ask.%E5%B0%8F%E6%98%8E%20%F0%9F%91%B6.F', B0 + 'ask.Roman.P', B0 + 'ask.Roman.P', '', '', '', '', '', '', '', '', '']), JSON.stringify(r));
   });
+});
+
+// ── §42 b95: two people, each with a Bloom of their own (privacy 3.19; Bloom-app www/js/circle-share.js, circle-two.js, circle-mates.js, circle-crypt.js noSecret, circle-backup.js)
+SECTIONS.push(async () => {
+  if (!section(42, 'b95 — Bloom to Bloom')) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').replace(/ ([,.:;)])/g, '$1').trim(), part = (f, id) => flat(between(read(f), new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
+  const has = (what, t, L) => { for (const x of L) check(`${what}: ${x}`, t.includes(x), t.slice(0, 500)); };
+  const AW = JSON.parse(read('src/app-words.json')), B = AW['cc.g.B'] || {};
+  check('app-words: the name of the fourth group, five languages', ['en', 'cs', 'ru', 'th', 'zh'].every(l => B[l]) && B.en === 'Bloom to Bloom', JSON.stringify(B));
+  for (const a of ['', '-android']) {
+    const p = `privacy${a}.html`, c = part(p, 'circle');
+    has(`${p} #circle, who sees what`, c, ['each group (partner, family, friends and, in newer versions, Bloom to Bloom', 'To your partner, your family and Bloom to Bloom, never to friends: the last 30 days', 'To your partner and your family only: every entry', 'To a partner and Bloom to Bloom: how many hot flushes']);
+    check(`${p} #circle: hot flushes and fertile days aren't promised to a partner alone any more`, !/partner only/i.test(c) && !/If you show a partner both/.test(c));
+    has(`${p} #circle, the fourth group`, c, ['Its switches are its own', 'your period days and your fertile days', 'one word for how you feel', 'Never offered there: every entry with its time, your shopping list, what is running low at home', 'it shows you first what they would see', "Nobody there can ask Bloom's AI about you"]);
+    has(`${p} #circle, two Blooms`, c, ['Nothing from the other person\'s page goes into your entries', 'never which', 'It holds no invite code', 'If you delete the message, its link ends too', 'The other person is not told, and our server cannot know it']);
+    has(`${p} #circle, a page that stands still`, c, ['for ten days', 'stands still at that day', 'It says nothing about why']);
+    has(`${p} #circle, reporting`, c, ['the secret part of a family link']);
+    has(`${p} #own-backup`, part(p, 'own-backup'), ['It does not hold what others show you on their pages']);
+  }
+  const PARTNER = { en: 'For a partner only', cs: 'Jen partnerovi', ru: 'Только для партнёра', th: 'สำหรับคู่เท่านั้น', zh: '只给伴侣' };
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), x = w['sum.cc.p5'] || '';
+    check(`${l}: sum.cc.p5 — the group by the app's name`, x.includes('{{app:cc.g.B}}'), x);
+    check(`${l}: sum.cc.p4 — hot flushes no longer for a partner alone`, !w['sum.cc.p4'].includes(PARTNER[l]), w['sum.cc.p4']);
+    if (l !== 'en') for (const f of [`${l}/privacy.html`, `${l}/privacy-android.html`]) check(`${f} shows it`, !!B[l] && part(f, 'circle').includes(B[l]));
+  }
+});
+
+// ── §43 b96: somebody close adds to the baby's day (privacy 3.20; Bloom-app www/js/circle-add.js, circle-adds.js, circle-backup.js, bloom.js exportData)
+SECTIONS.push(async () => {
+  if (!section(43, "b96 — somebody close adds to the baby's day")) return;
+  const flat = h => textOf(h).replace(/\s+/g, ' ').replace(/ ([,.:;)])/g, '$1').trim(), part = (f, id) => flat(between(read(f), new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)));
+  const has = (what, t, L) => { for (const x of L) check(`${what}: ${x}`, t.includes(x), t.slice(0, 500)); };
+  for (const a of ['', '-android']) {
+    const p = `privacy${a}.html`, c = part(p, 'circle');
+    has(`${p} #circle, who may`, c, ['each person separately and only from the groups partner and family', 'a feed, a sleep or a diaper', 'tick things off your shopping list', 'Both are off until you turn them on', 'moving that person to another group turns them off']);
+    has(`${p} #circle, what is sent`, c, ['a locked message from their phone to yours alone', 'Nobody else in the circle gets it, and our server cannot read it', 'They can never change or delete an entry of yours']);
+    has(`${p} #circle, the name`, c, ['the name of that person beside it', 'also when they have left the circle', "It is not in what Bloom's AI gets", 'by a random number, for four days', 'who in that group may add']);
+    has(`${p} #circle, on their phone`, c, ['the last 80', 'not in their backup', 'never why']);
+    check(`${p} #circle: joining no longer promises that nothing else is sent`, c.includes('Nothing else from your phone goes to them, unless you add something') && !/Nothing else from your phone goes to them\./.test(c));
+    has(`${p} #leaves`, part(p, 'leaves'), ["add to the day of somebody's baby"]);
+    has(`${p} #own-backup`, part(p, 'own-backup'), ['the name of somebody who added an entry for you']);
+    has(`${p} #choices`, part(p, 'choices'), ["who may add to your baby's day"]);
+    has(`${p} #delete`, part(p, 'delete'), ["what you added to the day of somebody's baby"]);
+    has(`${p} #health-data`, part(p, 'health-data'), ["somebody adds to a baby's day goes, locked, to that one phone"]);
+  }
+  for (const l of ['en', 'cs', 'ru', 'th', 'zh']) {
+    const w = JSON.parse(read(`src/i18n/${l}.json`)), x = w['sum.cc.p6'] || '', ADD = { en: 'add', cs: 'přidá', ru: 'добав', th: 'เพิ่ม', zh: '添加' }[l];
+    check(`${l}: sum.cc.p6 — who may add, and the file she exports by the app's words`, x.includes(ADD) && x.includes('{{app:privacy.export}}'), x);
+    check(`${l}: sum.r15.what — what is added goes too`, w['sum.r15.what'].includes(ADD), w['sum.r15.what']);
+    if (l !== 'en') for (const f of [`${l}/privacy.html`, `${l}/privacy-android.html`]) check(`${f} shows it`, part(f, 'circle').includes(ADD) && part(f, 'leaves').includes(ADD));
+  }
 });
 
 module.exports ={ ROOT, PORT, PAGES, PAGES_SPEC, pageText, textOf, withPage, serve, resolveFile };
