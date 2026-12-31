@@ -248,7 +248,7 @@
   "sum.r7.long": "By their policies; Bloom never sees your card",
   "sum.r8.what": "Technical connection data (your IP address, the time, the version of Bloom)",
   "sum.r8.when": "With any request",
-  "sum.r8.who": "Cloudflare, which runs Bloom's server, to deliver and protect it; Bloom's server also counts calls, free answers, invite requests, new phone checks, family links, welcome gifts, reports of what Bloom's AI made and deletions by IP address to limit abuse",
+  "sum.r8.who": "Cloudflare, which runs Bloom's server, to deliver and protect it; Bloom's server also counts calls, invite requests, new phone checks, family links, welcome gifts, reports of what Bloom's AI made and deletions by IP address to limit abuse; free answers it counts by a one-way mark made from the IP address, a new one each day",
   "sum.r8.long": "Cloudflare's short logs; the counters are cleared regularly",
   "sum.r9.what": "Your spoken question",
   "sum.r9.when": "If you tap the microphone instead of typing",
